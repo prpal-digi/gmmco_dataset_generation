@@ -1,0 +1,36 @@
+branch_id,branch_name,city,state,total_bays,shift_count,operating_hours_per_day,capacity_rating,workshop_specialization,branch_type,is_active,created_date
+B1001,Butibori Workshop - 01,Nagpur,Maharashtra,34,1,10,151.78,Engine Overhaul,Main Workshop,True,2025-05-15
+B1002,Butibori Workshop - 02,Nagpur,Maharashtra,35,3,19,231.84,Engine Overhaul,Regional Hub,True,2016-05-20
+B1003,Butibori Workshop - 03,Nagpur,Maharashtra,25,3,22,210.11,Engine Overhaul,Regional Hub,True,2014-12-01
+B1004,Butibori Workshop - 04,Nagpur,Maharashtra,38,3,23,236.57,Transmission Rebuild,Regional Hub,True,2019-03-03
+B1005,Butibori Workshop - 05,Nagpur,Maharashtra,38,2,13,191.73,Hydraulic Repair,Regional Hub,True,2018-08-28
+B1006,Butibori Workshop - 06,Nagpur,Maharashtra,35,1,9,141.73,Hydraulic Repair,Regional Hub,True,2018-04-15
+B1007,Butibori Workshop - 07,Nagpur,Maharashtra,26,1,8,105.29,Hydraulic Repair,Regional Hub,True,2016-11-12
+B1008,Butibori Workshop - 08,Nagpur,Maharashtra,24,3,23,152.7,Engine Overhaul,Regional Hub,True,2016-03-26
+B1009,Butibori Workshop - 09,Nagpur,Maharashtra,33,3,21,276.2,Engine Overhaul,Regional Hub,True,2023-10-08
+B1010,Butibori Workshop - 10,Nagpur,Maharashtra,17,1,10,74.13,General Service,Regional Hub,True,2015-12-21
+B1011,Butibori Workshop - 11,Nagpur,Maharashtra,23,3,19,225.3,Engine Overhaul,Regional Hub,True,2024-07-15
+B1012,Butibori Workshop - 12,Nagpur,Maharashtra,28,2,13,151.59,Engine Overhaul,Regional Hub,True,2021-09-01
+B1013,Butibori Workshop - 13,Nagpur,Maharashtra,35,2,15,182.81,Engine Overhaul,Regional Hub,True,2015-01-12
+B1014,Butibori Workshop - 14,Nagpur,Maharashtra,21,1,10,70.28,Hydraulic Repair,Regional Hub,True,2014-12-31
+B1015,Butibori Workshop - 15,Nagpur,Maharashtra,31,2,15,168.49,Hydraulic Repair,Regional Hub,True,2016-02-01
+B2001,Chennai Workshop - 01,Chennai,Tamil Nadu,33,2,13,204.7,Engine Overhaul,Main Workshop,True,2018-03-18
+B2002,Chennai Workshop - 02,Chennai,Tamil Nadu,32,2,15,234.19,Engine Overhaul,Regional Hub,True,2018-06-13
+B2003,Chennai Workshop - 03,Chennai,Tamil Nadu,18,2,15,83.44,Hydraulic Repair,Regional Hub,True,2023-02-02
+B2004,Chennai Workshop - 04,Chennai,Tamil Nadu,22,1,8,77.94,General Service,Regional Hub,True,2024-09-24
+B2005,Chennai Workshop - 05,Chennai,Tamil Nadu,35,2,12,187.0,Hydraulic Repair,Regional Hub,True,2014-12-10
+B2006,Chennai Workshop - 06,Chennai,Tamil Nadu,27,1,8,124.32,General Service,Regional Hub,True,2024-01-15
+B2007,Chennai Workshop - 07,Chennai,Tamil Nadu,15,1,10,57.7,Transmission Rebuild,Regional Hub,True,2017-11-15
+B2008,Chennai Workshop - 08,Chennai,Tamil Nadu,15,3,20,101.93,Engine Overhaul,Regional Hub,True,2023-10-06
+B2009,Chennai Workshop - 09,Chennai,Tamil Nadu,22,3,20,199.87,Hydraulic Repair,Regional Hub,True,2021-08-17
+B2010,Chennai Workshop - 10,Chennai,Tamil Nadu,19,2,13,92.1,General Service,Regional Hub,True,2018-03-29
+B3001,Mysore Workshop - 01,Mysore,Karnataka,34,1,9,108.49,Engine Overhaul,Main Workshop,True,2022-02-18
+B3002,Mysore Workshop - 02,Mysore,Karnataka,37,3,23,270.13,Transmission Rebuild,Regional Hub,True,2024-07-07
+B3003,Mysore Workshop - 03,Mysore,Karnataka,17,2,14,105.12,Transmission Rebuild,Regional Hub,True,2019-03-23
+B3004,Mysore Workshop - 04,Mysore,Karnataka,17,1,10,75.25,Hydraulic Repair,Regional Hub,True,2014-08-08
+B3005,Mysore Workshop - 05,Mysore,Karnataka,15,1,9,52.08,Hydraulic Repair,Regional Hub,True,2017-03-17
+B3006,Mysore Workshop - 06,Mysore,Karnataka,28,3,20,226.55,Transmission Rebuild,Regional Hub,True,2021-09-06
+B3007,Mysore Workshop - 07,Mysore,Karnataka,29,2,13,168.72,Engine Overhaul,Regional Hub,True,2020-04-12
+B3008,Mysore Workshop - 08,Mysore,Karnataka,33,3,24,260.75,Engine Overhaul,Regional Hub,True,2019-03-21
+B3009,Mysore Workshop - 09,Mysore,Karnataka,18,2,16,94.46,General Service,Regional Hub,True,2017-02-19
+B3010,Mysore Workshop - 10,Mysore,Karnataka,27,3,20,183.93,Engine Overhaul,Regional Hub,True,2018-02-25
