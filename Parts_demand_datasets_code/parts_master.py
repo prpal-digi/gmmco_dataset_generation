@@ -1,8 +1,15 @@
 """
 Generator: part_master_raw.xlsx
-RAW TABLE R2 — CAT SIS / SAP Material Master
+RAW TABLE R2 -- CAT SIS / SAP Material Master
 Grain: One row = one unique part number (catalogue record)
-~400 records
+~400 records (fixed catalogue of 34 real parts + synthetic long-tail parts,
+all consistently using shared vendor_id pool)
+
+v2 changes:
+- vendor_id_primary drawn ONLY from shared_reference.VENDOR_IDS so it
+  matches vendor_master_raw exactly
+- Added noise: missing optional fields, inconsistent casing in category text,
+  occasional duplicate-looking entries (supersession chains)
 """
 
 import random
@@ -13,7 +20,11 @@ from openpyxl import load_workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-RANDOM_SEED = 42
+from shared_reference import (
+    RANDOM_SEED, VENDOR_IDS, PART_CATEGORIES, SUB_CATEGORIES,
+    PART_CATALOGUE, PART_NUMBERS,
+)
+
 random.seed(RANDOM_SEED)
 np.random.seed(RANDOM_SEED)
 fake = Faker("en_IN")
@@ -22,25 +33,10 @@ Faker.seed(RANDOM_SEED)
 OUTPUT_PATH = "part_master_raw.xlsx"
 NUM_RECORDS = 400
 
-PART_CATEGORIES = ["Engine", "Undercarriage", "Hydraulics", "Electrical", "Filters", "Seals", "Drivetrain", "Structural"]
-SUB_CATEGORIES = {
-    "Engine": ["Lubrication", "Fuel System", "Cooling", "Valve Train", "Crankshaft", "Turbocharger"],
-    "Undercarriage": ["Track Chain", "Track Roller", "Idler", "Sprocket", "Track Link", "Carrier Roller"],
-    "Hydraulics": ["Cylinder Seals", "Pump Assembly", "Control Valve", "Hydraulic Hose", "Swing Motor", "Travel Motor"],
-    "Electrical": ["Alternator", "Starter Motor", "Sensors", "Harness", "Battery", "ECM"],
-    "Filters": ["Engine Oil", "Fuel Primary", "Fuel Secondary", "Air Primary", "Air Secondary", "Hydraulic"],
-    "Seals": ["O-Ring Kit", "Seal Kit", "Gasket Set", "Lip Seal", "Wiper Seal", "Dust Seal"],
-    "Drivetrain": ["Final Drive", "Swing Bearing", "Travel Gearbox", "Coupling", "Sprocket Hub"],
-    "Structural": ["Boom Pin", "Bucket Adapter", "Tooth Adapter", "Wear Plate", "Cutting Edge"],
-}
-
 MACHINE_MODELS = ["336D", "349E", "352F", "374F", "320D", "330D", "390F", "345C", "365C",
                    "D9T", "D8T", "D6T", "14M", "16M", "24M", "980H", "966H", "950H",
                    "740B", "745C", "773F", "777F", "785D", "793F", "795F", "R1700G",
                    "C9", "C15", "C18", "3406"]
-
-VENDOR_IDS = ["V-0231", "V-0118", "V-0309", "V-0445", "V-0512", "V-0089", "V-0654",
-              "V-0321", "V-0178", "V-0743", "V-0890", "V-0267"]
 
 ABC_CLASSES = ["A", "A", "A", "B", "B", "C"]
 
@@ -77,52 +73,83 @@ def generate_fitment(category):
     return "|".join(random.sample(MACHINE_MODELS, min(count, len(MACHINE_MODELS))))
 
 
-def generate_part_number(idx):
+def generate_synthetic_part_number(used):
     prefix_chars = "0123456789"
     letter_chars = "ABCDEFGHJKLMNPRSTUVWXYZ"
-    num = "".join(random.choices(prefix_chars, k=1)) + random.choice(letter_chars)
-    digits = "".join(random.choices(prefix_chars, k=4))
-    return f"{num}-{digits}"
+    while True:
+        num = "".join(random.choices(prefix_chars, k=1)) + random.choice(letter_chars)
+        digits = "".join(random.choices(prefix_chars, k=4))
+        pn = f"{num}-{digits}"
+        if pn not in used:
+            return pn
 
 
 def generate_records(n):
     records = []
     used_parts = set()
-    for i in range(n):
-        while True:
-            pn = generate_part_number(i)
-            if pn not in used_parts:
-                used_parts.add(pn)
-                break
 
+    # First, include the fixed catalogue parts (so they exist in master data)
+    for pn, (category, vendor_id, base_cost, desc) in PART_CATALOGUE.items():
+        used_parts.add(pn)
+        sub_cat = random.choice(SUB_CATEGORIES[category])
+        records.append(_build_part_record(pn, category, sub_cat, vendor_id, desc))
+
+    # Fill remaining with synthetic parts (still using shared vendor pool)
+    remaining = n - len(records)
+    for _ in range(remaining):
+        pn = generate_synthetic_part_number(used_parts)
+        used_parts.add(pn)
         category = random.choice(PART_CATEGORIES)
         sub_cat = random.choice(SUB_CATEGORIES[category])
         desc_list = PART_DESC_TEMPLATES.get(category, ["Generic Part Assembly"])
         description = random.choice(desc_list)
-        abc = random.choice(ABC_CLASSES)
-        lead_time = random.choice([7, 10, 14, 21, 28, 30, 45, 60])
-        moq = random.choice([1, 1, 1, 2, 3, 4, 6, 12])
-        weight = round(random.uniform(0.2, 250.0), 3)
-        avg_life = random.choice([500, 1000, 2000, 4000, 6000, 8000, 10000, 12000, None])
-        is_consumable = True if category in ("Filters", "Seals") else random.choice([True, False])
-        superseded = f"NEW-{generate_part_number(i)}" if random.random() < 0.05 else None
+        vendor_id = random.choice(VENDOR_IDS)
+        records.append(_build_part_record(pn, category, sub_cat, vendor_id, description))
 
-        records.append({
-            "part_number": pn,
-            "part_description": description,
-            "part_category": category,
-            "component_sub_category": sub_cat,
-            "fitment_machine_models": generate_fitment(category),
-            "std_lead_time_days": lead_time,
-            "moq": moq,
-            "abc_class": abc,
-            "vendor_id_primary": random.choice(VENDOR_IDS),
-            "unit_weight_kg": weight,
-            "avg_life_smu_hours": avg_life,
-            "is_consumable": is_consumable,
-            "superseded_by": superseded,
-        })
-    return records
+    random.shuffle(records)
+    return records[:n]
+
+
+def _build_part_record(pn, category, sub_cat, vendor_id, description):
+    abc = random.choice(ABC_CLASSES)
+    lead_time = random.choice([7, 10, 14, 21, 28, 30, 45, 60])
+    moq = random.choice([1, 1, 1, 2, 3, 4, 6, 12])
+    weight = round(random.uniform(0.2, 250.0), 3)
+    avg_life = random.choice([500, 1000, 2000, 4000, 6000, 8000, 10000, 12000, None])
+    is_consumable = True if category in ("Filters", "Seals") else random.choice([True, False])
+
+    # Noise: superseded chain occasionally points to a fictitious newer part
+    superseded = None
+    if random.random() < 0.05:
+        superseded = f"NEW-{random.randint(1000,9999)}"
+
+    # Noise: category text inconsistent casing (raw SAP material group text)
+    category_raw = category
+    cat_roll = random.random()
+    if cat_roll < 0.08:
+        category_raw = category.upper()
+    elif cat_roll < 0.13:
+        category_raw = category.lower()
+
+    # Noise: occasionally missing weight or lead time (data entry gaps)
+    weight_val = weight if random.random() > 0.04 else None
+    lead_time_val = lead_time if random.random() > 0.03 else None
+
+    return {
+        "part_number": pn,
+        "part_description": description,
+        "part_category": category_raw,
+        "component_sub_category": sub_cat,
+        "fitment_machine_models": generate_fitment(category),
+        "std_lead_time_days": lead_time_val,
+        "moq": moq,
+        "abc_class": abc,
+        "vendor_id_primary": vendor_id,
+        "unit_weight_kg": weight_val,
+        "avg_life_smu_hours": avg_life,
+        "is_consumable": is_consumable,
+        "superseded_by": superseded,
+    }
 
 
 def apply_formatting(ws, df):
@@ -137,7 +164,7 @@ def apply_formatting(ws, df):
         bottom=Side(style="thin", color="BFBFBF"),
     )
     center = Alignment(horizontal="center", vertical="center")
-    left = Alignment(horizontal="left", vertical="center", wrap_text=False)
+    left = Alignment(horizontal="left", vertical="center")
 
     for col_idx, col_name in enumerate(df.columns, 1):
         cell = ws.cell(row=1, column=col_idx, value=col_name)

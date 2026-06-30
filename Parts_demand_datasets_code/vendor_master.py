@@ -1,8 +1,18 @@
 """
 Generator: vendor_master_raw.xlsx
-RAW TABLE R5 — SAP MM Vendor Master (XK03)
+RAW TABLE R5 -- SAP MM Vendor Master (XK03)
 Grain: One row = one vendor
-~400 records (expanded vendor universe)
+~400 records -- the fixed 18 vendors referenced by part_master /
+purchase_orders ALWAYS appear (consistent FK), padded with additional
+inactive/long-tail vendors to reach 400 rows.
+
+v2 changes:
+- vendor_id values now match shared_reference.VENDOR_IDS exactly for the
+  core 18 vendors used elsewhere; remaining rows are plausible but inactive
+  vendors (never referenced elsewhere -- this is realistic, most SAP
+  vendor masters have far more vendors than are actively used)
+- Noise: blank optional fields, inconsistent city casing, occasional
+  duplicate-looking vendor name variants
 """
 
 import random
@@ -13,7 +23,10 @@ from openpyxl import load_workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-RANDOM_SEED = 42
+from shared_reference import (
+    RANDOM_SEED, VENDOR_IDS, VENDOR_NAMES, VENDOR_LEAD_TIME_PROFILE,
+)
+
 random.seed(RANDOM_SEED)
 np.random.seed(RANDOM_SEED)
 fake = Faker("en_IN")
@@ -30,92 +43,98 @@ INDIAN_CITIES = [
     "Amritsar", "Visakhapatnam", "Chandigarh", "Hosur", "Tumkur",
 ]
 
+CITY_CASE_NOISE = lambda c: random.choice([c, c.upper(), c.lower()])
+
 PART_CATEGORIES_SUPPLIED = [
     "Engine", "Undercarriage", "Hydraulics", "Electrical", "Filters",
     "Seals", "Drivetrain", "Structural",
 ]
 
-VENDOR_NAME_SUFFIXES = [
+EXTRA_VENDOR_PREFIXES = [
+    "EngineMax", "MetalWorks", "TechSupply", "FleetParts", "IndoParts",
+    "ShreeParts", "JayaAuto", "VijayAuto", "PrabhuAuto", "SunriseAuto",
+    "StarParts", "EagleParts", "ApexAuto", "PinnacleAuto", "ZenithParts",
+    "PrimeMax", "TopGear", "SuperParts", "MegaParts", "TurboParts",
+    "UltraParts", "HyperParts", "OmniParts", "GlobalParts", "UniParts",
+    "MultiParts", "AllParts", "BestParts", "NovaParts", "DynaAuto",
+    "AceParts", "RoyalAuto", "NationalParts", "ContinentalAuto",
+]
+
+EXTRA_VENDOR_SUFFIXES = [
     "Industries", "Supplies", "Trading Co", "Pvt Ltd", "Ltd",
     "Enterprises", "Parts Co", "Auto Parts", "Engineering Works",
     "Components", "Solutions", "Distributors", "Manufacturers",
-    "Engineering Pvt Ltd", "Parts Pvt Ltd", "Auto Pvt Ltd",
-]
-
-VENDOR_NAME_PREFIXES = [
-    "TrackTech", "FilterPro", "HydroSeal", "CatParts", "EngineMax",
-    "PowerDrive", "SealMaster", "AutoParts", "HeavyDuty", "MetalWorks",
-    "PrimeAuto", "TechSupply", "FleetParts", "IndoParts", "BharatAuto",
-    "RajAuto", "ShivShakti", "Maruthi", "Ganesh", "VenkataParts",
-    "SriVenkatesh", "RamParts", "KrishnaAuto", "SaiAuto", "AmritAuto",
-    "HarAuto", "ShreeParts", "JayaAuto", "VijayAuto", "PrabhuAuto",
-    "SunriseAuto", "StarParts", "EagleParts", "ApexAuto", "PinnacleAuto",
-    "ZenithParts", "PrimeMax", "TopGear", "SuperParts", "MegaParts",
-    "TurboParts", "UltraParts", "HyperParts", "OmniParts", "GlobalParts",
-    "UniParts", "MultiParts", "AllParts", "BestParts", "NovaParts",
 ]
 
 
-def generate_vendor_name(idx):
-    prefix = random.choice(VENDOR_NAME_PREFIXES)
-    suffix = random.choice(VENDOR_NAME_SUFFIXES)
-    return f"{prefix} {suffix}"
+def generate_extra_vendor_name(used):
+    while True:
+        name = f"{random.choice(EXTRA_VENDOR_PREFIXES)} {random.choice(EXTRA_VENDOR_SUFFIXES)}"
+        if name not in used:
+            return name
 
 
 def generate_parts_supplied():
     count = random.randint(1, 4)
     cats = random.sample(PART_CATEGORIES_SUPPLIED, min(count, len(PART_CATEGORIES_SUPPLIED)))
-    return ", ".join(cats)
+    sep = random.choice([", ", ",", " | "])
+    return sep.join(cats)
 
 
-def compute_risk_tier(on_time_pct, lead_time_std):
-    if on_time_pct >= 92 and lead_time_std <= 2.0:
-        return "LOW"
-    elif on_time_pct >= 80 and lead_time_std <= 4.5:
-        return "MEDIUM"
-    else:
-        return "HIGH"
+def build_vendor_record(vendor_id, vendor_name, fixed_lead_time=None):
+    avg_lead = fixed_lead_time if fixed_lead_time is not None else round(random.uniform(5.0, 45.0), 1)
+    lead_std = round(random.uniform(0.5, 8.0), 2)
+    p90_lead = round(avg_lead + lead_std * 1.3, 1)
+    on_time_pct = round(random.uniform(60.0, 99.0), 2)
+    reject_pct = round(random.uniform(0.1, 5.5), 2)
+    is_preferred = random.random() < 0.35
+    has_emergency = random.random() < 0.22
+    min_order_val = round(random.choice([5000, 10000, 15000, 20000, 25000, 50000, 75000, 100000]), 2)
+    parts_supplied = generate_parts_supplied()
+    city = CITY_CASE_NOISE(random.choice(INDIAN_CITIES))
+
+    # Noise: occasionally missing optional fields
+    min_order_val_out = min_order_val if random.random() > 0.05 else None
+    reject_pct_out = reject_pct if random.random() > 0.03 else None
+
+    return {
+        "vendor_id": vendor_id,
+        "vendor_name": vendor_name,
+        "vendor_city": city,
+        "avg_lead_time_days": avg_lead,
+        "lead_time_std_dev": lead_std,
+        "p90_lead_time_days": p90_lead,
+        "on_time_delivery_pct": on_time_pct,
+        "quality_reject_pct": reject_pct_out,
+        "parts_supplied": parts_supplied,
+        "is_preferred_vendor": is_preferred,
+        "min_order_value_inr": min_order_val_out,
+        "has_emergency_supply": has_emergency,
+    }
 
 
 def generate_records(n):
     records = []
-    used_names = set()
+    used_names = set(VENDOR_NAMES.values())
 
-    for i in range(n):
-        vendor_id = f"V-{1000 + i:04d}"
+    # 1. Core vendors that MUST match part_master / purchase_orders exactly
+    for vid in VENDOR_IDS:
+        records.append(build_vendor_record(vid, VENDOR_NAMES[vid], VENDOR_LEAD_TIME_PROFILE[vid]))
 
-        while True:
-            name = generate_vendor_name(i)
-            if name not in used_names:
-                used_names.add(name)
-                break
+    # 2. Pad with additional long-tail / inactive vendors to reach n
+    next_id = 1000
+    while len(records) < n:
+        vendor_id = f"V-{next_id:04d}"
+        if vendor_id in VENDOR_IDS:
+            next_id += 1
+            continue
+        name = generate_extra_vendor_name(used_names)
+        used_names.add(name)
+        records.append(build_vendor_record(vendor_id, name))
+        next_id += 1
 
-        city = random.choice(INDIAN_CITIES)
-        avg_lead = round(random.uniform(5.0, 45.0), 1)
-        lead_std = round(random.uniform(0.5, 8.0), 2)
-        p90_lead = round(avg_lead + lead_std * 1.3, 1)
-        on_time_pct = round(random.uniform(65.0, 99.0), 2)
-        reject_pct = round(random.uniform(0.1, 4.5), 2)
-        is_preferred = random.random() < 0.40
-        has_emergency = random.random() < 0.25
-        min_order_val = round(random.choice([5000, 10000, 15000, 20000, 25000, 50000, 75000, 100000]), 2)
-        parts_supplied = generate_parts_supplied()
-
-        records.append({
-            "vendor_id": vendor_id,
-            "vendor_name": name,
-            "vendor_city": city,
-            "avg_lead_time_days": avg_lead,
-            "lead_time_std_dev": lead_std,
-            "p90_lead_time_days": p90_lead,
-            "on_time_delivery_pct": on_time_pct,
-            "quality_reject_pct": reject_pct,
-            "parts_supplied": parts_supplied,
-            "is_preferred_vendor": is_preferred,
-            "min_order_value_inr": min_order_val,
-            "has_emergency_supply": has_emergency,
-        })
-    return records
+    random.shuffle(records)
+    return records[:n]
 
 
 def apply_formatting(ws, df):

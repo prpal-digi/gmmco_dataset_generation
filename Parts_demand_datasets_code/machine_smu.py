@@ -1,8 +1,16 @@
 """
 Generator: machine_smu_raw.xlsx
-RAW TABLE R7 — VisionLink Telematics Daily SMU Reading Per Machine
+RAW TABLE R7 -- VisionLink Telematics Daily SMU Reading Per Machine
 Grain: One row = one machine x one reading date
 ~400 records
+
+v2 changes:
+- Single customer (CAT/Gmmco internal fleet) -- customer_id column REMOVED
+- Branches restricted to NGP / CHN
+- Added engine_serial_number and chassis_serial_number columns (linked,
+  consistent per machine via shared_reference.build_machine_pool)
+- Noise: occasional missing SMU reading, inconsistent branch casing,
+  out-of-order/duplicate reading dates, blank fleet_assignment
 """
 
 import random
@@ -14,7 +22,10 @@ from openpyxl import load_workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-RANDOM_SEED = 42
+from shared_reference import (
+    RANDOM_SEED, CANONICAL_BRANCHES, BRANCH_RAW_VARIANTS, build_machine_pool,
+)
+
 random.seed(RANDOM_SEED)
 np.random.seed(RANDOM_SEED)
 fake = Faker("en_IN")
@@ -23,31 +34,10 @@ Faker.seed(RANDOM_SEED)
 OUTPUT_PATH = "machine_smu_raw.xlsx"
 NUM_RECORDS = 400
 
-BRANCHES = ["HSR", "BLR", "DEL", "HYD", "CHN", "MUM", "NGP", "VZG", "JAI", "AMD"]
-
-MACHINE_MODELS = [
-    "336D", "349E", "352F", "374F", "320D", "330D", "390F", "345C", "365C",
-    "D9T", "D8T", "D6T", "14M", "16M", "24M", "980H", "966H", "950H",
-    "740B", "745C", "773F", "777F", "785D", "793F", "795F",
-    "336E", "349F", "352", "374", "395",
-]
-
 WARRANTY_STATUSES = ["ACTIVE", "EXPIRED", "CVA"]
+FLEET_ASSIGNMENTS = ["Mining", "Construction", "Quarrying", "Infrastructure"]
 
-FLEET_ASSIGNMENTS = ["Mining", "Construction", "Quarrying", "Infrastructure", "Agriculture", "Government"]
-
-CUSTOMER_IDS = [f"CUST-{100 + i}" for i in range(1, 120)]
-
-SERVICE_INTERVALS = {
-    "336D": 500, "349E": 500, "352F": 500, "374F": 500, "320D": 500,
-    "330D": 500, "390F": 500, "345C": 500, "365C": 500,
-    "D9T": 500, "D8T": 500, "D6T": 500,
-    "14M": 500, "16M": 500, "24M": 500,
-    "980H": 500, "966H": 500, "950H": 500,
-    "740B": 500, "745C": 500, "773F": 500, "777F": 500,
-    "785D": 500, "793F": 500, "795F": 500,
-    "336E": 500, "349F": 500, "352": 500, "374": 500, "395": 500,
-}
+SERVICE_INTERVAL = 500
 
 MODEL_DAILY_SMU = {
     "336D": (5.5, 8.5), "349E": (6.0, 9.5), "352F": (6.5, 10.0), "374F": (7.0, 11.0),
@@ -57,50 +47,66 @@ MODEL_DAILY_SMU = {
     "980H": (6.0, 10.0), "966H": (5.5, 9.0), "950H": (5.0, 8.5),
     "740B": (8.0, 13.0), "745C": (8.5, 14.0), "773F": (9.0, 15.0),
     "777F": (9.5, 16.0), "785D": (10.0, 17.0), "793F": (11.0, 18.0), "795F": (12.0, 20.0),
-    "336E": (5.5, 8.5), "349F": (6.0, 9.5), "352": (6.5, 10.0), "374": (7.0, 11.0), "395": (7.5, 12.0),
 }
+
+
+def branch_for(canonical):
+    candidates = [b for b in BRANCH_RAW_VARIANTS if
+                  (canonical == "NGP" and ("NGP" in b.upper() or "NAG" in b.upper())) or
+                  (canonical == "CHN" and ("CHN" in b.upper() or "CHE" in b.upper()))]
+    return random.choice(candidates) if candidates else canonical
 
 
 def generate_records(n):
     records = []
-    machine_pool_size = 120
-    machines = []
-    for i in range(machine_pool_size):
-        model = random.choice(MACHINE_MODELS)
-        min_r, max_r = MODEL_DAILY_SMU.get(model, (5.0, 9.0))
+    machine_pool = build_machine_pool(pool_size=120)
+
+    # Force pool branches to canonical NGP/CHN only (shared pool already
+    # uses CANONICAL_BRANCHES but reassert for safety)
+    for m in machine_pool:
+        if m["branch_cd"] not in CANONICAL_BRANCHES:
+            m["branch_cd"] = random.choice(CANONICAL_BRANCHES)
+
+    machine_state = {}
+    for m in machine_pool:
+        min_r, max_r = MODEL_DAILY_SMU.get(m["machine_model"], (5.0, 9.0))
         daily_rate = round(random.uniform(min_r, max_r), 2)
-        machines.append({
-            "machine_id": f"M-{70000 + i + 1}",
-            "customer_id": random.choice(CUSTOMER_IDS),
-            "machine_model": model,
+        machine_state[m["machine_id"]] = {
+            **m,
             "base_smu": random.randint(500, 22000),
             "daily_rate": daily_rate,
-            "branch_cd": random.choice(BRANCHES),
+            "warranty_status": random.choices(WARRANTY_STATUSES, weights=[0.25, 0.60, 0.15])[0],
             "fleet_assignment": random.choice(FLEET_ASSIGNMENTS),
-            "warranty_status": random.choices(
-                WARRANTY_STATUSES, weights=[0.25, 0.60, 0.15]
-            )[0],
-        })
+        }
 
     reading_dates = [date(2026, 3, 14) - timedelta(days=i) for i in range(7)]
     used_combos = set()
 
     while len(records) < n:
-        machine = random.choice(machines)
+        machine_id = random.choice(list(machine_state.keys()))
+        machine = machine_state[machine_id]
         reading_date = random.choice(reading_dates)
-        key = (machine["machine_id"], reading_date)
-        if key in used_combos:
+        key = (machine_id, reading_date)
+
+        # Noise: small chance of allowing a duplicate reading (sensor resend)
+        if key in used_combos and random.random() > 0.02:
             continue
         used_combos.add(key)
 
         days_offset = (date(2026, 3, 14) - reading_date).days
         current_smu = int(machine["base_smu"] + machine["daily_rate"] * (30 - days_offset))
 
-        svc_interval = SERVICE_INTERVALS.get(machine["machine_model"], 500)
-        smu_mod = current_smu % svc_interval
-        next_service_smu = current_smu + (svc_interval - smu_mod)
+        # Noise: occasional sensor glitch -- SMU reading missing or stale (0)
+        smu_roll = random.random()
+        if smu_roll < 0.02:
+            current_smu_val = None
+        elif smu_roll < 0.03:
+            current_smu_val = 0
+        else:
+            current_smu_val = current_smu
 
-        # Randomly make some overdue
+        smu_mod = current_smu % SERVICE_INTERVAL
+        next_service_smu = current_smu + (SERVICE_INTERVAL - smu_mod)
         if random.random() < 0.10:
             next_service_smu = current_smu - random.randint(10, 150)
 
@@ -108,17 +114,32 @@ def generate_records(n):
         if current_smu > 12000 and warranty_status == "ACTIVE":
             warranty_status = "EXPIRED"
 
+        # Noise: inconsistent warranty status casing
+        if random.random() < 0.05:
+            warranty_status = warranty_status.lower()
+
+        branch_raw = branch_for(machine["branch_cd"])
+
+        # Noise: occasional blank fleet_assignment
+        fleet_val = machine["fleet_assignment"] if random.random() > 0.04 else None
+
+        # Noise: occasional missing chassis or engine serial (legacy machine
+        # not yet fully registered in CAT SIS)
+        chassis_val = machine["chassis_serial_number"] if random.random() > 0.03 else None
+        engine_val = machine["engine_serial_number"] if random.random() > 0.04 else None
+
         records.append({
-            "machine_id": machine["machine_id"],
-            "customer_id": machine["customer_id"],
+            "machine_id": machine_id,
+            "chassis_serial_number": chassis_val,
+            "engine_serial_number": engine_val,
             "machine_model": machine["machine_model"],
-            "current_smu_hours": current_smu,
+            "current_smu_hours": current_smu_val,
             "smu_reading_date": reading_date.strftime("%Y-%m-%d"),
-            "branch_cd": machine["branch_cd"],
+            "branch_cd": branch_raw,
             "warranty_status": warranty_status,
             "next_service_smu": next_service_smu,
             "avg_daily_smu_rate": machine["daily_rate"],
-            "fleet_assignment": machine["fleet_assignment"],
+            "fleet_assignment": fleet_val,
         })
 
     return records[:n]
@@ -152,15 +173,19 @@ def apply_formatting(ws, df):
 
     for row_idx in range(2, len(df) + 2):
         try:
-            curr = int(ws.cell(row=row_idx, column=smu_col).value or 0)
+            curr_val = ws.cell(row=row_idx, column=smu_col).value
+            curr = int(curr_val) if curr_val not in (None, "") else None
             next_s = int(ws.cell(row=row_idx, column=next_smu_col).value or 0)
-            gap = next_s - curr
-            if gap < 0:
-                row_fill = overdue_fill
-            elif gap <= 100:
-                row_fill = due_soon_fill
-            else:
+            if curr is None:
                 row_fill = alt_fill if row_idx % 2 == 0 else normal_fill
+            else:
+                gap = next_s - curr
+                if gap < 0:
+                    row_fill = overdue_fill
+                elif gap <= 100:
+                    row_fill = due_soon_fill
+                else:
+                    row_fill = alt_fill if row_idx % 2 == 0 else normal_fill
         except Exception:
             row_fill = alt_fill if row_idx % 2 == 0 else normal_fill
 
@@ -172,8 +197,8 @@ def apply_formatting(ws, df):
             cell.alignment = left
 
     col_widths = {
-        "machine_id": 14, "customer_id": 14, "machine_model": 15,
-        "current_smu_hours": 18, "smu_reading_date": 18,
+        "machine_id": 14, "chassis_serial_number": 22, "engine_serial_number": 20,
+        "machine_model": 15, "current_smu_hours": 18, "smu_reading_date": 18,
         "branch_cd": 11, "warranty_status": 17, "next_service_smu": 18,
         "avg_daily_smu_rate": 20, "fleet_assignment": 18,
     }

@@ -1,8 +1,14 @@
 """
 Generator: parts_consumption_raw.xlsx
-RAW TABLE R1 — SAP MM Goods Issue Records (Movement Type 261/201)
+RAW TABLE R1 -- SAP MM Goods Issue Records (Movement Type 261/201)
 Grain: One row = one goods-issue line item (one part issued against one job)
 ~400 records
+
+v2 changes:
+- Branches restricted to NGP (Nagpur) / CHN (Chennai) only
+- part_number references pulled from shared_reference (consistent FKs)
+- Heavier, realistic data noise: blanks, typos, duplicate txns,
+  inconsistent date formats, stray whitespace, occasional bad qty values
 """
 
 import random
@@ -14,7 +20,11 @@ from openpyxl import load_workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-RANDOM_SEED = 42
+from shared_reference import (
+    RANDOM_SEED, CANONICAL_BRANCHES, BRANCH_RAW_VARIANTS, PLANT_CODE_MAP,
+    PART_NUMBERS, PART_DESC_RAW_VARIANTS,
+)
+
 random.seed(RANDOM_SEED)
 np.random.seed(RANDOM_SEED)
 fake = Faker("en_IN")
@@ -23,51 +33,9 @@ Faker.seed(RANDOM_SEED)
 OUTPUT_PATH = "parts_consumption_raw.xlsx"
 NUM_RECORDS = 400
 
-PART_NUMBERS = [
-    "4T-1234", "1R-0750", "7X-2200", "9X-4410", "3S-0220", "6I-6561",
-    "2W-8810", "5P-0712", "8T-4121", "1K-6649", "4C-4038", "0R-8782",
-    "6V-2150", "3G-4153", "9U-7991", "1W-0555", "5M-2894", "8J-6710",
-    "2P-5765", "7C-9829", "4B-3440", "1S-3520", "6K-0762", "3T-8811",
-    "9J-2041", "5R-4590", "2V-8830", "8P-1243", "4W-3311", "1U-6620"
-]
-
-PART_DESC_RAW = {
-    "4T-1234": ["trk link asy", "TRACK LINK ASSY", "Track Link Assembly", "trk link assembly"],
-    "1R-0750": ["Eng Oil Filter", "ENG OIL FILTER", "engine oil filter", "Oil Filter-Engine"],
-    "7X-2200": ["Hyd Seal Kit", "HYD SEAL KIT", "hydraulic seal kit", "HYDRAULIC SEAL KIT"],
-    "9X-4410": ["Specialty Idler Seal", "spec idler seal", "SPECIALTY IDLER SEAL", "Idler Seal Assy"],
-    "3S-0220": ["Fuel Filter Assy", "FUEL FILTER", "fuel filter assembly", "Fuel Fltr Asy"],
-    "6I-6561": ["coolant hose", "COOLANT HOSE", "Coolant Hose Assy", "clnt hse asy"],
-    "2W-8810": ["Swing Motor Seal", "swing mtr seal", "SWING MOTOR SEAL", "Swng Mtr Seal Kit"],
-    "5P-0712": ["Final Drive Sprocket", "FINAL DRV SPROCKET", "fin drv sprocket", "Final Drive Spkt"],
-    "8T-4121": ["Hydraulic Pump Seal", "hyd pump seal", "HYD PUMP SEAL KIT", "Hydr Pump Seal"],
-    "1K-6649": ["Air Filter Primary", "AIR FILTER PRI", "air fltr primary", "Air Fltr Prim"],
-    "4C-4038": ["Alternator Belt", "ALT BELT", "alternator belt", "Altr Belt"],
-    "0R-8782": ["Turbocharger Assy", "turbo assy", "TURBOCHARGER ASSY", "Turbo Charger"],
-    "6V-2150": ["Track Roller", "track roller", "TRACK ROLLER", "Trk Roller Assy"],
-    "3G-4153": ["Front Idler Assy", "FRONT IDLER ASSY", "front idler assembly", "Frnt Idlr Asy"],
-    "9U-7991": ["Bucket Pin", "BUCKET PIN", "bucket pin assy", "Bkt Pin"],
-    "1W-0555": ["Boom Cylinder Seal", "BOOM CYL SEAL", "boom cyl seal kit", "Bm Cyl Seal"],
-    "5M-2894": ["Fuel Injection Pump", "FUEL INJ PUMP", "fuel inj pump assy", "Fuel Inj Pump"],
-    "8J-6710": ["Water Pump Assy", "water pump assy", "WATER PUMP ASSY", "Wtr Pump Asy"],
-    "2P-5765": ["Radiator Core", "RADIATOR CORE", "radiator core assy", "Rad Core"],
-    "7C-9829": ["Boom Tooth Adapter", "BOOM TOOTH ADPTR", "boom tooth adapter", "Tooth Adapter"],
-    "4B-3440": ["Control Valve Kit", "CTRL VALVE KIT", "ctrl valve kit", "Control Vlv Kit"],
-    "1S-3520": ["Swing Bearing", "SWING BEARING", "swing bearing assy", "Swng Brng"],
-    "6K-0762": ["Connecting Rod Bearing", "CONN ROD BEARING", "conn rod brng", "Con Rod Brg"],
-    "3T-8811": ["Piston Ring Set", "PISTON RING SET", "piston ring set", "Pist Ring Set"],
-    "9J-2041": ["Undercarriage Bolt Kit", "UC BOLT KIT", "uc bolt kit", "U/C Bolt Kit"],
-    "5R-4590": ["Main Hydraulic Filter", "MAIN HYD FILTER", "main hyd fltr", "Main Hyd Filtr"],
-    "2V-8830": ["Cylinder Liner", "CYLINDER LINER", "cyl liner", "Cylinder Linr"],
-    "8P-1243": ["Bucket Adapter", "BUCKET ADAPTER", "bucket adptr", "Bkt Adapter"],
-    "4W-3311": ["Engine Valve Cover Gasket", "ENG VLV CVR GSKT", "eng vlv cvr gask", "Vlave Cvr Gsk"],
-    "1U-6620": ["Track Chain Assembly", "TRACK CHAIN ASSY", "track chain assy", "Trk Chn Asy"],
-}
-
-BRANCHES = ["HSR", "hsr", "BLR", "blr", "DEL", "del", "HYD", "hyd", "CHN", "chn", "MUM", "mum"]
-CANONICAL_BRANCHES = ["HSR", "BLR", "DEL", "HYD", "CHN", "MUM"]
 MOVEMENT_TYPES = ["261", "261", "261", "261", "201", "551"]
-UOMS = ["EA", "ea", "Ea", "KG", "L"]
+UOMS = ["EA", "ea", "Ea", "KG", "L", "NOS", "PCS"]
+DATE_FORMATS = ["%Y-%m-%d", "%d-%m-%Y", "%d/%m/%Y", "%Y/%m/%d"]
 
 
 def random_date(start_date, end_date):
@@ -75,54 +43,112 @@ def random_date(start_date, end_date):
     return start_date + timedelta(days=random.randint(0, delta.days))
 
 
+def branch_for(canonical):
+    candidates = [b for b in BRANCH_RAW_VARIANTS if
+                  (canonical == "NGP" and ("NGP" in b.upper() or "NAG" in b.upper())) or
+                  (canonical == "CHN" and ("CHN" in b.upper() or "CHE" in b.upper()))]
+    return random.choice(candidates) if candidates else canonical
+
+
 def generate_records(n):
     records = []
     start_date = date(2025, 1, 1)
     end_date = date(2026, 3, 31)
 
-    job_pool = [f"WO-{random.randint(80000, 99999)}" for _ in range(100)]
-    job_pool_raw = [j.lower() if random.random() < 0.05 else j for j in job_pool]
+    job_pool = [f"WO-{random.randint(80000, 99999)}" for _ in range(110)]
+    job_pool_raw = []
+    for j in job_pool:
+        roll = random.random()
+        if roll < 0.06:
+            job_pool_raw.append(j.lower())
+        elif roll < 0.09:
+            job_pool_raw.append(" " + j + " ")
+        else:
+            job_pool_raw.append(j)
+
+    txn_counter = 440000
+    seen_txn_ids = set()
 
     for i in range(n):
+        canonical_branch = random.choice(CANONICAL_BRANCHES)
         part_num = random.choice(PART_NUMBERS)
-        part_num_raw = part_num + ("  " if random.random() < 0.04 else "")
-        branch_raw = random.choice(BRANCHES)
-        branch_canonical = branch_raw.upper()
-        issue_date = random_date(start_date, end_date)
-        movement_type = random.choice(MOVEMENT_TYPES)
 
-        if movement_type == "261":
-            qty = round(random.uniform(1, 12), 0)
-        elif movement_type == "201":
-            qty = round(random.uniform(1, 5), 0)
+        noise_roll = random.random()
+        if noise_roll < 0.05:
+            part_num_raw = part_num + "  "
+        elif noise_roll < 0.08:
+            part_num_raw = " " + part_num
+        elif noise_roll < 0.10:
+            part_num_raw = part_num.lower()
         else:
-            qty = round(random.uniform(1, 3), 0)
+            part_num_raw = part_num
+
+        branch_raw = branch_for(canonical_branch)
+        issue_date = random_date(start_date, end_date)
+
+        movement_type = random.choice(MOVEMENT_TYPES)
+        if movement_type == "261":
+            qty = random.randint(1, 12)
+        elif movement_type == "201":
+            qty = random.randint(1, 5)
+        else:
+            qty = random.randint(1, 3)
+
+        qty_roll = random.random()
+        if qty_roll < 0.015:
+            qty = 0
+        elif qty_roll < 0.025:
+            qty = -abs(qty)
 
         uom = random.choice(UOMS)
         job_id = random.choice(job_pool_raw)
-        unit_cost = round(random.uniform(300, 25000), 2)
+
+        unit_cost = round(random.uniform(300, 32000), 2)
+        cost_roll = random.random()
+        if cost_roll < 0.03:
+            unit_cost_val = f"Rs.{unit_cost:,.2f}"
+        elif cost_roll < 0.045:
+            unit_cost_val = None
+        else:
+            unit_cost_val = unit_cost
+
+        fmt = random.choices(DATE_FORMATS, weights=[0.75, 0.10, 0.08, 0.07])[0]
+        issue_date_str = issue_date.strftime(fmt)
+
+        desc_pool = PART_DESC_RAW_VARIANTS.get(part_num, ["Generic Part"])
+        part_desc = random.choice(desc_pool) if random.random() > 0.02 else None
+
+        txn_id = f"GI-{txn_counter}"
+        txn_counter += random.randint(1, 3)
+
+        if random.random() < 0.01 and seen_txn_ids:
+            txn_id = random.choice(list(seen_txn_ids))
+        else:
+            seen_txn_ids.add(txn_id)
+
+        issued_by = f"USR{random.randint(1000, 9999)}" if random.random() > 0.04 else None
+        job_stage = random.choice(["DISASSEMBLY", "INSPECTION", "REASSEMBLY", "TESTING", "CLEANING", None])
+
+        plant_cd = PLANT_CODE_MAP.get(canonical_branch, "1001")
+        if random.random() < 0.02:
+            plant_cd = plant_cd[:-1] + str(random.randint(0, 9))
 
         records.append({
-            "txn_id": f"GI-{440000 + i + 1}",
+            "txn_id": txn_id,
             "job_id": job_id,
             "part_number": part_num_raw,
-            "part_desc_raw": random.choice(PART_DESC_RAW[part_num]),
-            "qty_issued": int(qty),
+            "part_desc_raw": part_desc,
+            "qty_issued": qty,
             "uom": uom,
-            "issue_date": issue_date.strftime("%Y-%m-%d"),
+            "issue_date": issue_date_str,
             "branch_cd": branch_raw,
-            "plant_cd": f"P{canonical_plant(branch_canonical)}",
-            "unit_cost_inr": unit_cost,
+            "plant_cd": plant_cd,
+            "unit_cost_inr": unit_cost_val,
             "movement_type": movement_type,
-            "issued_by_user_id": f"USR{random.randint(1000, 9999)}",
-            "job_stage": random.choice(["DISASSEMBLY", "INSPECTION", "REASSEMBLY", "TESTING", "CLEANING"]),
+            "issued_by_user_id": issued_by,
+            "job_stage": job_stage,
         })
     return records
-
-
-def canonical_plant(branch):
-    mapping = {"HSR": "1001", "BLR": "1002", "DEL": "1003", "HYD": "1004", "CHN": "1005", "MUM": "1006"}
-    return mapping.get(branch, "1001")
 
 
 def apply_formatting(ws, df):

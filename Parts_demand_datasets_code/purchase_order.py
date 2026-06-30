@@ -1,8 +1,14 @@
 """
 Generator: purchase_orders_raw.xlsx
-RAW TABLE R4 — SAP MM Purchase Order History (ME2M)
+RAW TABLE R4 -- SAP MM Purchase Order History (ME2M)
 Grain: One row = one PO line item
 ~400 records
+
+v2 changes:
+- Branches restricted to NGP / CHN only
+- vendor_id / part_number consistent with shared_reference catalogue
+- Noise: occasional missing promised_delivery_date, price typos,
+  inconsistent status casing, duplicate-ish PO lines
 """
 
 import random
@@ -14,7 +20,11 @@ from openpyxl import load_workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-RANDOM_SEED = 42
+from shared_reference import (
+    RANDOM_SEED, CANONICAL_BRANCHES, BRANCH_RAW_VARIANTS,
+    PART_NUMBERS, PART_CATALOGUE, VENDOR_IDS, VENDOR_LEAD_TIME_PROFILE,
+)
+
 random.seed(RANDOM_SEED)
 np.random.seed(RANDOM_SEED)
 fake = Faker("en_IN")
@@ -23,40 +33,17 @@ Faker.seed(RANDOM_SEED)
 OUTPUT_PATH = "purchase_orders_raw.xlsx"
 NUM_RECORDS = 400
 
-PART_NUMBERS = [
-    "4T-1234", "1R-0750", "7X-2200", "9X-4410", "3S-0220", "6I-6561",
-    "2W-8810", "5P-0712", "8T-4121", "1K-6649", "4C-4038", "0R-8782",
-    "6V-2150", "3G-4153", "9U-7991", "1W-0555", "5M-2894", "8J-6710",
-    "2P-5765", "7C-9829", "4B-3440", "1S-3520", "6K-0762", "3T-8811",
-    "9J-2041", "5R-4590", "2V-8830", "8P-1243", "4W-3311", "1U-6620",
-]
-
-VENDOR_IDS = ["V-0231", "V-0118", "V-0309", "V-0445", "V-0512", "V-0089", "V-0654",
-              "V-0321", "V-0178", "V-0743", "V-0890", "V-0267"]
-
-BRANCHES = ["HSR", "BLR", "DEL", "HYD", "CHN", "MUM"]
-
-VENDOR_LEAD_TIMES = {
-    "V-0231": 23, "V-0118": 6, "V-0309": 17, "V-0445": 9, "V-0512": 14,
-    "V-0089": 30, "V-0654": 20, "V-0321": 12, "V-0178": 8, "V-0743": 25,
-    "V-0890": 18, "V-0267": 11,
-}
-
-UNIT_COSTS = {
-    "4T-1234": 18450, "1R-0750": 640, "7X-2200": 1240, "9X-4410": 12400,
-    "3S-0220": 890, "6I-6561": 800, "2W-8810": 4500, "5P-0712": 9200,
-    "8T-4121": 5600, "1K-6649": 450, "4C-4038": 320, "0R-8782": 32000,
-    "6V-2150": 6800, "3G-4153": 11000, "9U-7991": 2200, "1W-0555": 3800,
-    "5M-2894": 28000, "8J-6710": 7400, "2P-5765": 15000, "7C-9829": 1800,
-    "4B-3440": 8500, "1S-3520": 22000, "6K-0762": 1900, "3T-8811": 2800,
-    "9J-2041": 550, "5R-4590": 780, "2V-8830": 14000, "8P-1243": 3100,
-    "4W-3311": 420, "1U-6620": 19500,
-}
-
 
 def random_date(start_date, end_date):
     delta = end_date - start_date
     return start_date + timedelta(days=random.randint(0, delta.days))
+
+
+def branch_for(canonical):
+    candidates = [b for b in BRANCH_RAW_VARIANTS if
+                  (canonical == "NGP" and ("NGP" in b.upper() or "NAG" in b.upper())) or
+                  (canonical == "CHN" and ("CHN" in b.upper() or "CHE" in b.upper()))]
+    return random.choice(candidates) if candidates else canonical
 
 
 def generate_records(n):
@@ -66,40 +53,54 @@ def generate_records(n):
     for i in range(n):
         po_counter += random.randint(1, 5)
         part_num = random.choice(PART_NUMBERS)
-        vendor_id = random.choice(VENDOR_IDS)
-        branch = random.choice(BRANCHES)
+
+        # vendor should usually be the part's primary vendor, but sometimes
+        # procurement uses an alternate vendor (realistic variance)
+        primary_vendor = PART_CATALOGUE.get(part_num, (None, random.choice(VENDOR_IDS), None, None))[1]
+        vendor_id = primary_vendor if random.random() > 0.15 else random.choice(VENDOR_IDS)
+
+        canonical_branch = random.choice(CANONICAL_BRANCHES)
+        branch_raw = branch_for(canonical_branch)
         po_date = random_date(date(2025, 4, 1), date(2026, 3, 10))
 
-        lead_time = VENDOR_LEAD_TIMES.get(vendor_id, 14)
-        variance = random.randint(-3, 8)
-        promised_days = lead_time + random.randint(-2, 3)
-        actual_days = lead_time + variance
+        lead_time = VENDOR_LEAD_TIME_PROFILE.get(vendor_id, 14)
+        variance = random.randint(-3, 9)
+        promised_days = int(lead_time) + random.randint(-2, 3)
+        actual_days = int(lead_time) + variance
 
         promised_delivery = po_date + timedelta(days=max(promised_days, 3))
+        # Noise: occasionally promised_delivery_date missing
+        promised_delivery_val = promised_delivery.strftime("%Y-%m-%d") if random.random() > 0.04 else None
 
         status_roll = random.random()
         if po_date > date(2026, 2, 20):
             status = random.choice(["OPEN", "OPEN", "PARTIALLY_DELIVERED"])
-        elif status_roll < 0.65:
+        elif status_roll < 0.62:
             status = "CLOSED"
-        elif status_roll < 0.80:
+        elif status_roll < 0.78:
             status = "PARTIALLY_DELIVERED"
-        elif status_roll < 0.92:
+        elif status_roll < 0.91:
             status = "OPEN"
         else:
             status = "CANCELLED"
 
+        # Noise: inconsistent status casing
+        if random.random() < 0.06:
+            status = status.lower()
+        elif random.random() < 0.10:
+            status = status.title()
+
         qty_ordered = random.choice([1, 2, 4, 6, 10, 12, 20, 24, 36, 48, 60])
 
-        if status == "CLOSED":
+        if status.upper() == "CLOSED":
             qty_received = qty_ordered
             actual_delivery = po_date + timedelta(days=max(actual_days, 1))
             lead_time_actual = actual_days
-        elif status == "PARTIALLY_DELIVERED":
+        elif status.upper() == "PARTIALLY_DELIVERED":
             qty_received = random.randint(1, max(1, qty_ordered - 1))
             actual_delivery = po_date + timedelta(days=max(actual_days, 1))
             lead_time_actual = actual_days
-        elif status in ("OPEN", "CANCELLED"):
+        elif status.upper() in ("OPEN", "CANCELLED"):
             qty_received = None
             actual_delivery = None
             lead_time_actual = None
@@ -108,23 +109,32 @@ def generate_records(n):
             actual_delivery = po_date + timedelta(days=max(actual_days, 1))
             lead_time_actual = actual_days
 
-        base_cost = UNIT_COSTS.get(part_num, round(random.uniform(500, 20000), 2))
-        unit_price = round(base_cost * random.uniform(0.95, 1.10), 2)
+        base_cost = PART_CATALOGUE.get(part_num, (None, None, round(random.uniform(500, 20000), 2), None))[2]
+        unit_price = round(base_cost * random.uniform(0.92, 1.15), 2)
 
-        is_expedited = random.random() < 0.06
+        # Noise: occasional currency-symbol-formatted price (string)
+        if random.random() < 0.04:
+            unit_price_val = f"INR {unit_price:,.2f}"
+        else:
+            unit_price_val = unit_price
+
+        is_expedited = random.random() < 0.07
+
+        # Noise: occasional duplicate po_line within same po_id (data error)
+        po_line = random.randint(1, 5)
 
         records.append({
             "po_id": f"PO-{po_counter}",
-            "po_line": random.randint(1, 5),
+            "po_line": po_line,
             "part_number": part_num,
             "vendor_id": vendor_id,
-            "branch_cd": branch,
+            "branch_cd": branch_raw,
             "qty_ordered": qty_ordered,
             "qty_received": qty_received,
             "po_date": po_date.strftime("%Y-%m-%d"),
-            "promised_delivery_date": promised_delivery.strftime("%Y-%m-%d"),
+            "promised_delivery_date": promised_delivery_val,
             "actual_delivery_date": actual_delivery.strftime("%Y-%m-%d") if actual_delivery else None,
-            "unit_price_inr": unit_price,
+            "unit_price_inr": unit_price_val,
             "status": status,
             "lead_time_actual_days": lead_time_actual,
             "expedite_flag": is_expedited,
@@ -158,7 +168,7 @@ def apply_formatting(ws, df):
         cell.border = border
 
     for row_idx in range(2, len(df) + 2):
-        status_val = str(ws.cell(row=row_idx, column=status_col).value or "")
+        status_val = str(ws.cell(row=row_idx, column=status_col).value or "").upper()
         if status_val == "OPEN":
             row_fill = open_fill
         elif status_val == "CANCELLED":
@@ -177,7 +187,7 @@ def apply_formatting(ws, df):
         "po_id": 13, "po_line": 9, "part_number": 14, "vendor_id": 11,
         "branch_cd": 11, "qty_ordered": 13, "qty_received": 13,
         "po_date": 12, "promised_delivery_date": 22, "actual_delivery_date": 22,
-        "unit_price_inr": 15, "status": 22, "lead_time_actual_days": 22,
+        "unit_price_inr": 17, "status": 22, "lead_time_actual_days": 22,
         "expedite_flag": 14,
     }
     for col_idx, col_name in enumerate(df.columns, 1):

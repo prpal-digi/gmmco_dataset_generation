@@ -1,8 +1,16 @@
 """
 Generator: afa_failure_raw.xlsx
-RAW TABLE R6 — CAT SIS / Workshop Job Lifecycle — Applied Failure Analysis Records
+RAW TABLE R6 -- CAT SIS / Workshop Job Lifecycle -- Applied Failure Analysis Records
 Grain: One row = one failure analysis event linked to one job
 ~400 records
+
+v2 changes:
+- machine_id now paired with engine_serial_number / chassis_serial_number
+  via the SAME shared machine pool as machine_smu_raw (consistent FKs)
+- Single customer context (no customer_id column needed, per Gmmco's
+  single-customer internal demo fleet)
+- Noise: occasional missing probable_cause_raw, inconsistent failure_code
+  casing, duplicate-ish afa_id collisions, blank smu_at_failure
 """
 
 import random
@@ -14,7 +22,8 @@ from openpyxl import load_workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-RANDOM_SEED = 42
+from shared_reference import RANDOM_SEED, build_machine_pool
+
 random.seed(RANDOM_SEED)
 np.random.seed(RANDOM_SEED)
 fake = Faker("en_IN")
@@ -109,8 +118,6 @@ PROBABLE_CAUSES = {
     ],
 }
 
-MACHINE_IDS = [f"M-{70000 + i}" for i in range(1, 150)]
-CUSTOMER_IDS = [f"CUST-{100 + i}" for i in range(1, 80)]
 REPAIR_CATEGORIES = ["PLANNED_PM", "FAILURE_REPAIR", "WARRANTY_REPAIR", "REWORK"]
 
 
@@ -124,52 +131,73 @@ def generate_records(n):
     start_date = date(2025, 1, 1)
     end_date = date(2026, 3, 31)
 
+    machine_pool = build_machine_pool(pool_size=120)
     job_pool = [f"WO-{random.randint(80000, 99999)}" for _ in range(200)]
-    machine_customer_map = {mid: random.choice(CUSTOMER_IDS) for mid in MACHINE_IDS}
 
     afa_counter = 8800
     recent_failures = {}
+    seen_afa_ids = set()
 
     for i in range(n):
         afa_counter += random.randint(1, 4)
         component_cat = random.choice(COMPONENT_CATEGORIES)
         failure_code = random.choice(FAILURE_CODES[component_cat])
+
+        # Noise: inconsistent failure_code casing
+        if random.random() < 0.06:
+            failure_code = failure_code.lower()
+
         cause = random.choice(PROBABLE_CAUSES[component_cat])
-        machine_id = random.choice(MACHINE_IDS)
+        # Noise: occasionally blank probable_cause_raw (analyst hasn't filled it yet)
+        cause_val = cause if random.random() > 0.04 else None
+
+        machine = random.choice(machine_pool)
         job_id = random.choice(job_pool)
         afa_date = random_date(start_date, end_date)
+
         smu = random.randint(1000, 18000)
+        # Noise: occasionally missing smu_at_failure (telematics gap)
+        smu_val = smu if random.random() > 0.03 else None
+
         parts_replaced = random.random() < 0.85
 
         repair_cat_weights = {
-            "PLANNED_PM": 0.20,
-            "FAILURE_REPAIR": 0.55,
-            "WARRANTY_REPAIR": 0.15,
-            "REWORK": 0.10,
+            "PLANNED_PM": 0.20, "FAILURE_REPAIR": 0.55,
+            "WARRANTY_REPAIR": 0.15, "REWORK": 0.10,
         }
         repair_cat = random.choices(
-            list(repair_cat_weights.keys()),
-            weights=list(repair_cat_weights.values())
+            list(repair_cat_weights.keys()), weights=list(repair_cat_weights.values())
         )[0]
 
-        # Check recurrence: same machine + same failure code within 90 days
-        key = (machine_id, failure_code)
+        key = (machine["machine_id"], failure_code.upper())
         if key in recent_failures:
-            prev_date = recent_failures[key]
-            recurrence = (afa_date - prev_date).days <= 90
+            recurrence = (afa_date - recent_failures[key]).days <= 90
         else:
             recurrence = False
         recent_failures[key] = afa_date
 
+        afa_id = f"AFA-{afa_counter}"
+        # Noise: small chance of duplicate afa_id (system resubmission)
+        if random.random() < 0.008 and seen_afa_ids:
+            afa_id = random.choice(list(seen_afa_ids))
+        else:
+            seen_afa_ids.add(afa_id)
+
+        # Noise: occasionally missing chassis/engine serial (legacy record)
+        chassis_val = machine["chassis_serial_number"] if random.random() > 0.05 else None
+        engine_val = machine["engine_serial_number"] if random.random() > 0.06 else None
+
         records.append({
-            "afa_id": f"AFA-{afa_counter}",
+            "afa_id": afa_id,
             "job_id": job_id,
-            "machine_id": machine_id,
+            "machine_id": machine["machine_id"],
+            "chassis_serial_number": chassis_val,
+            "engine_serial_number": engine_val,
             "component_category": component_cat,
             "failure_code": failure_code,
-            "probable_cause_raw": cause,
+            "probable_cause_raw": cause_val,
             "afa_date": afa_date.strftime("%Y-%m-%d"),
-            "smu_at_failure": smu,
+            "smu_at_failure": smu_val,
             "parts_replaced_flag": parts_replaced,
             "repair_category": repair_cat,
             "recurrence_flag": recurrence,
@@ -217,6 +245,7 @@ def apply_formatting(ws, df):
 
     col_widths = {
         "afa_id": 13, "job_id": 13, "machine_id": 13,
+        "chassis_serial_number": 22, "engine_serial_number": 20,
         "component_category": 20, "failure_code": 14,
         "probable_cause_raw": 40, "afa_date": 13,
         "smu_at_failure": 15, "parts_replaced_flag": 20,
