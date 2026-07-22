@@ -1,0 +1,6 @@
+bay_type,avg_dwell_hours,job_share_pct,near_capacity_threshold,critical_capacity_threshold,overflow_risk_multiplier,default_shift_hours
+General,6,40,90,95,1.0,16
+Hydraulic,14,20,90,95,1.5,16
+Overhaul,28,15,90,95,1.4,16
+Express,4,15,90,95,0.8,16
+PDI,6,10,90,95,0.5,16

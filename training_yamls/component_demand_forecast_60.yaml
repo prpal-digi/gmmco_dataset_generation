@@ -1,0 +1,104 @@
+job_name: component_category_demand_prediction_60
+description: "Component Category Demand Forecasting Model Training - 60 Day Horizon"
+model: xgboost
+model_version: v1.0
+
+ml:
+  default_model: xgboost
+  active_model_version: v1.0
+
+ml_training:
+  enable_hyperparameter_tuning: true
+  tuning_method: ray_tune
+  tuning_trials: 20
+  test_size: 0.2
+  random_state: 42
+
+delta_lake:
+  golden_dataset_path: null
+  csv_fallback_path: "component_category_demand_training_dataset.csv"
+  schema_version: "v1"
+  model_registry_path: "D:/delta_tables/model_registry"
+  model_local_path: "data/raw/ml/models/component_category_demand_forecast_model_60d"
+  expected_columns:
+    - forecast_date
+    - branch_id
+    - component_category
+    - jobs_received
+    - breakdown_jobs
+    - pm_jobs
+    - scheduled_maintenance_jobs
+    - overhaul_jobs
+    - critical_failure_jobs
+    - high_failure_jobs
+    - adhoc_jobs_count
+    - active_machine_count
+    - machines_age_gt_10_years
+    - machines_smu_gt_20000
+    - high_risk_machine_count
+    - avg_machine_age
+    - avg_smu_hours
+    - machines_due_for_service_30d
+    - machines_due_for_service_60d
+    - machines_due_for_service_90d
+    - components_consumed
+    - components_last_7_days
+    - components_last_30_days
+    - components_last_90_days
+    - avg_daily_consumption_7d
+    - avg_daily_consumption_30d
+    - avg_daily_consumption_90d
+    - components_lag_1d
+    - components_lag_7d
+    - components_lag_14d
+    - components_lag_30d
+    - consumption_growth_30d
+    - consumption_growth_90d
+    - days_since_last_consumption
+    - target_30d
+    - target_60d
+    - target_90d
+
+training_data:
+  task_type: regression
+  target_column: target_60d
+
+  feature_columns:
+    - jobs_received
+    - breakdown_jobs
+    - pm_jobs
+    - scheduled_maintenance_jobs
+    - overhaul_jobs
+    - critical_failure_jobs
+    - high_failure_jobs
+    - adhoc_jobs_count
+    - active_machine_count
+    - machines_age_gt_10_years
+    - machines_smu_gt_20000
+    - high_risk_machine_count
+    - avg_machine_age
+    - avg_smu_hours
+    - machines_due_for_service_30d
+    - machines_due_for_service_60d
+    - machines_due_for_service_90d
+    - components_consumed
+    - components_last_7_days
+    - components_last_30_days
+    - components_last_90_days
+    - avg_daily_consumption_7d
+    - avg_daily_consumption_30d
+    - avg_daily_consumption_90d
+    - components_lag_1d
+    - components_lag_7d
+    - components_lag_14d
+    - components_lag_30d
+    - consumption_growth_30d
+    - consumption_growth_90d
+    - days_since_last_consumption
+
+mlflow:
+  tracking_uri: "http://127.0.0.1:5000"
+  experiment_name: "component_category_demand_forecasting_training_60d"
+
+ray:
+  temp_dir: "D:/ray_tmp"

@@ -218,7 +218,7 @@ def assign_customer_tier(df: pd.DataFrame) -> pd.Series:
         pct_rank > 0.93,
     ]
     choices = ["Bronze", "Silver", "Gold", "Platinum"]
-    return pd.Series(np.select(conditions, choices), index=df.index)
+    return pd.Series(np.select(conditions, choices, default="Bronze"), index=df.index)
 
 
 def generate_customer_since(fake: Faker, customer_tier: str) -> str:

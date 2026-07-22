@@ -1,0 +1,144 @@
+job_name: job_volume_prediction_30
+description: "Job Volume Workload Forecasting Model Training"
+model: xgboost
+model_version: v1.0
+
+ml:
+  default_model: xgboost
+  active_model_version: v1.0
+
+ml_training:
+  enable_hyperparameter_tuning: true
+  tuning_method: ray_tune
+  tuning_trials: 20
+  test_size: 0.2
+  random_state: 42
+
+delta_lake:
+  golden_dataset_path: null
+  csv_fallback_path: "data/job_volume_prediction/golden_job_volume_training_dataset.csv"
+  schema_version: "v1"
+  model_registry_path: "D:/delta_tables/model_registry"
+  model_local_path: "data/raw/ml/models/workload_forecast_model"
+  expected_columns:
+    - forecast_date
+    - branch_id
+    - branch_name
+    - total_bays
+    - shift_count
+    - total_technicians
+    - operating_hours_per_day
+    - branch_type
+    - jobs_received
+    - jobs_lag_1
+    - jobs_lag_7
+    - jobs_lag_14
+    - jobs_lag_30
+    - jobs_last_7_days
+    - jobs_last_30_days
+    - jobs_last_90_days
+    - open_jobs_count
+    - bay_utilization_pct
+    - technician_utilization_pct
+    - avg_job_duration_days_7d
+    - avg_job_duration_days_30d
+    - overtime_hours_7d
+    - overtime_hours_30d
+    - breakdown_jobs
+    - overhaul_jobs
+    - engine_jobs
+    - hydraulic_jobs
+    - transmission_jobs
+    - electrical_jobs
+    - critical_failure_jobs
+    - high_failure_jobs
+    - medium_failure_jobs
+    - low_failure_jobs
+    - critical_failures_7d
+    - critical_failures_30d
+    - high_failures_7d
+    - high_failures_30d
+    - critical_priority_jobs
+    - high_priority_jobs
+    - medium_priority_jobs
+    - low_priority_jobs
+    - critical_priority_jobs_7d
+    - critical_priority_jobs_30d
+    - high_priority_jobs_7d
+    - high_priority_jobs_30d
+    - total_labor_hours
+    - avg_labor_hours
+    - avg_technician_count
+    - total_overtime_hours
+    - active_machine_count
+    - avg_machine_age
+    - avg_smu_hours
+    - avg_scheduled_maintenance_period_days
+    - machines_due_for_maintenance_count
+    - machines_due_for_service_30d
+    - machines_due_for_service_60d
+    - machines_due_for_service_90d
+    - adhoc_jobs_count
+    - target_30d
+    - target_60d
+    - target_90d
+
+training_data:
+  task_type: regression
+  target_column: target_30d    # swap to target_60d or target_90d per model run
+
+  feature_columns:
+    - total_bays
+    - shift_count
+    - total_technicians
+    - operating_hours_per_day
+    - jobs_received
+    - jobs_lag_1
+    - jobs_lag_7
+    - jobs_lag_14
+    - jobs_lag_30
+    - jobs_last_7_days
+    - jobs_last_30_days
+    - jobs_last_90_days
+    - open_jobs_count
+    - bay_utilization_pct
+    - technician_utilization_pct
+    - avg_job_duration_days_7d
+    - avg_job_duration_days_30d
+    - overtime_hours_7d
+    - overtime_hours_30d
+    - breakdown_jobs
+    - overhaul_jobs
+    - critical_failure_jobs
+    - high_failure_jobs
+    - critical_failures_7d
+    - critical_failures_30d
+    - high_failures_7d
+    - high_failures_30d
+    - critical_priority_jobs
+    - high_priority_jobs
+    - critical_priority_jobs_7d
+    - critical_priority_jobs_30d
+    - high_priority_jobs_7d
+    - high_priority_jobs_30d
+    - total_labor_hours
+    - avg_labor_hours
+    - avg_technician_count
+    - total_overtime_hours
+    - active_machine_count
+    - avg_machine_age
+    - avg_smu_hours
+    - avg_scheduled_maintenance_period_days
+    - machines_due_for_maintenance_count
+    - machines_due_for_service_30d
+    - machines_due_for_service_60d
+    - machines_due_for_service_90d
+    - adhoc_jobs_count
+
+
+mlflow:
+  tracking_uri: "http://127.0.0.1:5000"
+  experiment_name: "job_volume_forecasting_training"
+
+ray:
+  temp_dir: "D:/ray_tmp"
