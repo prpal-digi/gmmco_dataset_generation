@@ -1,0 +1,929 @@
+
+# ─── 1. JOB VOLUME PREDICTION ────────────────────────────────────────────────
+jv = {
+  "success": True,
+  "message": "Job Volume Prediction Model dashboard fetched successfully",
+  "result": {
+    "metadata": {
+      "model_name": "job_volume_prediction",
+      "model_version": "v1.0.0",
+      "forecast_run_date": "2026-06-24",
+      "forecast_period": "2026-06-24 to 2026-09-21",
+      "granularity": "weekly",
+      "generated_timestamp": "2026-06-24T02:00:00",
+      "generated_timestamp_relative": "6h ago",
+      "confidence_level": "80%",
+      "forecast_horizons": [30, 60, 90],
+      "input_dataset_ref": "gold_job_volume_v20260624",
+      "model_run_id": "RUN-JV-20260624-001"
+    },
+    "summary": {
+      "total_predicted_jobs_30d": 601,
+      "total_predicted_jobs_60d": 1162,
+      "total_predicted_jobs_90d": 1690,
+      "avg_daily_jobs_30d": 20.0,
+      "avg_daily_jobs_60d": 19.4,
+      "avg_daily_jobs_90d": 18.8,
+      "total_branches_forecasted": 2,
+      "branches_at_high_load": 1,
+      "branches_at_critical_load": 0,
+      "mape_last_30d": 8.4,
+      "wape_last_30d": 7.2,
+      "forecast_accuracy_pct": 91.6,
+      "model_confidence_avg": 0.87,
+      "model_confidence_avg_pct": "87%",
+      "peak_demand_week": "2026-07-14",
+      "peak_demand_week_jobs": 168,
+      "yoy_growth_pct": 12.4,
+      "mom_growth_pct": 4.8,
+      "jobs_vs_capacity_ratio": 0.82,
+      "total_amc_due_30d": 89,
+      "monsoon_impact_flag": True,
+      "quarter_end_flag": False,
+      "capacity_breach_branches": 0,
+      "data_freshness": "2026-06-24T01:45:00",
+      "data_freshness_relative": "6h 15m ago"
+    },
+    "graph_data": {
+      "forecast_trend_line": [
+        {"period_date":"2026-06-24","predicted_job_count":38,"predicted_job_count_p10":33,"predicted_job_count_p90":43,"actual_job_count":36,"is_forecast":False},
+        {"period_date":"2026-07-01","predicted_job_count":40,"predicted_job_count_p10":35,"predicted_job_count_p90":45,"actual_job_count":42,"is_forecast":False},
+        {"period_date":"2026-07-08","predicted_job_count":44,"predicted_job_count_p10":38,"predicted_job_count_p90":50,"actual_job_count":None,"is_forecast":True},
+        {"period_date":"2026-07-15","predicted_job_count":48,"predicted_job_count_p10":42,"predicted_job_count_p90":54,"actual_job_count":None,"is_forecast":True},
+        {"period_date":"2026-07-22","predicted_job_count":46,"predicted_job_count_p10":40,"predicted_job_count_p90":52,"actual_job_count":None,"is_forecast":True},
+        {"period_date":"2026-07-29","predicted_job_count":43,"predicted_job_count_p10":37,"predicted_job_count_p90":49,"actual_job_count":None,"is_forecast":True},
+        {"period_date":"2026-08-05","predicted_job_count":41,"predicted_job_count_p10":36,"predicted_job_count_p90":46,"actual_job_count":None,"is_forecast":True},
+        {"period_date":"2026-08-12","predicted_job_count":39,"predicted_job_count_p10":34,"predicted_job_count_p90":44,"actual_job_count":None,"is_forecast":True},
+        {"period_date":"2026-08-19","predicted_job_count":40,"predicted_job_count_p10":35,"predicted_job_count_p90":45,"actual_job_count":None,"is_forecast":True},
+        {"period_date":"2026-08-26","predicted_job_count":38,"predicted_job_count_p10":33,"predicted_job_count_p90":43,"actual_job_count":None,"is_forecast":True},
+        {"period_date":"2026-09-02","predicted_job_count":37,"predicted_job_count_p10":32,"predicted_job_count_p90":42,"actual_job_count":None,"is_forecast":True},
+        {"period_date":"2026-09-09","predicted_job_count":36,"predicted_job_count_p10":31,"predicted_job_count_p90":41,"actual_job_count":None,"is_forecast":True},
+        {"period_date":"2026-09-16","predicted_job_count":35,"predicted_job_count_p10":30,"predicted_job_count_p90":40,"actual_job_count":None,"is_forecast":True}
+      ],
+      "jobs_by_branch_bar": [
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur Branch","predicted_jobs_30d":341,"predicted_jobs_60d":660,"predicted_jobs_90d":958,"capacity_rating":389,"load_pct":87.7},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai Branch","predicted_jobs_30d":260,"predicted_jobs_60d":502,"predicted_jobs_90d":732,"capacity_rating":340,"load_pct":76.5}
+      ],
+      "job_type_distribution_donut": [
+        {"label":"Breakdown","value":204,"pct":34.0},
+        {"label":"PM","value":150,"pct":25.0},
+        {"label":"AMC","value":122,"pct":20.3},
+        {"label":"Overhaul","value":66,"pct":11.0},
+        {"label":"Warranty","value":36,"pct":6.0},
+        {"label":"PDI","value":23,"pct":3.7}
+      ],
+      "machine_type_demand_bar": [
+        {"label":"Excavator","value":240,"pct":40.0},
+        {"label":"Motor Grader","value":108,"pct":18.0},
+        {"label":"Bulldozer","value":84,"pct":14.0},
+        {"label":"Wheel Loader","value":66,"pct":11.0},
+        {"label":"Backhoe Loader","value":54,"pct":9.0},
+        {"label":"Motor Scraper","value":36,"pct":6.0},
+        {"label":"Others","value":13,"pct":2.0}
+      ],
+      "geography_heatmap": [
+        {"region":"South","branch_count":1,"total_predicted_jobs_30d":260,"avg_load_pct":76.5,"intensity":"MEDIUM"},
+        {"region":"West","branch_count":1,"total_predicted_jobs_30d":341,"avg_load_pct":87.7,"intensity":"HIGH"}
+      ],
+      "forecast_vs_actual_accuracy": [
+        {"period_date":"2026-05-01","actual_job_count":36,"predicted_job_count":37,"abs_error":1,"pct_error":2.8},
+        {"period_date":"2026-05-08","actual_job_count":40,"predicted_job_count":39,"abs_error":1,"pct_error":2.5},
+        {"period_date":"2026-05-15","actual_job_count":42,"predicted_job_count":45,"abs_error":3,"pct_error":7.1},
+        {"period_date":"2026-05-22","actual_job_count":38,"predicted_job_count":36,"abs_error":2,"pct_error":5.3},
+        {"period_date":"2026-05-29","actual_job_count":35,"predicted_job_count":34,"abs_error":1,"pct_error":2.9},
+        {"period_date":"2026-06-05","actual_job_count":39,"predicted_job_count":40,"abs_error":1,"pct_error":2.6},
+        {"period_date":"2026-06-12","actual_job_count":41,"predicted_job_count":40,"abs_error":1,"pct_error":2.4}
+      ],
+      "amc_demand_signal_line": [
+        {"period_date":"2026-06-24","amc_due_count_30d":89,"predicted_job_contribution":18},
+        {"period_date":"2026-07-01","amc_due_count_30d":93,"predicted_job_contribution":19},
+        {"period_date":"2026-07-08","amc_due_count_30d":105,"predicted_job_contribution":21},
+        {"period_date":"2026-07-15","amc_due_count_30d":98,"predicted_job_contribution":20},
+        {"period_date":"2026-07-22","amc_due_count_30d":94,"predicted_job_contribution":19},
+        {"period_date":"2026-07-29","amc_due_count_30d":74,"predicted_job_contribution":15},
+        {"period_date":"2026-08-05","amc_due_count_30d":79,"predicted_job_contribution":16}
+      ],
+      "customer_segment_stacked_bar": [
+        {"period_date":"2026-06-24","Enterprise":16,"Fleet":11,"Government":8,"Retail":4},
+        {"period_date":"2026-07-01","Enterprise":17,"Fleet":12,"Government":8,"Retail":4},
+        {"period_date":"2026-07-08","Enterprise":18,"Fleet":13,"Government":9,"Retail":5},
+        {"period_date":"2026-07-15","Enterprise":20,"Fleet":14,"Government":10,"Retail":4},
+        {"period_date":"2026-07-22","Enterprise":19,"Fleet":13,"Government":9,"Retail":5}
+      ],
+      "monsoon_impact_overlay": [
+        {"period_date":"2026-06-24","is_monsoon_season":1,"rainfall_mm_7d_avg":34.2,"predicted_job_count":40,"baseline_without_monsoon":36},
+        {"period_date":"2026-07-01","is_monsoon_season":1,"rainfall_mm_7d_avg":48.6,"predicted_job_count":44,"baseline_without_monsoon":38},
+        {"period_date":"2026-07-08","is_monsoon_season":1,"rainfall_mm_7d_avg":62.1,"predicted_job_count":48,"baseline_without_monsoon":40},
+        {"period_date":"2026-07-15","is_monsoon_season":1,"rainfall_mm_7d_avg":71.4,"predicted_job_count":50,"baseline_without_monsoon":42},
+        {"period_date":"2026-07-22","is_monsoon_season":1,"rainfall_mm_7d_avg":58.9,"predicted_job_count":46,"baseline_without_monsoon":39}
+      ],
+      "horizon_comparison_bar": [
+        {"label":"30-Day Forecast","total_jobs":601,"avg_confidence":0.89,"avg_confidence_pct":"89%","mape":8.4},
+        {"label":"60-Day Forecast","total_jobs":1162,"avg_confidence":0.84,"avg_confidence_pct":"84%","mape":10.1},
+        {"label":"90-Day Forecast","total_jobs":1690,"avg_confidence":0.79,"avg_confidence_pct":"79%","mape":12.7}
+      ]
+    },
+    "forecast_table": {
+      "HIGH": [
+        {
+          "prediction_id":"PRED-JV-20260624-NAG-001","branch_id":"BR-NAG-07","branch_name":"Nagpur Branch",
+          "geography_zone":"West","machine_type":"Excavator","customer_segment":"Enterprise",
+          "period_date":"2026-09-21","forecast_horizon_days":90,
+          "predicted_job_count":341.0,"predicted_job_count_p10":298.0,"predicted_job_count_p90":384.0,
+          "prediction_confidence":0.79,"prediction_confidence_pct":"79%",
+          "model_name":"job_volume_prediction","model_version":"v1.0.0",
+          "input_dataset_ref":"gold_job_volume_v20260624","prediction_timestamp":"2026-06-24T02:00:00",
+          "prediction_timestamp_relative":"6h ago","branch_capacity_rating":389,"load_status":"HIGH",
+          "load_pct":87.7,"capacity_breach_flag":False,"is_monsoon_season":True,
+          "amc_due_count_30d":52,"repeat_breakdown_rate_30d":0.16,
+          "actions":{"can_view_detail":True,"can_override":True,"can_trigger_alert":True,"can_export":True}
+        }
+      ],
+      "MEDIUM": [
+        {
+          "prediction_id":"PRED-JV-20260624-CHN-001","branch_id":"BR-CHN-02","branch_name":"Chennai Branch",
+          "geography_zone":"South","machine_type":"Motor Grader","customer_segment":"Government",
+          "period_date":"2026-09-21","forecast_horizon_days":90,
+          "predicted_job_count":260.0,"predicted_job_count_p10":227.0,"predicted_job_count_p90":293.0,
+          "prediction_confidence":0.81,"prediction_confidence_pct":"81%",
+          "model_name":"job_volume_prediction","model_version":"v1.0.0",
+          "input_dataset_ref":"gold_job_volume_v20260624","prediction_timestamp":"2026-06-24T02:00:00",
+          "prediction_timestamp_relative":"6h ago","branch_capacity_rating":340,"load_status":"MEDIUM",
+          "load_pct":76.5,"capacity_breach_flag":False,"is_monsoon_season":True,
+          "amc_due_count_30d":37,"repeat_breakdown_rate_30d":0.11,
+          "actions":{"can_view_detail":True,"can_override":True,"can_trigger_alert":True,"can_export":True}
+        }
+      ]
+    },
+    "top_branches_by_demand": [
+      {"rank":1,"branch_id":"BR-NAG-07","branch_name":"Nagpur Branch","predicted_jobs_30d":341,"load_pct":87.7,"status":"HIGH"},
+      {"rank":2,"branch_id":"BR-CHN-02","branch_name":"Chennai Branch","predicted_jobs_30d":260,"load_pct":76.5,"status":"MEDIUM"}
+    ],
+    "alerts": [
+      {
+        "alert_id":"ALT-JV-001","alert_type":"MONSOON_SURGE","severity":"HIGH","branch_id":"BR-NAG-07","branch_name":"Nagpur Branch",
+        "message":"Monsoon-driven demand surge expected +14% above baseline for July–Aug 2026 in West region. Nagpur at 87.7% load.",
+        "generated_at":"2026-06-24T02:05:00","generated_at_relative":"6h ago",
+        "recommended_action":"Pre-position spare parts and ensure technician availability for breakdown-heavy weeks"
+      },
+      {
+        "alert_id":"ALT-JV-002","alert_type":"AMC_SURGE","severity":"MEDIUM","branch_id":"BR-CHN-02","branch_name":"Chennai Branch",
+        "message":"37 AMC visits due in next 30 days at Chennai — 18% above monthly average.",
+        "generated_at":"2026-06-24T02:05:00","generated_at_relative":"6h ago",
+        "recommended_action":"Schedule AMC jobs in advance to avoid week-end bunching"
+      }
+    ],
+    "model_performance": {
+      "mape":8.4,"wape":7.2,"rmse":14.2,"forecast_bias":-0.8,"accuracy_pct":91.6,"accuracy_pct_str":"91.6%",
+      "evaluation_period_start":"2026-05-01","evaluation_period_end":"2026-06-23",
+      "drift_score":0.04,"retrain_triggered_flag":False,"retrain_trigger_reason":None,
+      "evaluated_at":"2026-06-24T01:30:00","evaluated_at_relative":"6h 30m ago",
+      "mape_by_horizon":{"30_day":8.4,"60_day":10.1,"90_day":12.7}
+    },
+    "filter_definitions": {
+      "branch_options": [
+        {"value":"ALL","label":"All Branches"},
+        {"value":"BR-NAG-07","label":"Nagpur Branch"},
+        {"value":"BR-CHN-02","label":"Chennai Branch"}
+      ],
+      "geography_zone_options": [
+        {"value":"ALL","label":"All Regions"},
+        {"value":"South","label":"South"},
+        {"value":"West","label":"West"}
+      ],
+      "machine_type_options": [
+        {"value":"ALL","label":"All Machine Types"},
+        {"value":"Excavator","label":"Excavator"},
+        {"value":"Motor Grader","label":"Motor Grader"},
+        {"value":"Bulldozer","label":"Bulldozer"},
+        {"value":"Wheel Loader","label":"Wheel Loader"},
+        {"value":"Backhoe Loader","label":"Backhoe Loader"}
+      ],
+      "customer_segment_options": [
+        {"value":"ALL","label":"All Segments"},
+        {"value":"Enterprise","label":"Enterprise"},
+        {"value":"Fleet","label":"Fleet"},
+        {"value":"Government","label":"Government"},
+        {"value":"Retail","label":"Retail"}
+      ],
+      "horizon_options": [
+        {"value":30,"label":"30 Days"},
+        {"value":60,"label":"60 Days"},
+        {"value":90,"label":"90 Days"}
+      ],
+      "load_status_options": [
+        {"value":"ALL","label":"All"},
+        {"value":"HIGH","label":"High (85–100%)"},
+        {"value":"MEDIUM","label":"Medium (70–85%)"},
+        {"value":"LOW","label":"Low (<70%)"}
+      ]
+    },
+    "applied_filters": {
+      "branch_id":"ALL","geography_zone":"ALL","machine_type":"ALL","customer_segment":"ALL",
+      "forecast_horizon_days":90,"load_status":"ALL","date_range":"next_90_days"
+    },
+    "pagination": {"total":2,"page":1,"page_size":20,"total_pages":1,"has_next":False,"has_prev":False}
+  }
+}
+
+# ─── 2. COMPONENT CATEGORY MODEL ─────────────────────────────────────────────
+cc = {
+  "success": True,
+  "message": "Component Category Demand Model dashboard fetched successfully",
+  "result": {
+    "metadata": {
+      "model_name":"component_category_demand","model_version":"v1.0.0",
+      "forecast_run_date":"2026-06-24","forecast_period":"2026-06-24 to 2026-09-21",
+      "granularity":"weekly","generated_timestamp":"2026-06-24T02:15:00",
+      "generated_timestamp_relative":"6h ago","confidence_level":"80%",
+      "forecast_horizons":[30,60,90],"input_dataset_ref":"gold_component_demand_v20260624",
+      "dependent_model":"job_volume_prediction_v1.0.0","model_run_id":"RUN-CD-20260624-001"
+    },
+    "summary": {
+      "total_categories_forecasted":6,"total_units_forecast_30d":3210,"total_units_forecast_60d":6240,
+      "total_units_forecast_90d":9070,"total_cost_forecast_30d_inr":4605000.0,
+      "total_cost_forecast_60d_inr":8940000.0,"total_cost_forecast_90d_inr":12970000.0,
+      "highest_demand_category":"Engine","highest_demand_category_units_30d":1030,
+      "categories_with_stockout_risk":2,"mape_last_30d":11.2,"wape_last_30d":9.8,
+      "forecast_accuracy_pct":88.8,"model_confidence_avg":0.83,"model_confidence_avg_pct":"83%",
+      "yoy_demand_growth_pct":9.6,"mom_demand_growth_pct":3.2,"total_branches_forecasted":2,
+      "data_freshness":"2026-06-24T01:50:00","data_freshness_relative":"6h 10m ago"
+    },
+    "graph_data": {
+      "category_demand_trend_lines": {
+        "Engine": [
+          {"period_date":"2026-06-24","predicted_qty":104,"predicted_qty_p10":91,"predicted_qty_p90":117,"actual_qty":100,"is_forecast":False},
+          {"period_date":"2026-07-01","predicted_qty":108,"predicted_qty_p10":94,"predicted_qty_p90":122,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-07-08","predicted_qty":115,"predicted_qty_p10":100,"predicted_qty_p90":130,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-07-15","predicted_qty":119,"predicted_qty_p10":104,"predicted_qty_p90":134,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-07-22","predicted_qty":112,"predicted_qty_p10":98,"predicted_qty_p90":126,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-08-05","predicted_qty":108,"predicted_qty_p10":94,"predicted_qty_p90":122,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-08-19","predicted_qty":105,"predicted_qty_p10":92,"predicted_qty_p90":118,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-09-02","predicted_qty":102,"predicted_qty_p10":89,"predicted_qty_p90":115,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-09-16","predicted_qty":99,"predicted_qty_p10":86,"predicted_qty_p90":112,"actual_qty":None,"is_forecast":True}
+        ],
+        "Hydraulics": [
+          {"period_date":"2026-06-24","predicted_qty":80,"predicted_qty_p10":70,"predicted_qty_p90":90,"actual_qty":76,"is_forecast":False},
+          {"period_date":"2026-07-01","predicted_qty":86,"predicted_qty_p10":75,"predicted_qty_p90":97,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-07-08","predicted_qty":93,"predicted_qty_p10":81,"predicted_qty_p90":105,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-07-15","predicted_qty":97,"predicted_qty_p10":85,"predicted_qty_p90":109,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-08-05","predicted_qty":90,"predicted_qty_p10":79,"predicted_qty_p90":101,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-08-19","predicted_qty":86,"predicted_qty_p10":75,"predicted_qty_p90":97,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-09-16","predicted_qty":82,"predicted_qty_p10":72,"predicted_qty_p90":92,"actual_qty":None,"is_forecast":True}
+        ],
+        "Undercarriage": [
+          {"period_date":"2026-06-24","predicted_qty":62,"predicted_qty_p10":54,"predicted_qty_p90":70,"actual_qty":65,"is_forecast":False},
+          {"period_date":"2026-07-01","predicted_qty":64,"predicted_qty_p10":56,"predicted_qty_p90":72,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-07-08","predicted_qty":67,"predicted_qty_p10":59,"predicted_qty_p90":75,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-09-16","predicted_qty":61,"predicted_qty_p10":53,"predicted_qty_p90":69,"actual_qty":None,"is_forecast":True}
+        ],
+        "Electrical": [
+          {"period_date":"2026-06-24","predicted_qty":48,"predicted_qty_p10":42,"predicted_qty_p90":54,"actual_qty":46,"is_forecast":False},
+          {"period_date":"2026-07-01","predicted_qty":50,"predicted_qty_p10":44,"predicted_qty_p90":56,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-09-16","predicted_qty":48,"predicted_qty_p10":42,"predicted_qty_p90":54,"actual_qty":None,"is_forecast":True}
+        ],
+        "Transmission": [
+          {"period_date":"2026-06-24","predicted_qty":36,"predicted_qty_p10":31,"predicted_qty_p90":41,"actual_qty":35,"is_forecast":False},
+          {"period_date":"2026-07-01","predicted_qty":38,"predicted_qty_p10":33,"predicted_qty_p90":43,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-09-16","predicted_qty":36,"predicted_qty_p10":31,"predicted_qty_p90":41,"actual_qty":None,"is_forecast":True}
+        ],
+        "Cooling": [
+          {"period_date":"2026-06-24","predicted_qty":28,"predicted_qty_p10":24,"predicted_qty_p90":32,"actual_qty":27,"is_forecast":False},
+          {"period_date":"2026-07-01","predicted_qty":30,"predicted_qty_p10":26,"predicted_qty_p90":34,"actual_qty":None,"is_forecast":True},
+          {"period_date":"2026-09-16","predicted_qty":28,"predicted_qty_p10":24,"predicted_qty_p90":32,"actual_qty":None,"is_forecast":True}
+        ]
+      },
+      "category_demand_bar_90d": [
+        {"label":"Engine","value":1030,"cost_inr":1287500.0,"pct_of_total":32.1,"yoy_growth_pct":11.2,"stockout_risk_score":0.12,"stockout_risk_pct":"12%"},
+        {"label":"Hydraulics","value":810,"cost_inr":1215000.0,"pct_of_total":25.2,"yoy_growth_pct":14.8,"stockout_risk_score":0.28,"stockout_risk_pct":"28%"},
+        {"label":"Undercarriage","value":552,"cost_inr":967500.0,"pct_of_total":17.2,"yoy_growth_pct":8.4,"stockout_risk_score":0.09,"stockout_risk_pct":"9%"},
+        {"label":"Electrical","value":420,"cost_inr":420000.0,"pct_of_total":13.1,"yoy_growth_pct":6.1,"stockout_risk_score":0.06,"stockout_risk_pct":"6%"},
+        {"label":"Transmission","value":244,"cost_inr":367500.0,"pct_of_total":7.6,"yoy_growth_pct":5.2,"stockout_risk_score":0.31,"stockout_risk_pct":"31%"},
+        {"label":"Cooling","value":152,"cost_inr":297500.0,"pct_of_total":4.8,"yoy_growth_pct":3.8,"stockout_risk_score":0.08,"stockout_risk_pct":"8%"}
+      ],
+      "branch_x_category_heatmap": [
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur","category":"Engine","predicted_qty_90d":580,"intensity":"HIGH"},
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur","category":"Hydraulics","predicted_qty_90d":460,"intensity":"HIGH"},
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur","category":"Undercarriage","predicted_qty_90d":310,"intensity":"MEDIUM"},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai","category":"Engine","predicted_qty_90d":450,"intensity":"MEDIUM"},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai","category":"Hydraulics","predicted_qty_90d":350,"intensity":"MEDIUM"},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai","category":"Transmission","predicted_qty_90d":144,"intensity":"HIGH"}
+      ],
+      "forecast_vs_actual_by_category": [
+        {"component_category":"Engine","actual_qty":100,"predicted_qty":104,"mape":4.0,"bias":4},
+        {"component_category":"Hydraulics","actual_qty":76,"predicted_qty":80,"mape":5.3,"bias":4},
+        {"component_category":"Undercarriage","actual_qty":65,"predicted_qty":62,"mape":4.6,"bias":-3},
+        {"component_category":"Electrical","actual_qty":46,"predicted_qty":48,"mape":4.3,"bias":2},
+        {"component_category":"Transmission","actual_qty":35,"predicted_qty":36,"mape":2.9,"bias":1},
+        {"component_category":"Cooling","actual_qty":27,"predicted_qty":28,"mape":3.7,"bias":1}
+      ],
+      "cost_impact_stacked_bar": [
+        {"period_date":"2026-06-24","Engine":130000,"Hydraulics":121500,"Undercarriage":96750,"Electrical":42000,"Transmission":36750,"Cooling":29500},
+        {"period_date":"2026-07-01","Engine":135000,"Hydraulics":129000,"Undercarriage":99750,"Electrical":43000,"Transmission":37750,"Cooling":30500},
+        {"period_date":"2026-07-08","Engine":143750,"Hydraulics":139500,"Undercarriage":105000,"Electrical":46250,"Transmission":39500,"Cooling":32250},
+        {"period_date":"2026-07-15","Engine":148750,"Hydraulics":145500,"Undercarriage":107500,"Electrical":47250,"Transmission":40250,"Cooling":31500}
+      ]
+    },
+    "forecast_table": {
+      "Engine": [
+        {
+          "prediction_id":"PRED-CD-20260624-NAG-ENG-001","branch_id":"BR-NAG-07","branch_name":"Nagpur Branch",
+          "geography_zone":"West","component_category":"Engine","machine_type":"Excavator",
+          "customer_segment":"Enterprise","period_date":"2026-09-21","forecast_horizon_days":90,
+          "predicted_qty":580.0,"predicted_qty_p10":507.0,"predicted_qty_p90":653.0,
+          "prediction_confidence":0.79,"prediction_confidence_pct":"79%",
+          "predicted_cost_inr":725000.0,"stockout_risk_score":0.12,"stockout_risk_pct":"12%",
+          "recommended_reorder_qty":640,"avg_unit_cost":1250.0,
+          "model_name":"component_category_demand","model_version":"v1.0.0",
+          "input_dataset_ref":"gold_component_demand_v20260624","prediction_timestamp":"2026-06-24T02:15:00",
+          "prediction_timestamp_relative":"6h ago",
+          "actions":{"can_view_detail":True,"can_override":True,"can_create_po":True,"can_export":True}
+        }
+      ],
+      "Hydraulics": [
+        {
+          "prediction_id":"PRED-CD-20260624-NAG-HYD-001","branch_id":"BR-NAG-07","branch_name":"Nagpur Branch",
+          "geography_zone":"West","component_category":"Hydraulics","machine_type":"Excavator",
+          "customer_segment":"Enterprise","period_date":"2026-09-21","forecast_horizon_days":90,
+          "predicted_qty":460.0,"predicted_qty_p10":402.0,"predicted_qty_p90":518.0,
+          "prediction_confidence":0.77,"prediction_confidence_pct":"77%",
+          "predicted_cost_inr":1932000.0,"stockout_risk_score":0.28,"stockout_risk_pct":"28%",
+          "recommended_reorder_qty":520,"avg_unit_cost":4200.0,
+          "model_name":"component_category_demand","model_version":"v1.0.0",
+          "input_dataset_ref":"gold_component_demand_v20260624","prediction_timestamp":"2026-06-24T02:15:00",
+          "prediction_timestamp_relative":"6h ago",
+          "actions":{"can_view_detail":True,"can_override":True,"can_create_po":True,"can_export":True}
+        }
+      ],
+      "Transmission": [
+        {
+          "prediction_id":"PRED-CD-20260624-CHN-TRN-001","branch_id":"BR-CHN-02","branch_name":"Chennai Branch",
+          "geography_zone":"South","component_category":"Transmission","machine_type":"Motor Grader",
+          "customer_segment":"Fleet","period_date":"2026-09-21","forecast_horizon_days":90,
+          "predicted_qty":144.0,"predicted_qty_p10":126.0,"predicted_qty_p90":162.0,
+          "prediction_confidence":0.76,"prediction_confidence_pct":"76%",
+          "predicted_cost_inr":302400.0,"stockout_risk_score":0.31,"stockout_risk_pct":"31%",
+          "recommended_reorder_qty":170,"avg_unit_cost":2100.0,
+          "model_name":"component_category_demand","model_version":"v1.0.0",
+          "input_dataset_ref":"gold_component_demand_v20260624","prediction_timestamp":"2026-06-24T02:15:00",
+          "prediction_timestamp_relative":"6h ago",
+          "actions":{"can_view_detail":True,"can_override":True,"can_create_po":True,"can_export":True}
+        }
+      ]
+    },
+    "stockout_risk_alerts": [
+      {
+        "alert_id":"ALT-CD-001","component_category":"Transmission","branch_id":"BR-CHN-02","branch_name":"Chennai Branch",
+        "stockout_risk_score":0.31,"stockout_risk_pct":"31%","severity":"HIGH",
+        "message":"Transmission parts at 31% stockout risk through Sep 2026. Current reorder level insufficient.",
+        "recommended_reorder_qty":170,"avg_lead_time_days":7,"generated_at":"2026-06-24T02:20:00","generated_at_relative":"6h ago"
+      },
+      {
+        "alert_id":"ALT-CD-002","component_category":"Hydraulics","branch_id":"BR-NAG-07","branch_name":"Nagpur Branch",
+        "stockout_risk_score":0.28,"stockout_risk_pct":"28%","severity":"HIGH",
+        "message":"Hydraulics seal kits at 28% stockout risk driven by monsoon-season breakdown surge at Nagpur.",
+        "recommended_reorder_qty":520,"avg_lead_time_days":10,"generated_at":"2026-06-24T02:20:00","generated_at_relative":"6h ago"
+      }
+    ],
+    "model_performance": {
+      "mape":11.2,"wape":9.8,"rmse":18.6,"forecast_bias":1.4,"accuracy_pct":88.8,"accuracy_pct_str":"88.8%",
+      "evaluation_period_start":"2026-05-01","evaluation_period_end":"2026-06-23",
+      "drift_score":0.06,"retrain_triggered_flag":False,"retrain_trigger_reason":None,
+      "evaluated_at":"2026-06-24T01:30:00","evaluated_at_relative":"6h 30m ago",
+      "mape_by_category":{"Engine":7.2,"Hydraulics":9.4,"Undercarriage":11.8,"Electrical":6.9,"Transmission":14.2,"Cooling":8.1}
+    },
+    "filter_definitions": {
+      "component_category_options": [
+        {"value":"ALL","label":"All Categories"},{"value":"Engine","label":"Engine"},
+        {"value":"Hydraulics","label":"Hydraulics"},{"value":"Undercarriage","label":"Undercarriage"},
+        {"value":"Electrical","label":"Electrical"},{"value":"Transmission","label":"Transmission"},
+        {"value":"Cooling","label":"Cooling System"}
+      ],
+      "branch_options": [
+        {"value":"ALL","label":"All Branches"},
+        {"value":"BR-NAG-07","label":"Nagpur Branch"},
+        {"value":"BR-CHN-02","label":"Chennai Branch"}
+      ],
+      "machine_type_options": [
+        {"value":"ALL","label":"All Machine Types"},{"value":"Excavator","label":"Excavator"},
+        {"value":"Motor Grader","label":"Motor Grader"},{"value":"Bulldozer","label":"Bulldozer"}
+      ],
+      "horizon_options": [{"value":30,"label":"30 Days"},{"value":60,"label":"60 Days"},{"value":90,"label":"90 Days"}],
+      "stockout_risk_options": [
+        {"value":"ALL","label":"All"},{"value":"HIGH","label":"High Risk (>25%)"},
+        {"value":"MEDIUM","label":"Medium Risk (10–25%)"},{"value":"LOW","label":"Low Risk (<10%)"}
+      ]
+    },
+    "applied_filters": {
+      "component_category":"ALL","branch_id":"ALL","machine_type":"ALL",
+      "forecast_horizon_days":90,"stockout_risk":"ALL","date_range":"next_90_days"
+    },
+    "pagination": {"total":18,"page":1,"page_size":20,"total_pages":1,"has_next":False,"has_prev":False}
+  }
+}
+
+# ─── 3. TECHNICIAN DEMAND FORECAST ───────────────────────────────────────────
+td = {
+  "success": True,
+  "message": "Technician Demand Forecast Model dashboard fetched successfully",
+  "result": {
+    "metadata": {
+      "model_name":"technician_demand_forecast","model_version":"v1.0.0",
+      "forecast_run_date":"2026-06-24","forecast_period":"2026-06-24 to 2026-09-21",
+      "granularity":"weekly","generated_timestamp":"2026-06-24T02:30:00",
+      "generated_timestamp_relative":"6h ago","confidence_level":"80%",
+      "forecast_horizons":[30,60,90],"input_dataset_ref":"gold_technician_demand_v20260624",
+      "dependent_models":["job_volume_prediction_v1.0.0","branch_load_forecast_v1.0.0"],
+      "model_run_id":"RUN-TD-20260624-001"
+    },
+    "summary": {
+      "total_technicians_current":96,"total_technicians_required_30d":107,
+      "total_technicians_required_60d":111,"total_technicians_required_90d":115,
+      "total_headcount_gap_30d":11,"total_headcount_gap_60d":15,"total_headcount_gap_90d":19,
+      "branches_with_shortfall":2,"branches_with_surplus":0,
+      "critical_skill_shortfall_category":"L3",
+      "l1_required_30d":36,"l2_required_30d":34,"l3_required_30d":26,"specialist_required_30d":11,
+      "l1_available":37,"l2_available":30,"l3_available":22,"specialist_available":7,
+      "overtime_utilization_pct_avg":18.4,"attrition_risk_flag":True,
+      "sla_breach_rate_30d":0.092,"sla_breach_rate_30d_pct":"9.2%",
+      "mape_last_30d":7.8,"forecast_accuracy_pct":92.2,
+      "model_confidence_avg":0.86,"model_confidence_avg_pct":"86%",
+      "data_freshness":"2026-06-24T01:55:00","data_freshness_relative":"6h 5m ago"
+    },
+    "graph_data": {
+      "headcount_requirement_trend": [
+        {"period_date":"2026-06-24","required":99,"available":96,"gap":3,"is_forecast":False},
+        {"period_date":"2026-07-01","required":102,"available":96,"gap":6,"is_forecast":True},
+        {"period_date":"2026-07-08","required":107,"available":97,"gap":10,"is_forecast":True},
+        {"period_date":"2026-07-15","required":111,"available":97,"gap":14,"is_forecast":True},
+        {"period_date":"2026-07-22","required":109,"available":98,"gap":11,"is_forecast":True},
+        {"period_date":"2026-07-29","required":105,"available":98,"gap":7,"is_forecast":True},
+        {"period_date":"2026-08-05","required":104,"available":99,"gap":5,"is_forecast":True},
+        {"period_date":"2026-08-12","required":106,"available":99,"gap":7,"is_forecast":True},
+        {"period_date":"2026-08-19","required":108,"available":100,"gap":8,"is_forecast":True},
+        {"period_date":"2026-08-26","required":110,"available":100,"gap":10,"is_forecast":True},
+        {"period_date":"2026-09-02","required":112,"available":101,"gap":11,"is_forecast":True},
+        {"period_date":"2026-09-09","required":113,"available":101,"gap":12,"is_forecast":True},
+        {"period_date":"2026-09-16","required":115,"available":102,"gap":13,"is_forecast":True}
+      ],
+      "skill_mix_required_vs_available_bar": [
+        {"skill_level":"L1","required_30d":36,"available":37,"gap":-1,"gap_type":"SURPLUS"},
+        {"skill_level":"L2","required_30d":34,"available":30,"gap":4,"gap_type":"SHORTFALL"},
+        {"skill_level":"L3","required_30d":26,"available":22,"gap":4,"gap_type":"SHORTFALL"},
+        {"skill_level":"Specialist","required_30d":11,"available":7,"gap":4,"gap_type":"SHORTFALL"}
+      ],
+      "branch_headcount_gap_bar": [
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur","required_30d":58,"available":50,"gap":8,"gap_pct":13.8},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai","required_30d":49,"available":46,"gap":3,"gap_pct":6.1}
+      ],
+      "skill_demand_by_job_type_stacked": [
+        {"job_type":"Breakdown","L1":3,"L2":7,"L3":11,"Specialist":5},
+        {"job_type":"Overhaul","L1":2,"L2":6,"L3":9,"Specialist":4},
+        {"job_type":"PM","L1":12,"L2":8,"L3":3,"Specialist":1},
+        {"job_type":"AMC","L1":10,"L2":7,"L3":2,"Specialist":1},
+        {"job_type":"PDI","L1":16,"L2":5,"L3":1,"Specialist":0},
+        {"job_type":"Warranty","L1":4,"L2":6,"L3":5,"Specialist":2}
+      ],
+      "overtime_risk_line": [
+        {"period_date":"2026-06-24","overtime_utilization_pct":16.2,"threshold":25.0},
+        {"period_date":"2026-07-01","overtime_utilization_pct":18.8,"threshold":25.0},
+        {"period_date":"2026-07-08","overtime_utilization_pct":24.1,"threshold":25.0},
+        {"period_date":"2026-07-15","overtime_utilization_pct":28.6,"threshold":25.0},
+        {"period_date":"2026-07-22","overtime_utilization_pct":26.4,"threshold":25.0},
+        {"period_date":"2026-07-29","overtime_utilization_pct":21.8,"threshold":25.0},
+        {"period_date":"2026-08-05","overtime_utilization_pct":19.4,"threshold":25.0}
+      ],
+      "attrition_risk_donut": [
+        {"label":"Low Risk (<10%)","value":62,"pct":64.6},
+        {"label":"Medium Risk (10–25%)","value":23,"pct":24.0},
+        {"label":"High Risk (>25%)","value":11,"pct":11.5}
+      ],
+      "geography_workforce_heatmap": [
+        {"region":"South","total_required_30d":49,"total_available":46,"gap":3,"gap_severity":"MEDIUM"},
+        {"region":"West","total_required_30d":58,"total_available":50,"gap":8,"gap_severity":"HIGH"}
+      ],
+      "certification_pipeline_bar": [
+        {"skill_level":"L1","cert_pipeline_30d":2,"label":"L1 Certifications Due in 30d"},
+        {"skill_level":"L2","cert_pipeline_30d":3,"label":"L2 Certifications Due in 30d"},
+        {"skill_level":"L3","cert_pipeline_30d":2,"label":"L3 Certifications Due in 30d"},
+        {"skill_level":"Specialist","cert_pipeline_30d":1,"label":"Specialist Certs Due in 30d"}
+      ]
+    },
+    "forecast_table": {
+      "HIGH": [
+        {
+          "prediction_id":"PRED-TD-20260624-NAG-SPL-001","branch_id":"BR-NAG-07","branch_name":"Nagpur Branch",
+          "geography_zone":"West","skill_category":"Specialist","period_date":"2026-09-21",
+          "forecast_horizon_days":90,"predicted_headcount_required":8.0,
+          "predicted_headcount_p10":7.0,"predicted_headcount_p90":9.0,
+          "prediction_confidence":0.79,"prediction_confidence_pct":"79%",
+          "current_headcount_skill":4,"headcount_on_leave_skill":0,"headcount_in_training_skill":0,
+          "effective_available_headcount":4.0,"contractor_pool_available":1,
+          "predicted_skill_shortfall":4.0,"overtime_utilization_pct_4wk":28.6,
+          "attrition_risk_score":0.24,"attrition_risk_pct":"24%","cert_pipeline_count_30d":0,
+          "sla_breach_rate_30d":0.14,"sla_breach_rate_30d_pct":"14%","gap_status":"HIGH",
+          "model_name":"technician_demand_forecast","model_version":"v1.0.0",
+          "input_dataset_ref":"gold_technician_demand_v20260624","prediction_timestamp":"2026-06-24T02:30:00",
+          "prediction_timestamp_relative":"6h ago",
+          "actions":{"can_view_detail":True,"can_override":True,"can_raise_hiring_request":True,"can_trigger_redeployment":True,"can_export":True}
+        }
+      ],
+      "MEDIUM": [
+        {
+          "prediction_id":"PRED-TD-20260624-CHN-SPL-001","branch_id":"BR-CHN-02","branch_name":"Chennai Branch",
+          "geography_zone":"South","skill_category":"Specialist","period_date":"2026-09-21",
+          "forecast_horizon_days":90,"predicted_headcount_required":6.0,
+          "predicted_headcount_p10":5.0,"predicted_headcount_p90":7.0,
+          "prediction_confidence":0.78,"prediction_confidence_pct":"78%",
+          "current_headcount_skill":4,"headcount_on_leave_skill":0,"headcount_in_training_skill":1,
+          "effective_available_headcount":3.0,"contractor_pool_available":1,
+          "predicted_skill_shortfall":3.0,"overtime_utilization_pct_4wk":22.4,
+          "attrition_risk_score":0.16,"attrition_risk_pct":"16%","cert_pipeline_count_30d":1,
+          "sla_breach_rate_30d":0.09,"sla_breach_rate_30d_pct":"9%","gap_status":"MEDIUM",
+          "model_name":"technician_demand_forecast","model_version":"v1.0.0",
+          "input_dataset_ref":"gold_technician_demand_v20260624","prediction_timestamp":"2026-06-24T02:30:00",
+          "prediction_timestamp_relative":"6h ago",
+          "actions":{"can_view_detail":True,"can_override":True,"can_raise_hiring_request":True,"can_trigger_redeployment":True,"can_export":True}
+        }
+      ]
+    },
+    "redeployment_recommendations": [],
+    "hiring_pipeline": [
+      {"skill_level":"Specialist","shortfall_30d":4,"shortfall_60d":5,"shortfall_90d":7,"recommended_hires":5,"avg_onboarding_weeks":8,"urgency":"IMMEDIATE"},
+      {"skill_level":"L3","shortfall_30d":4,"shortfall_60d":5,"shortfall_90d":6,"recommended_hires":5,"avg_onboarding_weeks":6,"urgency":"HIGH"},
+      {"skill_level":"L2","shortfall_30d":4,"shortfall_60d":5,"shortfall_90d":6,"recommended_hires":4,"avg_onboarding_weeks":4,"urgency":"MEDIUM"},
+      {"skill_level":"L1","shortfall_30d":0,"shortfall_60d":0,"shortfall_90d":0,"recommended_hires":0,"avg_onboarding_weeks":2,"urgency":"NONE"}
+    ],
+    "model_performance": {
+      "mape":7.8,"wape":6.4,"mae_headcount":1.8,"forecast_bias":0.6,"accuracy_pct":92.2,"accuracy_pct_str":"92.2%",
+      "evaluation_period_start":"2026-05-01","evaluation_period_end":"2026-06-23",
+      "drift_score":0.03,"retrain_triggered_flag":False,"retrain_trigger_reason":None,
+      "evaluated_at":"2026-06-24T01:30:00","evaluated_at_relative":"6h 30m ago",
+      "mape_by_skill":{"L1":5.2,"L2":7.4,"L3":9.1,"Specialist":11.8}
+    },
+    "filter_definitions": {
+      "branch_options": [
+        {"value":"ALL","label":"All Branches"},
+        {"value":"BR-NAG-07","label":"Nagpur Branch"},
+        {"value":"BR-CHN-02","label":"Chennai Branch"}
+      ],
+      "skill_level_options": [
+        {"value":"ALL","label":"All Skill Levels"},{"value":"L1","label":"L1 – General"},
+        {"value":"L2","label":"L2 – Semi-Skilled"},{"value":"L3","label":"L3 – Skilled"},
+        {"value":"Specialist","label":"Specialist"}
+      ],
+      "gap_status_options": [
+        {"value":"ALL","label":"All"},{"value":"HIGH","label":"High (15–30% gap)"},
+        {"value":"MEDIUM","label":"Medium (5–15% gap)"},{"value":"LOW","label":"Low / Surplus (<5%)"}
+      ],
+      "horizon_options": [{"value":30,"label":"30 Days"},{"value":60,"label":"60 Days"},{"value":90,"label":"90 Days"}],
+      "geography_zone_options": [
+        {"value":"ALL","label":"All Regions"},{"value":"South","label":"South"},{"value":"West","label":"West"}
+      ]
+    },
+    "applied_filters": {
+      "branch_id":"ALL","skill_category":"ALL","gap_status":"ALL",
+      "forecast_horizon_days":90,"geography_zone":"ALL","date_range":"next_90_days"
+    },
+    "pagination": {"total":8,"page":1,"page_size":20,"total_pages":1,"has_next":False,"has_prev":False}
+  }
+}
+
+# ─── 4. BRANCH LOAD FORECAST ─────────────────────────────────────────────────
+bl = {
+  "success": True,
+  "message": "Branch-wise Load Forecast dashboard fetched successfully",
+  "result": {
+    "metadata": {
+      "model_name":"branch_load_forecast","model_version":"v1.0.1","model_type":"RULE_BASED_WITH_CORRECTION",
+      "forecast_run_date":"2026-06-24","forecast_period":"2026-06-25 to 2026-09-22",
+      "granularity":"weekly","generated_timestamp":"2026-06-24T02:20:00","generated_timestamp_relative":"6h ago",
+      "confidence_level":"deterministic_with_residual_correction","forecast_horizons_days":[30,60,90],
+      "input_dataset_ref":"gold_branch_load_features_snapshot_20260624",
+      "model_approach":"Deterministic: predicted_job_volume / branch_capacity_rating × 100; plus lightweight GBM residual correction",
+      "upstream_model_dependency":{"model_name":"job_volume_prediction","model_version":"v1.0.0","input_feature":"predicted_job_volume"},
+      "rule_definitions":{"load_pct_base":"predicted_job_volume / branch_capacity_rating × 100","capacity_breach_threshold_pct":100.0,"high_load_threshold_pct":85.0,"low_load_threshold_pct":50.0},
+      "evaluation_metrics":{"mae_load_pct":2.84,"calibration_check_overload_incidents":"93.2% correctly flagged"}
+    },
+    "summary": {
+      "total_branches":2,"active_branches":2,"branches_over_capacity":0,
+      "branches_high_load_80_to_100":1,"branches_normal_load_50_to_80":1,"branches_low_load_below_50":0,
+      "avg_load_pct_across_branches":0.8215,"avg_load_display":"82.1%",
+      "peak_load_branch":"BR-NAG-07","peak_load_branch_name":"Nagpur Branch","peak_load_pct":0.877,
+      "total_predicted_capacity_gap_jobs":41,"total_technician_capacity_hrs_week":3456.0,
+      "total_required_labour_hrs_week":4120.0,"total_labour_hrs_gap":664.0,
+      "inter_branch_redeployment_recommended":False,"redeployment_candidate_pairs":0,
+      "capacity_breach_alerts":0,"high_load_alerts":1,
+      "revenue_forecast_90d_inr":21420000.0,"avg_sla_compliance_rate":0.852,
+      "avg_sla_compliance_display":"85.2%","avg_tat_days":3.12,"pending_jobs_carry_forward_total":49
+    },
+    "graph_data": {
+      "branch_load_bar_90d": [
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur","geography_zone":"West","predicted_load_pct":0.877,"predicted_load_display":"87.7%","predicted_job_volume":341,"branch_capacity_rating":389,"predicted_capacity_gap":-48,"capacity_breach_flag":False,"labor_hrs_required":1738.0,"technician_capacity_hrs":1152.0,"color":"#DD6B20"},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai","geography_zone":"South","predicted_load_pct":0.765,"predicted_load_display":"76.5%","predicted_job_volume":260,"branch_capacity_rating":340,"predicted_capacity_gap":-80,"capacity_breach_flag":False,"labor_hrs_required":1248.0,"technician_capacity_hrs":1104.0,"color":"#38A169"}
+      ],
+      "load_forecast_timeseries": [
+        {"period_date":"2026-06-09","avg_load_pct":0.7312,"max_load_pct":0.8234,"is_forecast":False},
+        {"period_date":"2026-06-16","avg_load_pct":0.7512,"max_load_pct":0.8541,"is_forecast":False},
+        {"period_date":"2026-06-23","avg_load_pct":0.7734,"max_load_pct":0.8912,"is_forecast":False},
+        {"period_date":"2026-06-30","avg_load_pct":0.8215,"max_load_pct":0.9320,"is_forecast":True},
+        {"period_date":"2026-07-07","avg_load_pct":0.8812,"max_load_pct":0.9741,"is_forecast":True},
+        {"period_date":"2026-07-14","avg_load_pct":0.8612,"max_load_pct":0.9580,"is_forecast":True},
+        {"period_date":"2026-07-21","avg_load_pct":0.8314,"max_load_pct":0.9421,"is_forecast":True},
+        {"period_date":"2026-08-04","avg_load_pct":0.8110,"max_load_pct":0.9120,"is_forecast":True},
+        {"period_date":"2026-08-18","avg_load_pct":0.8020,"max_load_pct":0.8940,"is_forecast":True},
+        {"period_date":"2026-09-01","avg_load_pct":0.7880,"max_load_pct":0.8720,"is_forecast":True},
+        {"period_date":"2026-09-15","avg_load_pct":0.7720,"max_load_pct":0.8560,"is_forecast":True}
+      ],
+      "geography_load_pie": [
+        {"label":"South","value":1,"avg_load_pct":0.765,"color":"#38A169"},
+        {"label":"West","value":1,"avg_load_pct":0.877,"color":"#DD6B20"}
+      ],
+      "load_zone_classification": [
+        {"label":"High Load (85–100%)","count":1,"pct":50.0,"color":"#E53E3E"},
+        {"label":"Moderate Load (65–85%)","count":1,"pct":50.0,"color":"#D69E2E"}
+      ],
+      "horizon_load_comparison": [
+        {"label":"30-Day","avg_load_pct":0.7840,"max_load_pct":0.9320,"branches_over_100pct":0},
+        {"label":"60-Day","avg_load_pct":0.8291,"max_load_pct":0.9740,"branches_over_100pct":0},
+        {"label":"90-Day","avg_load_pct":0.8215,"max_load_pct":0.9121,"branches_over_100pct":0}
+      ],
+      "sla_vs_load_scatter": [
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur","predicted_load_pct":0.877,"sla_compliance_rate_30d":0.8241},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai","predicted_load_pct":0.765,"sla_compliance_rate_30d":0.8812}
+      ],
+      "external_factor_impact": [
+        {"factor":"Monsoon Season","impact_direction":"increase","load_uplift_pct":14.2,"affected_zones":["South","West"]},
+        {"factor":"Q1 Quarter End","impact_direction":"increase","load_uplift_pct":8.7,"affected_zones":["All"]},
+        {"factor":"Holiday Week (Independence Day)","impact_direction":"decrease","load_uplift_pct":-12.3,"affected_zones":["All"]}
+      ]
+    },
+    "branch_load_table": {
+      "all_branches": [
+        {
+          "prediction_id":"PRED-BL-20260624-NAG-90","branch_id":"BR-NAG-07","branch_name":"Nagpur Branch",
+          "geography_zone":"West","period_date":"2026-09-21","forecast_horizon_days":90,"week_start_dt":"2026-09-21",
+          "predicted_load_pct":0.877,"predicted_load_pct_p10":0.7783,"predicted_load_pct_p90":0.9757,
+          "capacity_breach_flag":False,"predicted_job_volume":341,"branch_capacity_rating":389,"predicted_capacity_gap":48,
+          "branch_job_count_lag_4wk":313.4,"branch_job_count_lag_13wk":298.1,"branch_load_index_lag_4wk":0.8059,
+          "branch_labour_hours_required":1738.0,"technician_capacity_hrs_week":1152.0,"total_technicians_active":24,
+          "amc_due_count_30d":52,"amc_due_count_60d":98,"machine_age_avg_yrs":6.12,
+          "fleet_size_catchment":389,"fleet_size_growth_yoy_pct":15.6,"region_seasonal_index":1.084,
+          "is_monsoon_season":1,"rainfall_mm_7d_avg":38.1,"sla_compliance_rate_30d":0.8241,
+          "avg_tat_days_30d":3.82,"pending_jobs_carry_forward":31,"inter_branch_redeployment_flag":0,
+          "nearest_branch_load_index":0.765,"nearest_branch_distance_km":620.0,
+          "revenue_forecast_90d":11460000.0,"parts_procurement_lead_time_avg":11.4,
+          "model_name":"branch_load_forecast","model_version":"v1.0.1",
+          "input_dataset_ref":"gold_branch_load_features_snapshot_20260624",
+          "prediction_timestamp":"2026-06-24T02:20:00","prediction_timestamp_relative":"6h ago",
+          "actions":{"can_trigger_redeployment":False,"can_override_capacity":True,"can_drill_down":True,"can_export":True,"can_generate_plan":True}
+        },
+        {
+          "prediction_id":"PRED-BL-20260624-CHN-90","branch_id":"BR-CHN-02","branch_name":"Chennai Branch",
+          "geography_zone":"South","period_date":"2026-09-21","forecast_horizon_days":90,"week_start_dt":"2026-09-21",
+          "predicted_load_pct":0.765,"predicted_load_pct_p10":0.6790,"predicted_load_pct_p90":0.8510,
+          "capacity_breach_flag":False,"predicted_job_volume":260,"branch_capacity_rating":340,"predicted_capacity_gap":80,
+          "branch_job_count_lag_4wk":240.2,"branch_job_count_lag_13wk":228.4,"branch_load_index_lag_4wk":0.7060,
+          "branch_labour_hours_required":1248.0,"technician_capacity_hrs_week":1104.0,"total_technicians_active":23,
+          "amc_due_count_30d":37,"amc_due_count_60d":72,"machine_age_avg_yrs":5.28,
+          "fleet_size_catchment":340,"fleet_size_growth_yoy_pct":10.2,"region_seasonal_index":1.142,
+          "is_monsoon_season":1,"rainfall_mm_7d_avg":48.3,"sla_compliance_rate_30d":0.8812,
+          "avg_tat_days_30d":2.41,"pending_jobs_carry_forward":18,"inter_branch_redeployment_flag":0,
+          "nearest_branch_load_index":0.877,"nearest_branch_distance_km":620.0,
+          "revenue_forecast_90d":9960000.0,"parts_procurement_lead_time_avg":8.2,
+          "model_name":"branch_load_forecast","model_version":"v1.0.1",
+          "input_dataset_ref":"gold_branch_load_features_snapshot_20260624",
+          "prediction_timestamp":"2026-06-24T02:20:00","prediction_timestamp_relative":"6h ago",
+          "actions":{"can_trigger_redeployment":False,"can_override_capacity":True,"can_drill_down":True,"can_export":True,"can_generate_plan":True}
+        }
+      ]
+    },
+    "load_alerts": [
+      {
+        "alert_id":"ALERT-BL-001","alert_type":"HIGH_LOAD","severity":"High",
+        "branch_id":"BR-NAG-07","branch_name":"Nagpur Branch","predicted_load_pct":0.877,"predicted_load_pct_p90":0.9757,
+        "message":"Nagpur branch predicted load 87.7% over 90 days with upper bound 97.6%. Near-capacity risk peaks in monsoon weeks Jul 7–21. Monitor closely.",
+        "forecast_horizon_days":90,"generated_timestamp":"2026-06-24T02:25:00","generated_timestamp_relative":"6h ago",
+        "is_acknowledged":False,
+        "actions":{"can_trigger_redeployment":False,"can_expand_capacity":True,"can_acknowledge":True,"can_dismiss":False}
+      },
+      {
+        "alert_id":"ALERT-BL-002","alert_type":"LOW_SLA","severity":"Medium",
+        "branch_id":"BR-NAG-07","branch_name":"Nagpur Branch",
+        "sla_compliance_rate_30d":0.8241,"avg_tat_days_30d":3.82,"predicted_load_pct":0.877,
+        "message":"SLA compliance at Nagpur is 82.4% — below 85% threshold. High load is the primary driver. Workforce planning required.",
+        "forecast_horizon_days":90,"generated_timestamp":"2026-06-24T02:25:00","generated_timestamp_relative":"6h ago",
+        "is_acknowledged":False,
+        "actions":{"can_trigger_sla_plan":True,"can_acknowledge":True,"can_dismiss":False}
+      }
+    ],
+    "rebalancing_recommendations": [],
+    "drilldown_dimensions": {
+      "available_branches": [
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur Branch","geography_zone":"West"},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai Branch","geography_zone":"South"}
+      ],
+      "available_geography_zones":["South","West"],
+      "load_zone_labels":["High Load","Moderate Load","Normal Load"],
+      "available_forecast_horizons":[30,60,90]
+    },
+    "filter_definitions": {
+      "branch_id":{"type":"multi_select","options":"drilldown_dimensions.available_branches","default":"ALL"},
+      "geography_zone":{"type":"multi_select","options":"drilldown_dimensions.available_geography_zones","default":"ALL"},
+      "load_zone":{"type":"single_select","options":"drilldown_dimensions.load_zone_labels","default":"ALL"},
+      "forecast_horizon_days":{"type":"single_select","options":[30,60,90],"default":90},
+      "capacity_breach_only":{"type":"toggle","default":False},
+      "redeployment_candidates_only":{"type":"toggle","default":False}
+    },
+    "applied_filters": {
+      "branch_id":"ALL","geography_zone":"ALL","load_zone":"ALL",
+      "forecast_horizon_days":90,"capacity_breach_only":False,"redeployment_candidates_only":False
+    },
+    "pagination": {"total":2,"page":1,"page_size":20,"total_pages":1,"has_next":False,"has_prev":False}
+  }
+}
+
+# ─── 5. BAY UTILIZATION MODEL ─────────────────────────────────────────────────
+bu = {
+  "success": True,
+  "message": "Bay Utilization Forecast (Rule-Based) dashboard fetched successfully",
+  "result": {
+    "metadata": {
+      "model_name":"bay_utilization_forecast","model_type":"RULE_BASED","model_version":"v1.0.0",
+      "forecast_run_date":"2026-06-24","forecast_period":"2026-06-24 to 2026-09-21",
+      "granularity":"daily","generated_timestamp":"2026-06-24T02:45:00","generated_timestamp_relative":"6h ago",
+      "forecast_horizons":[30,60,90],"rule_engine_ref":"bay_utilization_rules_v1.0.0",
+      "dependent_models":["job_volume_prediction_v1.0.0","branch_load_forecast_v1.0.0"],
+      "model_run_id":"RUN-BU-20260624-001",
+      "rule_description":"Bay utilization = (predicted_job_count × avg_dwell_time_hrs_by_bay_type) / (bay_count × operating_hours_per_day × days_in_period) × 100."
+    },
+    "summary": {
+      "total_bays":20,"bays_operational":18,"bays_under_maintenance":1,"bays_decommissioned":1,
+      "avg_utilization_pct_30d":79.2,"avg_utilization_pct_60d":77.4,"avg_utilization_pct_90d":75.8,
+      "near_capacity_bays_30d":3,"over_capacity_bays_30d":0,
+      "peak_utilization_week":"2026-07-15","peak_utilization_pct":91.4,
+      "bay_type_highest_utilization":"Hydraulic","bay_type_lowest_utilization":"PDI",
+      "branches_with_bay_overload":0,"overflow_risk_score_avg":0.14,
+      "data_freshness":"2026-06-24T02:00:00","data_freshness_relative":"6h 45m ago"
+    },
+    "graph_data": {
+      "utilization_trend_by_bay_type": {
+        "General": [
+          {"period_date":"2026-06-24","predicted_utilization_pct":74.8,"p10":65.3,"p90":84.3,"near_capacity_flag":False},
+          {"period_date":"2026-07-01","predicted_utilization_pct":77.2,"p10":67.5,"p90":86.9,"near_capacity_flag":False},
+          {"period_date":"2026-07-08","predicted_utilization_pct":82.4,"p10":72.1,"p90":92.7,"near_capacity_flag":False},
+          {"period_date":"2026-07-15","predicted_utilization_pct":86.1,"p10":75.3,"p90":96.9,"near_capacity_flag":True},
+          {"period_date":"2026-07-22","predicted_utilization_pct":80.8,"p10":70.7,"p90":90.9,"near_capacity_flag":False},
+          {"period_date":"2026-08-05","predicted_utilization_pct":78.4,"p10":68.5,"p90":88.3,"near_capacity_flag":False},
+          {"period_date":"2026-08-19","predicted_utilization_pct":76.2,"p10":66.6,"p90":85.8,"near_capacity_flag":False},
+          {"period_date":"2026-09-02","predicted_utilization_pct":74.8,"p10":65.3,"p90":84.3,"near_capacity_flag":False},
+          {"period_date":"2026-09-16","predicted_utilization_pct":73.1,"p10":63.9,"p90":82.3,"near_capacity_flag":False}
+        ],
+        "Hydraulic": [
+          {"period_date":"2026-06-24","predicted_utilization_pct":86.2,"p10":75.4,"p90":97.0,"near_capacity_flag":True},
+          {"period_date":"2026-07-01","predicted_utilization_pct":89.4,"p10":78.2,"p90":100.0,"near_capacity_flag":True},
+          {"period_date":"2026-07-08","predicted_utilization_pct":91.4,"p10":79.9,"p90":100.0,"near_capacity_flag":True},
+          {"period_date":"2026-07-15","predicted_utilization_pct":88.6,"p10":77.5,"p90":99.7,"near_capacity_flag":True},
+          {"period_date":"2026-08-05","predicted_utilization_pct":84.2,"p10":73.6,"p90":94.8,"near_capacity_flag":False},
+          {"period_date":"2026-09-16","predicted_utilization_pct":80.4,"p10":70.3,"p90":90.5,"near_capacity_flag":False}
+        ],
+        "Overhaul": [
+          {"period_date":"2026-06-24","predicted_utilization_pct":80.2,"p10":70.2,"p90":90.2,"near_capacity_flag":False},
+          {"period_date":"2026-07-08","predicted_utilization_pct":85.8,"p10":75.0,"p90":96.6,"near_capacity_flag":True},
+          {"period_date":"2026-09-16","predicted_utilization_pct":78.4,"p10":68.5,"p90":88.3,"near_capacity_flag":False}
+        ],
+        "PDI": [
+          {"period_date":"2026-06-24","predicted_utilization_pct":56.8,"p10":49.6,"p90":64.0,"near_capacity_flag":False},
+          {"period_date":"2026-07-08","predicted_utilization_pct":60.4,"p10":52.8,"p90":68.0,"near_capacity_flag":False},
+          {"period_date":"2026-09-16","predicted_utilization_pct":58.2,"p10":50.9,"p90":65.5,"near_capacity_flag":False}
+        ],
+        "Express": [
+          {"period_date":"2026-06-24","predicted_utilization_pct":70.2,"p10":61.4,"p90":79.0,"near_capacity_flag":False},
+          {"period_date":"2026-07-08","predicted_utilization_pct":76.4,"p10":66.8,"p90":86.0,"near_capacity_flag":False},
+          {"period_date":"2026-09-16","predicted_utilization_pct":72.8,"p10":63.6,"p90":82.0,"near_capacity_flag":False}
+        ]
+      },
+      "bay_type_utilization_bar": [
+        {"label":"Hydraulic","avg_utilization_90d":87.4,"near_capacity_days":18,"overflow_risk_score":0.32,"bay_count":3},
+        {"label":"Overhaul","avg_utilization_90d":81.8,"near_capacity_days":10,"overflow_risk_score":0.22,"bay_count":4},
+        {"label":"General","avg_utilization_90d":77.6,"near_capacity_days":6,"overflow_risk_score":0.14,"bay_count":8},
+        {"label":"Express","avg_utilization_90d":72.8,"near_capacity_days":2,"overflow_risk_score":0.06,"bay_count":3},
+        {"label":"PDI","avg_utilization_90d":58.4,"near_capacity_days":0,"overflow_risk_score":0.02,"bay_count":2}
+      ],
+      "branch_bay_heatmap": [
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur","bay_type":"Hydraulic","avg_util_90d":87.4,"intensity":"HIGH"},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai","bay_type":"Overhaul","avg_util_90d":84.6,"intensity":"HIGH"},
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur","bay_type":"General","avg_util_90d":79.4,"intensity":"MEDIUM"},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai","bay_type":"Hydraulic","avg_util_90d":76.8,"intensity":"MEDIUM"},
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur","bay_type":"PDI","avg_util_90d":56.8,"intensity":"LOW"},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai","bay_type":"Express","avg_util_90d":70.2,"intensity":"LOW"}
+      ],
+      "daily_schedule_load_bar": [
+        {"label":"Monday","avg_scheduled_jobs":14,"avg_utilization_pct":82.4},
+        {"label":"Tuesday","avg_scheduled_jobs":16,"avg_utilization_pct":86.8},
+        {"label":"Wednesday","avg_scheduled_jobs":17,"avg_utilization_pct":89.4},
+        {"label":"Thursday","avg_scheduled_jobs":15,"avg_utilization_pct":80.6},
+        {"label":"Friday","avg_scheduled_jobs":13,"avg_utilization_pct":74.8},
+        {"label":"Saturday","avg_scheduled_jobs":9,"avg_utilization_pct":51.2},
+        {"label":"Sunday","avg_scheduled_jobs":3,"avg_utilization_pct":17.6}
+      ],
+      "branch_bay_type_mix_stacked": [
+        {
+          "branch_id":"BR-NAG-07","branch_name":"Nagpur Branch","total_bays":9,
+          "bay_type_mix": {
+            "General":{"bay_count":4,"avg_utilization_pct":79.4,"pct_of_branch_bays":44.4},
+            "Hydraulic":{"bay_count":1,"avg_utilization_pct":87.4,"pct_of_branch_bays":11.1},
+            "Overhaul":{"bay_count":1,"avg_utilization_pct":80.6,"pct_of_branch_bays":11.1},
+            "Express":{"bay_count":2,"avg_utilization_pct":72.8,"pct_of_branch_bays":22.2},
+            "PDI":{"bay_count":1,"avg_utilization_pct":56.8,"pct_of_branch_bays":11.1}
+          }
+        },
+        {
+          "branch_id":"BR-CHN-02","branch_name":"Chennai Branch","total_bays":11,
+          "bay_type_mix": {
+            "General":{"bay_count":4,"avg_utilization_pct":76.2,"pct_of_branch_bays":36.4},
+            "Hydraulic":{"bay_count":2,"avg_utilization_pct":76.8,"pct_of_branch_bays":18.2},
+            "Overhaul":{"bay_count":3,"avg_utilization_pct":84.6,"pct_of_branch_bays":27.3},
+            "Express":{"bay_count":1,"avg_utilization_pct":70.2,"pct_of_branch_bays":9.1},
+            "PDI":{"bay_count":1,"avg_utilization_pct":59.4,"pct_of_branch_bays":9.1}
+          }
+        }
+      ]
+    },
+    "forecast_table": {
+      "HIGH": [
+        {
+          "prediction_id":"PRED-BU-20260624-NAG-HYD-001","branch_id":"BR-NAG-07","branch_name":"Nagpur Branch",
+          "bay_id":"BAY-NAG-HYD-01","bay_type":"Hydraulic","period_date":"2026-09-21","forecast_horizon_days":90,
+          "predicted_utilization_pct":87.4,"predicted_utilization_pct_p10":76.4,"predicted_utilization_pct_p90":98.4,
+          "near_capacity_flag":True,"overflow_risk_score":0.32,"overflow_risk_pct":"32%",
+          "jobs_scheduled":9,"avg_dwell_time_hrs":14.2,"bay_capacity_hrs_day":16.0,
+          "available_technicians_workshop":24,"shift_coverage_pct":0.86,"bay_maintenance_flag":False,
+          "model_name":"bay_utilization_forecast","model_version":"v1.0.0",
+          "prediction_timestamp":"2026-06-24T02:45:00","prediction_timestamp_relative":"6h ago",
+          "actions":{"can_view_detail":True,"can_schedule_maintenance":True,"can_trigger_overflow_alert":True,"can_export":True}
+        },
+        {
+          "prediction_id":"PRED-BU-20260624-CHN-OVH-001","branch_id":"BR-CHN-02","branch_name":"Chennai Branch",
+          "bay_id":"BAY-CHN-OVH-01","bay_type":"Overhaul","period_date":"2026-09-21","forecast_horizon_days":90,
+          "predicted_utilization_pct":84.6,"predicted_utilization_pct_p10":74.0,"predicted_utilization_pct_p90":95.2,
+          "near_capacity_flag":True,"overflow_risk_score":0.22,"overflow_risk_pct":"22%",
+          "jobs_scheduled":12,"avg_dwell_time_hrs":28.6,"bay_capacity_hrs_day":16.0,
+          "available_technicians_workshop":23,"shift_coverage_pct":0.88,"bay_maintenance_flag":False,
+          "model_name":"bay_utilization_forecast","model_version":"v1.0.0",
+          "prediction_timestamp":"2026-06-24T02:45:00","prediction_timestamp_relative":"6h ago",
+          "actions":{"can_view_detail":True,"can_schedule_maintenance":True,"can_trigger_overflow_alert":True,"can_export":True}
+        }
+      ],
+      "MEDIUM": [
+        {
+          "prediction_id":"PRED-BU-20260624-NAG-GEN-001","branch_id":"BR-NAG-07","branch_name":"Nagpur Branch",
+          "bay_id":"BAY-NAG-GEN-01","bay_type":"General","period_date":"2026-09-21","forecast_horizon_days":90,
+          "predicted_utilization_pct":79.4,"predicted_utilization_pct_p10":69.4,"predicted_utilization_pct_p90":89.4,
+          "near_capacity_flag":False,"overflow_risk_score":0.14,"overflow_risk_pct":"14%",
+          "jobs_scheduled":22,"avg_dwell_time_hrs":6.4,"bay_capacity_hrs_day":16.0,
+          "available_technicians_workshop":24,"shift_coverage_pct":0.94,"bay_maintenance_flag":False,
+          "model_name":"bay_utilization_forecast","model_version":"v1.0.0",
+          "prediction_timestamp":"2026-06-24T02:45:00","prediction_timestamp_relative":"6h ago",
+          "actions":{"can_view_detail":True,"can_schedule_maintenance":False,"can_trigger_overflow_alert":False,"can_export":True}
+        }
+      ],
+      "LOW": [
+        {
+          "prediction_id":"PRED-BU-20260624-CHN-PDI-001","branch_id":"BR-CHN-02","branch_name":"Chennai Branch",
+          "bay_id":"BAY-CHN-PDI-01","bay_type":"PDI","period_date":"2026-09-21","forecast_horizon_days":90,
+          "predicted_utilization_pct":59.4,"predicted_utilization_pct_p10":51.9,"predicted_utilization_pct_p90":66.9,
+          "near_capacity_flag":False,"overflow_risk_score":0.02,"overflow_risk_pct":"2%",
+          "jobs_scheduled":10,"avg_dwell_time_hrs":6.5,"bay_capacity_hrs_day":16.0,
+          "available_technicians_workshop":23,"shift_coverage_pct":0.96,"bay_maintenance_flag":False,
+          "model_name":"bay_utilization_forecast","model_version":"v1.0.0",
+          "prediction_timestamp":"2026-06-24T02:45:00","prediction_timestamp_relative":"6h ago",
+          "actions":{"can_view_detail":True,"can_schedule_maintenance":False,"can_trigger_overflow_alert":False,"can_export":True}
+        }
+      ]
+    },
+    "bay_maintenance_schedule": [],
+    "filter_definitions": {
+      "branch_options": [
+        {"value":"ALL","label":"All Branches"},
+        {"value":"BR-NAG-07","label":"Nagpur Branch"},
+        {"value":"BR-CHN-02","label":"Chennai Branch"}
+      ],
+      "bay_type_options": [
+        {"value":"ALL","label":"All Bay Types"},{"value":"General","label":"General"},
+        {"value":"Hydraulic","label":"Hydraulic"},{"value":"PDI","label":"PDI"},
+        {"value":"Overhaul","label":"Overhaul"},{"value":"Express","label":"Express"}
+      ],
+      "utilization_status_options": [
+        {"value":"ALL","label":"All"},{"value":"HIGH","label":"Near-Capacity (85–95%)"},
+        {"value":"MEDIUM","label":"Active (70–85%)"},{"value":"LOW","label":"Underutilized (<70%)"}
+      ],
+      "horizon_options": [{"value":30,"label":"30 Days"},{"value":60,"label":"60 Days"},{"value":90,"label":"90 Days"}]
+    },
+    "applied_filters": {
+      "branch_id":"ALL","bay_type":"ALL","utilization_status":"ALL",
+      "forecast_horizon_days":90,"date_range":"next_90_days"
+    },
+    "pagination": {"total":20,"page":1,"page_size":20,"total_pages":1,"has_next":False,"has_prev":False}
+  }
+}

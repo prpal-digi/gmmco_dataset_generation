@@ -1,0 +1,183 @@
+ {
+  "success": true,
+  "message": "Bay Utilization Forecast (Rule-Based) dashboard fetched successfully",
+  "result": {
+    "metadata": {
+      "model_name":"bay_utilization_forecast","model_type":"RULE_BASED","model_version":"v1.0.0",
+      "forecast_run_date":"2026-06-24","forecast_period":"2026-06-24 to 2026-09-21",
+      "granularity":"daily","generated_timestamp":"2026-06-24T02:45:00","generated_timestamp_relative":"6h ago",
+      "forecast_horizons":[30,60,90],"rule_engine_ref":"bay_utilization_rules_v1.0.0",
+      "dependent_models":["job_volume_prediction_v1.0.0","branch_load_forecast_v1.0.0"],
+      "model_run_id":"RUN-BU-20260624-001",
+      "rule_description":"Bay utilization = (predicted_job_count × avg_dwell_time_hrs_by_bay_type) / (bay_count × operating_hours_per_day × days_in_period) × 100."
+    },
+    "summary": {
+      "total_bays":20,"bays_operational":18,"bays_under_maintenance":1,"bays_decommissioned":1,
+      "avg_utilization_pct_30d":79.2,"avg_utilization_pct_60d":77.4,"avg_utilization_pct_90d":75.8,
+      "near_capacity_bays_30d":3,"over_capacity_bays_30d":0,
+      "peak_utilization_week":"2026-07-15","peak_utilization_pct":91.4,
+      "bay_type_highest_utilization":"Hydraulic","bay_type_lowest_utilization":"PDI",
+      "branches_with_bay_overload":0,"overflow_risk_score_avg":0.14,
+      "data_freshness":"2026-06-24T02:00:00","data_freshness_relative":"6h 45m ago"
+    },
+    "graph_data": {
+      "utilization_trend_by_bay_type": {
+        "General": [
+          {"period_date":"2026-06-24","predicted_utilization_pct":74.8,"p10":65.3,"p90":84.3,"near_capacity_flag":false},
+          {"period_date":"2026-07-01","predicted_utilization_pct":77.2,"p10":67.5,"p90":86.9,"near_capacity_flag":false},
+          {"period_date":"2026-07-08","predicted_utilization_pct":82.4,"p10":72.1,"p90":92.7,"near_capacity_flag":false},
+          {"period_date":"2026-07-15","predicted_utilization_pct":86.1,"p10":75.3,"p90":96.9,"near_capacity_flag":true},
+          {"period_date":"2026-07-22","predicted_utilization_pct":80.8,"p10":70.7,"p90":90.9,"near_capacity_flag":false},
+          {"period_date":"2026-08-05","predicted_utilization_pct":78.4,"p10":68.5,"p90":88.3,"near_capacity_flag":false},
+          {"period_date":"2026-08-19","predicted_utilization_pct":76.2,"p10":66.6,"p90":85.8,"near_capacity_flag":false},
+          {"period_date":"2026-09-02","predicted_utilization_pct":74.8,"p10":65.3,"p90":84.3,"near_capacity_flag":false},
+          {"period_date":"2026-09-16","predicted_utilization_pct":73.1,"p10":63.9,"p90":82.3,"near_capacity_flag":false}
+        ],
+        "Hydraulic": [
+          {"period_date":"2026-06-24","predicted_utilization_pct":86.2,"p10":75.4,"p90":97.0,"near_capacity_flag":true},
+          {"period_date":"2026-07-01","predicted_utilization_pct":89.4,"p10":78.2,"p90":100.0,"near_capacity_flag":true},
+          {"period_date":"2026-07-08","predicted_utilization_pct":91.4,"p10":79.9,"p90":100.0,"near_capacity_flag":true},
+          {"period_date":"2026-07-15","predicted_utilization_pct":88.6,"p10":77.5,"p90":99.7,"near_capacity_flag":true},
+          {"period_date":"2026-08-05","predicted_utilization_pct":84.2,"p10":73.6,"p90":94.8,"near_capacity_flag":false},
+          {"period_date":"2026-09-16","predicted_utilization_pct":80.4,"p10":70.3,"p90":90.5,"near_capacity_flag":false}
+        ],
+        "Overhaul": [
+          {"period_date":"2026-06-24","predicted_utilization_pct":80.2,"p10":70.2,"p90":90.2,"near_capacity_flag":false},
+          {"period_date":"2026-07-08","predicted_utilization_pct":85.8,"p10":75.0,"p90":96.6,"near_capacity_flag":true},
+          {"period_date":"2026-09-16","predicted_utilization_pct":78.4,"p10":68.5,"p90":88.3,"near_capacity_flag":false}
+        ],
+        "PDI": [
+          {"period_date":"2026-06-24","predicted_utilization_pct":56.8,"p10":49.6,"p90":64.0,"near_capacity_flag":false},
+          {"period_date":"2026-07-08","predicted_utilization_pct":60.4,"p10":52.8,"p90":68.0,"near_capacity_flag":false},
+          {"period_date":"2026-09-16","predicted_utilization_pct":58.2,"p10":50.9,"p90":65.5,"near_capacity_flag":false}
+        ],
+        "Express": [
+          {"period_date":"2026-06-24","predicted_utilization_pct":70.2,"p10":61.4,"p90":79.0,"near_capacity_flag":false},
+          {"period_date":"2026-07-08","predicted_utilization_pct":76.4,"p10":66.8,"p90":86.0,"near_capacity_flag":false},
+          {"period_date":"2026-09-16","predicted_utilization_pct":72.8,"p10":63.6,"p90":82.0,"near_capacity_flag":false}
+        ]
+      },
+      "bay_type_utilization_bar": [
+        {"label":"Hydraulic","avg_utilization_90d":87.4,"near_capacity_days":18,"overflow_risk_score":0.32,"bay_count":3},
+        {"label":"Overhaul","avg_utilization_90d":81.8,"near_capacity_days":10,"overflow_risk_score":0.22,"bay_count":4},
+        {"label":"General","avg_utilization_90d":77.6,"near_capacity_days":6,"overflow_risk_score":0.14,"bay_count":8},
+        {"label":"Express","avg_utilization_90d":72.8,"near_capacity_days":2,"overflow_risk_score":0.06,"bay_count":3},
+        {"label":"PDI","avg_utilization_90d":58.4,"near_capacity_days":0,"overflow_risk_score":0.02,"bay_count":2}
+      ],
+      "branch_bay_heatmap": [
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur","bay_type":"Hydraulic","avg_util_90d":87.4,"intensity":"HIGH"},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai","bay_type":"Overhaul","avg_util_90d":84.6,"intensity":"HIGH"},
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur","bay_type":"General","avg_util_90d":79.4,"intensity":"MEDIUM"},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai","bay_type":"Hydraulic","avg_util_90d":76.8,"intensity":"MEDIUM"},
+        {"branch_id":"BR-NAG-07","branch_name":"Nagpur","bay_type":"PDI","avg_util_90d":56.8,"intensity":"LOW"},
+        {"branch_id":"BR-CHN-02","branch_name":"Chennai","bay_type":"Express","avg_util_90d":70.2,"intensity":"LOW"}
+      ],
+      "daily_schedule_load_bar": [
+        {"label":"Monday","avg_scheduled_jobs":14,"avg_utilization_pct":82.4},
+        {"label":"Tuesday","avg_scheduled_jobs":16,"avg_utilization_pct":86.8},
+        {"label":"Wednesday","avg_scheduled_jobs":17,"avg_utilization_pct":89.4},
+        {"label":"Thursday","avg_scheduled_jobs":15,"avg_utilization_pct":80.6},
+        {"label":"Friday","avg_scheduled_jobs":13,"avg_utilization_pct":74.8},
+        {"label":"Saturday","avg_scheduled_jobs":9,"avg_utilization_pct":51.2},
+        {"label":"Sunday","avg_scheduled_jobs":3,"avg_utilization_pct":17.6}
+      ],
+      "branch_bay_type_mix_stacked": [
+        {
+          "branch_id":"BR-NAG-07","branch_name":"Nagpur Branch","total_bays":9,
+          "bay_type_mix": {
+            "General":{"bay_count":4,"avg_utilization_pct":79.4,"pct_of_branch_bays":44.4},
+            "Hydraulic":{"bay_count":1,"avg_utilization_pct":87.4,"pct_of_branch_bays":11.1},
+            "Overhaul":{"bay_count":1,"avg_utilization_pct":80.6,"pct_of_branch_bays":11.1},
+            "Express":{"bay_count":2,"avg_utilization_pct":72.8,"pct_of_branch_bays":22.2},
+            "PDI":{"bay_count":1,"avg_utilization_pct":56.8,"pct_of_branch_bays":11.1}
+          }
+        },
+        {
+          "branch_id":"BR-CHN-02","branch_name":"Chennai Branch","total_bays":11,
+          "bay_type_mix": {
+            "General":{"bay_count":4,"avg_utilization_pct":76.2,"pct_of_branch_bays":36.4},
+            "Hydraulic":{"bay_count":2,"avg_utilization_pct":76.8,"pct_of_branch_bays":18.2},
+            "Overhaul":{"bay_count":3,"avg_utilization_pct":84.6,"pct_of_branch_bays":27.3},
+            "Express":{"bay_count":1,"avg_utilization_pct":70.2,"pct_of_branch_bays":9.1},
+            "PDI":{"bay_count":1,"avg_utilization_pct":59.4,"pct_of_branch_bays":9.1}
+          }
+        }
+      ]
+    },
+    "forecast_table": {
+      "HIGH": [
+        {
+          "prediction_id":"PRED-BU-20260624-NAG-HYD-001","branch_id":"BR-NAG-07","branch_name":"Nagpur Branch",
+          "bay_id":"BAY-NAG-HYD-01","bay_type":"Hydraulic","period_date":"2026-09-21","forecast_horizon_days":90,
+          "predicted_utilization_pct":87.4,"predicted_utilization_pct_p10":76.4,"predicted_utilization_pct_p90":98.4,
+          "near_capacity_flag":true,"overflow_risk_score":0.32,"overflow_risk_pct":"32%",
+          "jobs_scheduled":9,"avg_dwell_time_hrs":14.2,"bay_capacity_hrs_day":16.0,
+          "available_technicians_workshop":24,"shift_coverage_pct":0.86,"bay_maintenance_flag":false,
+          "model_name":"bay_utilization_forecast","model_version":"v1.0.0",
+          "prediction_timestamp":"2026-06-24T02:45:00","prediction_timestamp_relative":"6h ago",
+          "actions":{"can_view_detail":true,"can_schedule_maintenance":true,"can_trigger_overflow_alert":true,"can_export":true}
+        },
+        {
+          "prediction_id":"PRED-BU-20260624-CHN-OVH-001","branch_id":"BR-CHN-02","branch_name":"Chennai Branch",
+          "bay_id":"BAY-CHN-OVH-01","bay_type":"Overhaul","period_date":"2026-09-21","forecast_horizon_days":90,
+          "predicted_utilization_pct":84.6,"predicted_utilization_pct_p10":74.0,"predicted_utilization_pct_p90":95.2,
+          "near_capacity_flag":true,"overflow_risk_score":0.22,"overflow_risk_pct":"22%",
+          "jobs_scheduled":12,"avg_dwell_time_hrs":28.6,"bay_capacity_hrs_day":16.0,
+          "available_technicians_workshop":23,"shift_coverage_pct":0.88,"bay_maintenance_flag":false,
+          "model_name":"bay_utilization_forecast","model_version":"v1.0.0",
+          "prediction_timestamp":"2026-06-24T02:45:00","prediction_timestamp_relative":"6h ago",
+          "actions":{"can_view_detail":true,"can_schedule_maintenance":true,"can_trigger_overflow_alert":true,"can_export":true}
+        }
+      ],
+      "MEDIUM": [
+        {
+          "prediction_id":"PRED-BU-20260624-NAG-GEN-001","branch_id":"BR-NAG-07","branch_name":"Nagpur Branch",
+          "bay_id":"BAY-NAG-GEN-01","bay_type":"General","period_date":"2026-09-21","forecast_horizon_days":90,
+          "predicted_utilization_pct":79.4,"predicted_utilization_pct_p10":69.4,"predicted_utilization_pct_p90":89.4,
+          "near_capacity_flag":false,"overflow_risk_score":0.14,"overflow_risk_pct":"14%",
+          "jobs_scheduled":22,"avg_dwell_time_hrs":6.4,"bay_capacity_hrs_day":16.0,
+          "available_technicians_workshop":24,"shift_coverage_pct":0.94,"bay_maintenance_flag":false,
+          "model_name":"bay_utilization_forecast","model_version":"v1.0.0",
+          "prediction_timestamp":"2026-06-24T02:45:00","prediction_timestamp_relative":"6h ago",
+          "actions":{"can_view_detail":true,"can_schedule_maintenance":false,"can_trigger_overflow_alert":false,"can_export":true}
+        }
+      ],
+      "LOW": [
+        {
+          "prediction_id":"PRED-BU-20260624-CHN-PDI-001","branch_id":"BR-CHN-02","branch_name":"Chennai Branch",
+          "bay_id":"BAY-CHN-PDI-01","bay_type":"PDI","period_date":"2026-09-21","forecast_horizon_days":90,
+          "predicted_utilization_pct":59.4,"predicted_utilization_pct_p10":51.9,"predicted_utilization_pct_p90":66.9,
+          "near_capacity_flag":false,"overflow_risk_score":0.02,"overflow_risk_pct":"2%",
+          "jobs_scheduled":10,"avg_dwell_time_hrs":6.5,"bay_capacity_hrs_day":16.0,
+          "available_technicians_workshop":23,"shift_coverage_pct":0.96,"bay_maintenance_flag":false,
+          "model_name":"bay_utilization_forecast","model_version":"v1.0.0",
+          "prediction_timestamp":"2026-06-24T02:45:00","prediction_timestamp_relative":"6h ago",
+          "actions":{"can_view_detail":true,"can_schedule_maintenance":false,"can_trigger_overflow_alert":false,"can_export":true}
+        }
+      ]
+    },
+    "bay_maintenance_schedule": [],
+    "filter_definitions": {
+      "branch_options": [
+        {"value":"ALL","label":"All Branches"},
+        {"value":"BR-NAG-07","label":"Nagpur Branch"},
+        {"value":"BR-CHN-02","label":"Chennai Branch"}
+      ],
+      "bay_type_options": [
+        {"value":"ALL","label":"All Bay Types"},{"value":"General","label":"General"},
+        {"value":"Hydraulic","label":"Hydraulic"},{"value":"PDI","label":"PDI"},
+        {"value":"Overhaul","label":"Overhaul"},{"value":"Express","label":"Express"}
+      ],
+      "utilization_status_options": [
+        {"value":"ALL","label":"All"},{"value":"HIGH","label":"Near-Capacity (85–95%)"},
+        {"value":"MEDIUM","label":"Active (70–85%)"},{"value":"LOW","label":"Underutilized (<70%)"}
+      ],
+      "horizon_options": [{"value":30,"label":"30 Days"},{"value":60,"label":"60 Days"},{"value":90,"label":"90 Days"}]
+    },
+    "applied_filters": {
+      "branch_id":"ALL","bay_type":"ALL","utilization_status":"ALL",
+      "forecast_horizon_days":90,"date_range":"next_90_days"
+    },
+    "pagination": {"total":20,"page":1,"page_size":20,"total_pages":1,"has_next":false,"has_prev":false}
+  }
+}

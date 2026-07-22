@@ -1,0 +1,501 @@
+component_id,part_no,part_name,category,sub_category,unit_cost,lead_time_days,reorder_level,compatible_machine_types,is_active,last_updated_dt,source_system,data_steward
+CMP-0001,8s-1593,ENGINE OIL FILTER PRIMARY,filters,AIR PRIMARY,1688.69,10 days,60,"795F,D9T,773F,390F",true,23-01-2026,Legacy_AS400,Aryan Maharaj
+CMP-0002,8P-2654  ,Control Valve Assembly,Hydraulics,Control Valve,"5,326.02 INR",45 days,10,C9;980H;C15,true,2026-01-16,Legacy_AS400,NULL
+CMP-0003,5K-9488,Tooth Adapter,Structural,,"Rs. 5,232.58",60d,50,"14M ,785D ,740B ,374F",True,10-22-25,Legacy_AS400,Gagan Sami
+CMP-0004,6Z-6559  ,COMPREHENSIVE SEAL KIT,Seals,NA,"Rs. 10,990.36",30d,100,352F|D9T|980H|320D|374F,true,12-04-2025,Legacy_AS400,Ayushman Chander
+CMP-0005,0X-6189,Track Roller Assembly,Undercarriage,Track Roller,5069.56,45d,100,C15|740B|16M,TRUE,"May 14, 2024",Oracle_EBS,Viraj Tiwari
+CMP-0006,1P-8008,GET Assembly Kit,Structural,Bucket Adapter,"6,617.21 INR",4.3 wks,-15,980H|773F|16M|24M,True,04/23/2026,SAP_ECC,Rushil Saini
+CMP-0007,3L-9609,Track Adjuster Seal,Seals,Lip Seal,Rs. 828.52,28,,"14M,24M,795F,777F,793F",1,2025-12-26,SAP_ECC,Saumya Mall
+CMP-0008,4U-2150,Hydraulic Fitting O-Ring,seals,Wiper Seal,"3,773.76",NA,20,777F|C15,True,"May 03, 2026",SAP_ECC,Nathaniel Sami
+CMP-0009, 8M-5982 ,  SIDEBAR PROTECTOR,Structural,Tooth Adapter,1721.04,60,50,"D6T, 352F, R1700G, 14M, 336D",true,2025-03-20, SAP_ECC ,Arunima Dugal
+CMP-0010,8X-2265,Water Pump Assembly,Engine,Valve Train,736.91 INR,14,50,C15;D6T;24M;365C,False,2025-09-26,Legacy_AS400,Gayathri Chaudry
+CMP-0011,5G-9135,master link  ,Undercarriage,Idler,"1,756.17 INR",3.0 wks,-10,349E|D9T|777F|793F|330D  ,True,2026-05-20,SAP_ECC,Lajita Chatterjee
+CMP-0012,5W-3319,Final Drive Assembly,Drivetrain,Final Drive,"Rs. 10,300.17",14,20,R1700G;16M;793F;3406,TRUE,03/02/2024,Excel_Manual_Upload,Hemangini Lalla
+CMP-0013,0Z-8955,HYDRAULIC SEAL KIT,Hydraulics,Cylinder Seals,925.41,30,20,"352F,740B,14M",1,"Oct 19, 2024",GMMCO_DMS,None
+CMP-0014,1U-9374,pilot line filter,Filters,Air Secondary,"₹8,825.23",60d,20,"777F ,950H",True,"Oct 09, 2024",GMMCO_DMS,Kritika Brar
+CMP-0015,6H-1948,Transmission Filter,Filters,Hydraulic,"₹3,077.30",10d,100,  C15;D6T;C9;349E;966H,FALSE,22/03/2025,GMMCO_DMS,Janaki Handa
+CMP-0016,  6V-9167,O-Ring Kit,Seals,Wiper Seal,12987.23,1.4 wks,25,"16M ,745C ,773F ,336D ,980H",Y,01-04-2025,Excel_Manual_Upload,Chakradev Kari
+CMP-0017,7D-6431,side cutter wear plate,structural,Wear Plate,Rs. 132.16,14 days,10,"320D,773F",Y,07/19/2024,GMMCO_DMS,fariq kaul
+CMP-0018,7H-1950,Throttle Position Sensor,Electrical,Alternator,"Rs. 11,161.43",60d,100,24M;C18;330D;793F;C15,Y,NA,Oracle_EBS,Lajita Mall
+CMP-0019,1L-6506,Transfer Gear Set,Drivetrain,Swing Bearing,167.87,45d,10,C15;950H;352F;390F,True,03-04-25,Oracle_EBS,Janya Gaba
+CMP-0020,1G-0586,Fuel Water Separator,Filters,Engine Oil,"Rs. 12,696.87",1.4 wks,-15,24M,TRUE,"Apr 07, 2024",Legacy_AS400,n/a
+CMP-0021,7-M0280,GET Assembly Kit,Structural,WEAR PLATE,"₹5,288.83",8.6 wks,100,"C15,16M,336D,D9T,3406",Y,10-15-24,SAP_ECC,Ekbal Garg
+CMP-0022,7N-2422,Breather Filter Assembly,Filters,FUEL SECONDARY,"5,151.83",2.0 wks,25,"390F ,785D ,3406",1,"Dec 12, 2024",GMMCO_DMS,Nihal Shere
+CMP-0023,1A-8528,Transmission Filter,Filters,Hydraulic,"6,526.65 INR",10d,100,"374F,349E,795F",Unknown,2024-12-12,Oracle_EBS,Anamika Kanda
+CMP-0024,9R-48,Track Bolt Kit,undercarriage,IDLER,5296.18,60 days,50,C9|D9T,True,"Apr 28, 2024",Excel_Manual_Upload,Daksh Karnik
+CMP-0025,  0B-4265,  Hydraulic Hose Assembly,HYDRAULICS,travel motor,"₹9,000.69",10,60,"349E, 345C, 785D, 773F, 320D, 345C",True,04/22/2025,Oracle_EBS,NULL
+CMP-0026,9S-6174,Engine Oil Filter,Engine,Lubrication,"Rs. 6,585.80",21,25,345C|D9T|374F|345C,true,11/18/2024,Oracle_EBS,Dominic Kakar
+CMP-0027,6H-2831,Fuel Filter Assembly,Filters,Fuel Primary,"Rs. 5,041.23",28d,25,"16M, C18, 777F",Y,03/09/2024,GMMCO_DMS,Simon Tata
+CMP-0028,5J-9804,Engine Oil Filter Primary,Filters,Unknown,"₹2,069.77",14,10,"950H,336D,374F,352F",true,01-26-25,Excel_Manual_Upload,Tara Dhar
+CMP-0029,0M-8555,Comprehensive Seal Kit,Seals,Dust Seal,5714.33,30d,100,D9T;D6T;374F;740B;966H,Y,10/06/2025,Oracle_EBS,Liam Koshy
+CMP-0030,5Z-8803,Relief Valve,Hydraulics,Travel Motor,7239.08,10 days,50,"793F,R1700G,966H,745C",1,01-22-24,SAP_ECC,Priya Rastogi
+CMP-0031,5R-3240,Wear Button Kit,Structural,Bucket Adapter,461.78,45,60,740B,TRUE,03-04-2025,  SAP_ECC,Theodore Devi
+CMP-0032,6U-6643,Sprocket Hub Assembly  ,Drivetrain,Swing Bearing,"₹4,544.28",1.0 wks,10,950H|D9T|966H|D8T|795F,Y,08-29-25,Legacy_AS400,Gavin Batta
+CMP-0033,7X-4523,Swing Bearing Assembly,Drivetrain,,"Rs. 5,175.48",21d,15,785D|390F|24M|R1700G,Yes,24-02-2024,SAP_ECC,Michael Dutta
+CMP-0034,5G-9135, Master Link ,Undercarriage,Idler,"1,468.99",21d,25,"349E,D9T,777F,793F,330D",True,02-02-24,Excel_Manual_Upload,Devansh Rajan
+CMP-0035,6H-2831  ,Fuel Filter Assembly,Filters,Fuel Primary,4844.12,28d,15,"16M, C18, 777F",Unknown,24/08/2025,Oracle_EBS,Upadhriti Wadhwa
+CMP-0036,9H-8894,Differential Assembly,Drivetrain,sprocket hub,"₹5,176.27",45,15,"773F,D8T,R1700G,320D,C9,349E",Yes,06/29/2025,Oracle_EBS,Advay Contractor
+CMP-0037,8M-5982,Sideba rProtector,Structural,Tooth Adapter,"1,490.01",60d,100,D6T;352F;R1700G;14M,TRUE,08/24/2024,Legacy_AS400,Harini Choudhury
+CMP-0038,2W-7485,TRACK ROLLER ASSEMBLY,Undercarriage,Idler,"7,513.16 INR",60d,-10,"D9T,330D,349E,950H",FALSE,"Aug 06, 2025",Oracle_EBS,Radhika Dugar
+CMP-0039,6V-9167, O-Ring Kit ,Seals,Wiper Seal,"12,147.88",1.4 wks,15,"16M,745C,773F,336D,980H",True,N/A,SAP_ECC,Aarush Lall
+CMP-0040,2L-8603,Pressure Sensor,Electrical,Harness,"₹5,280.93",14d,50,"773F,320D",true,21-11-2024,GMMCO_DMS,Yashica Cherian
+CMP-0041,3C-0558,BUCKET SIDE PROTECTOR,Structural,Boom Pin,"Rs. 2,352.81",45,60,"795F ,374F ,R1700G ,D9T",Yes,"Aug 03, 2025",SAP_ECC,N/A
+CMP-0042,9P-1459,Main ECM Controller,electrical,Starter Motor,"₹9,671.48",60,-50,24M;345C;336D;R1700G;C15;320D,1,28/05/2024,Excel_Manual_Upload,Kashvi Edwin
+CMP-0043,7P-4356,Turbocharger Assembly,engine,Turbocharger,"Rs. 2,688.34",28d,10,"795F ,336D ,374F",FALSE,25/10/2025,GMMCO_DMS,Ekiya Suresh
+CMP-0044, 0G-5773 ,Front Idler Assembly,Undercarriage,Idler,3848.19,21 days,15,320D;R1700G;785D;793F;352F;966H,Y,"May 14, 2024",GMMCO_DMS,Isaac Patil
+CMP-0045,9P-1459,Main ECM Controller,Electrical,--,9542.9,60d,10,24M|345C|336D|R1700G|C15|320D,Yes,20/05/2026,GMMCO_DMS,Wriddhish Bhardwaj
+CMP-0046,4H-0764, Wiring Harness ,ELECTRICAL,Starter Motor,199.27 INR,21 days,20,"793F,740B,336D,24M,795F",TRUE,12-07-24,Legacy_AS400,Farhan Chada
+CMP-0047,2B-9857,differential seal kit,Seals,Lip Seal,"Rs. 6,984.25",10d,60, 349E|16M|777F|320D|345C ,true,19-08-2025,Legacy_AS400,Ekapad Walia
+CMP-0048,4S-0363,Coolant Hose Assembly,Seals,Dust Seal,"2,565.45",14 days,60,"D9T ,C15  ",1,2024-10-14,Excel_Manual_Upload,Kabir Soman
+CMP-0049,5Z-8803,Relief Valve,Hydraulics,Travel Motor,"8,086.48",10 days,15,"793F, R1700G, 966H",TRUE,09/13/2025,Legacy_AS400,Alka Wable
+CMP-0050,4J-0349,Drive Shaft Seal,Seals,O-Ring Kit,"3,958.19",30,10,352F;777F;390F;773F  ,Yes,08/03/2025,  SAP_ECC,Siddharth Zacharia
+CMP-0051,0T-5750  ,BUCKET ILP SHROUD,Structural,boom pin,"3,446.07 INR",28 days,20,"773F ,374F ,795F ,740B ,793F ,C15",true,"Apr 23, 2026",GMMCO_DMS,Devika Rastogi
+CMP-0052,8W-8310,STARTER MOTOR ASSEMBLY,Electrical,Sensors,3080.46,10d,100,"777F ,365C",1,2026-05-25,Oracle_EBS,Raksha Varughese
+CMP-0053,4U-2150,Hydraulic Fitting O-Ring,Seals,Wiper Seal,"₹2,804.01",8.6 wks,60,777F;C15,Y,10/01/2025,SAP_ECC,Jai Kota
+CMP-0054,6Y-8680,transfer gear set,Drivetrain,n/a,"Rs. 3,322.59",10d,100,"24M, 950H, 3406, 785D",TRUE,"Feb 05, 2026",  Excel_Manual_Upload,Devansh Nigam
+CMP-0055,  7P-9055,Hydraulic Fitting O-Ring,Seals,Wiper Seal,"₹9,079.47",21 days,10,365C|C9,True,2024-10-13,Excel_Manual_Upload,NULL
+CMP-0056, 1B-9806 ,Track Roller Assembly,Undercarriage,Track Chain,"4,877.85",21 days,50,777F;14M;D8T;374F;3406;740B,true,"Mar 10, 2025",SAP_ECC,Ekavir Bhargava
+CMP-0057,0M-2848,Track Adjuster Seal,seals,Gasket Set,"6,364.23 INR",60 days,15,966H|374F|966H,Yes,2025-11-13,GMMCO_DMS,Ekansh Balay
+CMP-0058,3G-4743  ,Cutting Edge Centre,Structural,Tooth Adapter,"5,058.99 INR",30d,unknown,330D|374F|390F|966H|14M,Y,09/15/2024,GMMCO_DMS,Ekavir Varkey
+CMP-0059,4J-0349,DRIVE SHAFT SEAL,Seals,O-Ring Kit,"₹5,357.13",30d,15,352F;777F;390F;773F,TRUE,2026-05-11,GMMCO_DMS,Arya Sunder
+CMP-0060,9L-8845,TOOTH ADAPTER,Structural,NA,"3,090.22",14 days,-10,"773F ,352F ,C15 ,D8T",True,10-04-25,Excel_Manual_Upload,Kevin Solanki
+CMP-0061, 2L-8603 ,Pressure Sensor,Electrical,Harness,"₹5,390.69",14d,20,  773F|320D,1,16/01/2025,GMMCO_DMS,Urvashi Ray
+CMP-0062,3S-3199,Drive Coupling Assembly,Drivetrain,Final Drive,"₹7,076.60",14,50,"773F,R1700G,349E,14M,3406,365C",Y,17-11-2024,GMMCO_DMS,Girindra Chatterjee
+CMP-0063,7V-5532,  Valve Cover Gasket,Seals,Lip Seal,"6,831.46 INR",2.0 wks,60,16M|740B|D6T|745C|365C,true,05/01/2026,Legacy_AS400,Irya Sampath
+CMP-0064,0W-0968,Track Roller Assembly,undercarriage,Carrier Roller,"Rs. 8,319.05",14d,50,"D9T,24M,777F",1,2024-03-15,Oracle_EBS,Unni Bhagat
+CMP-0065,0U-7887,Piston Ring Set,Engine,Crankshaft,"5,718.34 INR",7 days,60,374F,True,"Jun 26, 2026",Oracle_EBS,Darsh Rau
+CMP-0066,5N-9248,Turbo Intake Seal,Seals,Lip Seal,"3,370.50",1.0 wks,15,"365C ,390F ,320D ,330D ,C9",true,N/A,Legacy_AS400,Ikbal Kothari
+CMP-0067,6V-8162,  Track Adjuster Seal,Seals,Lip Seal,"₹2,025.22",10d,100,"966H ,C15",Yes,26-03-2026,Excel_Manual_Upload,Ranveer Yadav
+CMP-0068,4B-6664, Boom Foot Pin ,Structural,Boom Pin,Rs. 106.46,45d,60,320D;345C;390F;745C;966H,Y,14/06/2025,Excel_Manual_Upload,Logan Sami
+CMP-0069,8C-4850,Turbocharger Assembly,Engine,Lubrication,"6,403.71 INR",45 days,15,14M,1,03/25/2024,GMMCO_DMS,Arya Shere
+CMP-0070,3C-0558  ,Bucket Side Protector,structural,Boom Pin,2266.72,NA,15,"795F ,374F ,R1700G ,D9T ,C15",0,06/12/2025,GMMCO_DMS,Faqid Savant
+CMP-0071,  1T-3522,Bucket Side Protector,Structural,Bucket Adapter,"1,389.95",60 days,15," 24M,352F,R1700G,777F,D8T,C9 ",TRUE,,Excel_Manual_Upload,
+CMP-0072,0S-5799,Track Shoe Assembyl,Undercarriage,Track Roller,"₹9,964.87",28 days,15," 330D, 345C ",No,05/08/2024,SAP_ECC,Girik Khalsa
+CMP-0073,1L-1117,tank breather,FILTERS,Air Secondary,6516.65,1.4 wks,50,"793F, D9T, 777F, C9, 24M",FALSE,12-30-24,SAP_ECC,Niharika Sunder
+CMP-0074,8V-7119,Cutting Edge Centre,Structural,Wear Plate,"5,058.02",7,100,740B;D6T,true,07/06/2025,Legacy_AS400,Tanay Rattan
+CMP-0075,3G-4564,Wear Button Kit,Structural,BUCKET ADAPTER,"1,522.19 INR",2.0 wks,15,"777F ,D9T",0,06-21-24,Excel_Manual_Upload,Nitesh Raghavan
+CMP-0076,1M-1931,  Alternator Assembly,Electrical,,"6,078.03",60,10," 365C ,390F ,390F ",N/A,NA,Oracle_EBS,MADHAVI LANKA
+CMP-0077,6C-1775,Sidebar Protector,Structural,Bucket Adapter,11847.0,7,25,745C;785D;390F;14M;345C;950H  ,TRUE,01/07/2025,GMMCO_DMS,BHAVIKA SAMPATH
+CMP-0078,3S-0252,bypass oil filter,Filters,Air Secondary,"2,075.90",14 days,100,352F,Yes,07/12/2025,Oracle_EBS,Mohammed Gupta
+CMP-0079,0V-1195,ring gear,Drivetrain,Sprocket Hub,"Rs. 3,188.25",7,20,C15;980H;330D;345C,1,2025-08-11,SAP_ECC,Teerth Bhardwaj
+CMP-0080,0F-9752,  Side Cutter Wear Plate,Structural,Bucket Adapter,5547.81,28d,,980H;745C;352F;773F;R1700G;D9T,True,2025-09-29,Oracle_EBS,Dipta Bhandari
+CMP-0081,6y-8680,Transfer Gear Set,Drivetrain,SWING BEARING,"2,979.84 INR",1.4 wks,20,24M|950H|3406|785D|336D,True,2025-02-26,Excel_Manual_Upload,Vansha Thakkar
+CMP-0082,0S-5799,Track Shoe Assembly,Undercarriage,Track Roller,9947.94,4.0 wks,15,"330D ,345C",true,26-08-2024,Excel_Manual_Upload,Dakshesh Trivedi
+CMP-0083,5D-4588,Sidebar Protector,Structural,Cutting Edge,2957.67,10,60,D9T|352F,true,07/04/2024,SAP_ECC,Quincy Biswas
+CMP-0084,4D-2553,Fuel Water Separator,Filters,N/A,839.99,30,60,C18;795F,Yes,18/07/2024, Legacy_AS400 ,Wahab Raval
+CMP-0085,6Z-3964,Side Cutter Wear Plate,Structural,Boom Pin,286.93,10 days,25,352F,True,09-19-25,SAP_ECC,Yatin Baral
+CMP-0086, 1G-7257 ,Air Filter Secondary,Filters,Engine Oil,"Rs. 2,004.14",21 days,60,365C;349E,true,21-07-2024,Excel_Manual_Upload,Oni Virk
+CMP-0087,9K-5138,Tooth Adapter,STRUCTURAL,Boom Pin,"₹1,045.51",60,15,"785D ,745C",1,16-02-2025,SAP_ECC,Unknown
+CMP-0088,0M-2848,Track Adjuster Seal,SEALS,Gasket Set,5281.05,8.6 wks,25,"966H, 374F",TRUE,04/08/2025,Oracle_EBS,William Lanka
+CMP-0089,1W-0044,Cutting Edge Centre,Structural,Wear Plate,"5,271.30",10d,20,"349E,345C,14M",TRUE,09-21-25,Oracle_EBS,Karan Mital
+CMP-0090,1N-2813,Ring Gear,Drivetrain,Final Drive,"6,575.05 INR",60d,20,966H,true,02/12/2024,Excel_Manual_Upload,Diya Bora
+CMP-0091,8P-4234,Differential Assembly,Drivetrain,N/A,"Rs. 2,577.86",30,100,352F,Yes,26-08-2025,Legacy_AS400,NULL
+CMP-0092,6Z-6559,  Comprehensive Seal Kit,seals,O-Ring Kit,11330.04,30,100,"352F ,D9T ,980H ,320D ,374F  ",TRUE,2025-08-15,Oracle_EBS,Tanay Toor
+CMP-0093, 0Z-5188 ,Turbocharger Assembly,Engine,fuel system,391.01,7,15,"D6T ,C9 ,24M",TRUE,"Oct 20, 2025",GMMCO_DMS,unknown
+CMP-0094,7P-2293,Track Chain Assembly,Undercarriage,track link,"2,643.31 INR",7,10,C18,1,N/A,SAP_ECC,YASH PINGLE
+CMP-0095,1U-9958,Track Link Assembly,Undercarriage,Carrier Roller,8375.05,45 days,15,390F,True,03-05-2026,Excel_Manual_Upload,NULL
+CMP-0096,1G-0586,fuel water separator,Filters,ENGINE OIL,12552.17,10,25,24M,TRUE,"Feb 05, 2025",Oracle_EBS,Abhiram Mistry
+CMP-0097,7X-7964,STARTER MOTOR ASSEMBLY,Electrical,ALTERNATOR,"Rs. 4,814.46",10 days,25,365C|773F,True,"Nov 15, 2025",Excel_Manual_Upload,Krish Lalla
+CMP-0098,1G-7257,AIR FILTER SECONDARY,Filters,engine oil,"2,122.00",21 days,N/A,"365C,349E",Yes,2024-06-17,GMMCO_DMS,Hredhaan Dugal
+CMP-0099,8N-9684,FUEL INJECTION PUMP,Engine,Crankshaft,7428.27,28 days,-25,C15;374F;24M;330D;785D;D9T,1,07-14-24,Excel_Manual_Upload,BAGHYAWATI KADE
+CMP-0100,1P-4448  ,Turbo Intake Seal,Seals,o-ring kit,1145.75,7 days,20,  16M;349E;349E,FALSE,2024-08-07,Oracle_EBS  ,Samar Lalla
+CMP-0101,  9J-2418,SOLENOID VALVE,electrical,Sensors,601.66 INR,21d,unknown,345C;745C;24M  ,TRUE,"Jan 10, 2026",Excel_Manual_Upload,Zayan Behl
+CMP-0102,3E-6474,Hydraulic Pump Seal,Hydraulics,Swing Motor,Rs. 8.59,28,25,793F,FALSE,06-05-25,GMMCO_DMS,Pallavi Malhotra
+CMP-0103, 0E-4903 ,sidebar rpotector,Structural,Tooth Adapter,"6,548.17",7d,100,D9T;330D;14M,False,02-01-2026,Legacy_AS400,Aarush Nath
+CMP-0104,1A-8528,Transmission Filter,Filters,HYDRAULIC,"4,961.10",10,10,"374F, 349E, 795F",false,05/02/2026,Oracle_EBS,Adweta Edwin
+CMP-0105,0B-4265,Hydraulic Hose Assembly,HYDRAULICS,Travel Motor,"Rs. 9,151.17",10d,50,349E;345C;785D;773F;320D,Yes,2024-07-26,SAP_ECC,Prisha Andra
+CMP-0106, 8L-2257 ,Front Idler Assembly,Undercarriage,idler,207.23,28d,15,"950H, D8T, 365C",TRUE,2025-07-08,SAP_ECC  ,Faqid Dixit
+CMP-0107,3D-6244,Wear Button Kit,Structural,Cutting Edge,8624.53,30,20,"349E ,330D ,C15 ,740B",TRUE,"Jul 20, 2025",Excel_Manual_Upload,Kala Divan
+CMP-0108,8H-6575  ,TRACK ADJUSTER SEAL,Seals,O-Ring Kit,6246.64,7,50," 24M ,374F ,777F ,390F ,785D ",TRUE,05-06-2026,Legacy_AS400,Joshua Barman
+CMP-0109,5B-6792,Fuse Block Assembly,Electrical,Sensors,"Rs. 1,875.15",14d,20,"352F,777F,345C,3406  ",Y,NA,GMMCO_DMS,Janya Baral
+CMP-0110,4E-2687,Main Ecm Controllre,Electrical,Alternator,"11,367.92",14 days,100,773F;745C;345C;3406;3406,true,08-08-25,SAP_ECC,Shivansh Krish
+CMP-0111,9G-3766,Wear Button Kit,Structural,Tooth Adapter,3593.46,14,10,"R1700G ,950H ,795F ,330D ,777F ,D8T",1,24-05-2026,Oracle_EBS,Irya Ray
+CMP-0112,1M-5817,tooth adapter,structural,Wear Plate,506.86,10 days,60,D8T,1,03/06/2024,Legacy_AS400,Warjas Gaba
+CMP-0113, 8J-7094 ,Presusre Sensor,ELECTRICAL,n/a,"₹1,199.79",10d,50,773F,1,"Nov 08, 2024",Oracle_EBS,Nitara Bakshi
+CMP-0114,7L-9445,Fuel Injection Pump,Engine,Valve Train,7230.45,10,15,D6T|966H|950H|336D|950H,Yes,23/09/2025,Legacy_AS400,Gaurangi Sabharwal
+CMP-0115,6L-6594,Comprehensive Seal Kit,Seals,Dust Seal,"Rs. 1,744.25",14,20,"966H, 745C, 330D, D6T, 3406",TRUE,"Mar 29, 2024",Legacy_AS400,Amara Dutta
+CMP-0116,5K-9488,Tooth Adapetr,Structural,Tooth Adapter,"Rs. 4,934.82",60d,100,"  14M, 785D, 740B, 374F",Y,11-05-2024,Legacy_AS400,Lavanya Barad
+CMP-0117,7M-0280,GET Assembly Kit,STRUCTURAL,Wear Plate,5252.59,8.6 wks,50,"  C15 ,16M ,336D ,D9T ,3406",1,25/11/2024,Oracle_EBS,Tristan Iyengar
+CMP-0118,9K-5138  ,TOOTH ADAPTER,Structural,Boom Pin,"Rs. 1,227.92",8.6 wks,25,785D,N,12/18/2025,Oracle_EBS,Inaya Mody
+CMP-0119,5E-7603,DRIVE COUPLING ASSEMBLY,Drivetrain,Sprocket Hub,"6,165.69",7d,25,"  980H ,D9T",Yes,"Jun 09, 2026",SAP_ECC,unknown
+CMP-0120,7J-8581, ARM CYLINDER SEAL ,hydraulics,Hydraulic Hose,17.78,30 days,Unknown,745C,TRUE,01-24-25,Legacy_AS400,Mohini Narasimhan
+CMP-0121,2G-8837,Track Shoe Assembly,Undercarriage,Track Chain,"2,390.22",N/A,10,"745C,D8T,980H",true,10-09-2024,Legacy_AS400,EKARAJ MALLICK
+CMP-0122,7W-9660,Crankshaft Main Bearing,Engine,COOLING,"₹2,885.46",2.0 wks,20,14M;24M;795F;745C;740B,1,25/07/2024,Oracle_EBS,NULL
+CMP-0123,4H-3545,Differential Assembly,Drivetrain,Sprocket Hub,"4,153.72",8.6 wks,10," 374F, 793F, 950H, 950H ",Yes,30-11-2024,Legacy_AS400,Ayaan D’Alia
+CMP-0124,3V-0699,Relay Module,Electrical,ECM,"3,189.30",8.6 wks,100,"330D, 773F, C18",Yes,09/06/2025,SAP_ECC,Pranav Lanka
+CMP-0125,2R-8769  ,Crankshaft Mani Bearing,Engine,TURBOCHARGER,"₹3,683.42",10 days,25,"390F ,785D ,D8T ,777F ,773F ,785D",Yes,2024-08-28,SAP_ECC,n/a
+CMP-0126,3L-9026,  Swing Bearing Assembly,Drivetrain,Swing Bearing,₹562.27,60 days,100,"793F, 773F, 336D, 374F",Yes,11/06/2024,Excel_Manual_Upload,Dipta Sarin
+CMP-0127,0H-5555  ,Bucket Lip Shroud,Structural,Tooth Adapter,7333.73,2.0 wks,50,374F,true,03/09/2025,Oracle_EBS,Lekha Gupta
+CMP-0128,7D-6007,Wiring Harness,Electrical,Battery,728.66,14 days,60,24M|795F|D6T|966H,1,08-10-24,GMMCO_DMS,Chaitanya Sarin
+CMP-0129,  5R-0043,FUEL FILTER ASSEMBLY,FILTERS,Engine Oil,7468.88,7d,10,24M;365C;330D;740B;16M;773F,Yes,09-10-25,Excel_Manual_Upload,Zinal Yohannan
+CMP-0130,4Z-0631  ,rear main seal,Seals,Wiper Seal,"3,245.92 INR",28 days,15,16M;390F;785D;795F,TRUE,2025-04-19,Oracle_EBS,--
+CMP-0131,3X-8211,Boom Cylinedr Seal,Hydraulics,Travel Motor,"8,295.70",60 days,100,"D8T,320D,24M,352F,980H,C15",false,2025-06-27,GMMCO_DMS,Ganga Murthy
+CMP-0132,6R-6263,Timing Chain Kit,Engine,Turbocharger,1611.66,4.3 wks,60,793F,true,02-09-2024,SAP_ECC,Charita Tripathi
+CMP-0133,8H-2373,Bucket Cylinder Seal,Hydraulics,Hydraulic Hose,"Rs. 2,366.14",21,N/A,"793F,345C",True,10/10/2025,Excel_Manual_Upload,Nilima Narain
+CMP-0134,0.00E+00,Hydraulic Pump Seal,Hydraulics,Pump Assembly,"Rs. 5,943.00",4.3 wks,unknown,"D9T ,740B ,365C",Yes,2026-02-04,Legacy_AS400,Chakrika Datta
+CMP-0135,3N-2115,Solenoid Valve,Electrical,Alternator,"11,679.76 INR",21 days,15,320D|980H|R1700G|336D|330D|16M,N,03-16-25,Legacy_AS400,Osha Raghavan
+CMP-0136,6Z-3964,Side Cutter Wear Plate,STRUCTURAL,Boom Pin,₹269.12,10 days,20,352F,1,2025-09-21,Legacy_AS400,Charvi Ravi
+CMP-0137,3E-1297,Engine Valve Cover Gasket,Engine,Fuel System,851.61,28,N/A,345C;320D;795F;C15;966H;16M,Y,03-05-25,Legacy_AS400,Daksha Mangat
+CMP-0138,8B-8364,track link assembly,Undercarriage,Track Chain,"3,393.61 INR",14 days,15,D6T,True,13/05/2024,Legacy_AS400,QUSHI NAGY
+CMP-0139,0F-9752, Side CutterW ear Plate ,Structural,Bucket Adapter,"4,954.98",4.0 wks,20,"980H ,745C ,352F ,773F ,R1700G ,D9T ,352F",true,18/02/2025,SAP_ECC,Riya Sathe
+CMP-0140,8Z-8551,main ecm controller,Electrical,ECM,"Rs. 3,615.97",3.0 wks,15,D9T,TRUE,unknown,Oracle_EBS,Yasti Solanki
+CMP-0141,1N-4486,Tooth Adapter,Structural,Wear Plate,"Rs. 10,355.36",14 days,100,980H;R1700G;740B;777F;24M,Y,22-04-2026,Oracle_EBS,Frado Mander
+CMP-0142,0Y-7466,hydraulic hose assembly,Hydraulics,Swing Motor,"5,050.46",7,100,795F,1,14/04/2024,GMMCO_DMS,Girik Keer
+CMP-0143,0Z-2546,Air Filter Primary,Filters,Fuel Secondary,7541.61,2.0 wks,60,16M,1,2024-11-30,Excel_Manual_Upload,Umang Issac
+CMP-0144,9N-6575,main hydraulic filter,Hydraulics,Travel Motor,"5,007.94",7,25,"966H,785D,345C,745C,330D",Unknown,10-03-2024,GMMCO_DMS,ARYAN BATRA
+CMP-0145,6W-9660,Recoil Spring,Undercarriage,SPROCKET,"3,043.54",10d,100,336D;D9T;16M;777F;374F;C9,True,2026-04-04,Legacy_AS400,Vaishnavi Bora
+CMP-0146,0.00E+00,Sidebar Protector,Structural,Tooth Adapter,"8,653.41",7 days,25,"D9T,330D,14M,777F",TRUE,"Mar 31, 2024",GMMCO_DMS,Oeshi Hayer
+CMP-0147,0H-5555,Bucket Lip Shroud,Structural,N/A,"Rs. 5,943.37",14 days,15,374F  ,Yes,NULL,Excel_Manual_Upload,Warda Ratta
+CMP-0148,3Z-3210,Travel Motor Seal Kit,Hydraulics,HYDRAULIC HOSE,"₹2,590.61",45 days,10, 390F|795F|745C ,false,2024-10-04,GMMCO_DMS,Manbir Ahluwalia
+CMP-0149,8P-2654,Control Valve sAsembly,Hydraulics,Control Valve,"5,013.30",6.4 wks,60,C9;980H;C15;C15,true,"Dec 22, 2025",Legacy_AS400,Pavani Kanda
+CMP-0150,6Z-3964,Side Cutter Wear Plate,STRUCTURAL,Boom Pin,₹288.55,10 days,100,352F,True,02-13-24,Legacy_AS400,Zarna Shetty
+CMP-0151,1L-6506,transfer gear set,Drivetrain,Swing Bearing,₹156.85,N/A,20,C15|950H|352F|390F,true,2025-07-03,Excel_Manual_Upload,unknown
+CMP-0152,0H-2814,Coolant Hose Assembly,Seals,Dust Seal,"₹8,166.30",28 days,60,"3406, C9, D8T, 785D",Yes,"Nov 07, 2024",Excel_Manual_Upload,Kiaan Shetty
+CMP-0153,5A-0397,Battery Cable Kit,electrical,NA,3922.96,21,,320D;950H,True,n/a,Legacy_AS400,Saanvi Thaman
+CMP-0154, 7D-6431 ,Side Cutter Wear Plate,Structural,Wear Plate,160.55 INR,14d,25,"320D, 773F",unknown,2025-07-14,SAP_ECC,Sanaya Dutt
+CMP-0155,4B-1376,Piston Ring Set,Engine,Fuel System,"Rs. 3,113.74",2.0 wks,10,C9|3406,Yes,2025-01-03,SAP_ECC,Shivani Lad
+CMP-0156,8P-9378,AIR FILTER SECONDARY,FILTERS,FUEL PRIMARY,346.22,14,25,"345C ,745C ,777F ,336D ,D6T",true,NA,SAP_ECC,Aradhana Verma
+CMP-0157, 1M-1931 ,alternator assembly,Electrical,Alternator,"Rs. 7,442.74",8.6 wks,20,365C|390F,True,06/27/2025,Oracle_EBS,William Maharaj
+CMP-0158,6R-64,Differential Seal Kit,Seals,Seal Kit,"3,084.71",10d,15," 336D,D8T ",TRUE,23/02/2026,GMMCO_DMS,Faras Mangal
+CMP-0159,2M-3667,Turbo Intake Seal,Seals,Lip Seal,"1,442.57",10 days,20,D9T|795F,true,2024-12-24,GMMCO_DMS,n/a
+CMP-0160,6J-7667,Fuel Filter Assembly,Filters,Fuel Primary,"₹4,793.92",1.0 wks,,330D;24M;352F;330D,TRUE,"May 30, 2026",Excel_Manual_Upload,Faris Devi
+CMP-0161,4B-1376,PISTON RING SET,Engine,Fuel System,"Rs. 2,725.59",14d,10,"  C9, 3406, C9",No,"Nov 07, 2025",Oracle_EBS,Vihaan Rajagopal
+CMP-0162,5P-8397,Pilot Pump Assembly,Hydraulics,Swing Motor,663.67 INR,8.6 wks,60,"365C, 330D, 785D, 24M",true,05-05-25,Legacy_AS400,Tanish Bhatt
+CMP-0163,3M-9135,Turbo Intake Seal,Seals,Seal Kit,"₹2,955.34",28,15,"C15, 745C, 16M, 345C",Y,n/a,Oracle_EBS,Nikita Narayanan
+CMP-0164,6L-2362  ,O-Ring Kit  ,Seals,O-Ring Kit,3960.4,NA,10,"C18 ,352F ,345C",False,05-27-24,SAP_ECC,None
+CMP-0165,7D-6431, Side Cutter Wear Plate ,Structural,Wear Plate,156.8,14 days,100,320D|773F,1,03/02/2025,Oracle_EBS,Osha Ramachandran
+CMP-0166,5G-9135,Master Link,undercarriage,Idler,"Rs. 1,356.90",3.0 wks,15,349E;D9T;777F;793F;330D;777F,1,01-10-2024,Oracle_EBS,Lajita Sood
+CMP-0167, 8P-8289 ,Travel Gearbox Seal Kit,Drivetrain,Coupling,"₹1,352.72",10 days,15,"795F ,14M ,352F ,336D ,16M",No,13/06/2026,  GMMCO_DMS,INDIRA MISRA
+CMP-0168,7B-5930,Planetary Gear Kit,Drivetrain,NA,"Rs. 2,161.43",7,25,320D|D8T,TRUE,"Oct 21, 2025",Excel_Manual_Upload,Oni Yohannan
+CMP-0169,7Z-0237,Control Valve Assembly,Hydraulics,Travel Motor,1220.38,30d,20,"374F ,320D ,352F",Yes,11/11/2025,Oracle_EBS,Vinaya Kanda
+CMP-0170,0C-3125,Sidebar Protector,Structural,Tooth Adapter,"9,117.41",7 days,50,R1700G;24M;C9;795F,1,2025-05-06,Legacy_AS400,Rajata Sunder
+CMP-0171,1R-95,Hydraulic Pump Seal,HYDRAULICS,Hydraulic Hose,"7,574.42 INR",3.0 wks,20,C9;390F;349E;365C;14M;777F,TRUE,28/09/2025,Oracle_EBS,lopa nayar
+CMP-0172,0J-2884,solenoid valve,Electrical,ECM,"2,854.52 INR",30,25,352F;330D;C18;793F;966H;374F,Y,"May 31, 2025",SAP_ECC,Noah Sibal
+CMP-0173,6S-2825,FUEL FILTER ASSEMBLY,Filters,Fuel Primary,338.21,21 days,20,349E;374F,Yes,03-07-2024,SAP_ECC,Avi Ramesh
+CMP-0174,0Z-2546,Air Filter Primary,Filters,FUEL SECONDARY,"9,046.90",14 days,15,16M,True,"Jun 28, 2026",SAP_ECC,Fiyaz Sangha
+CMP-0175,0G-3221,O-Ring Kit,Seals,O-Ring Kit,894.13,45,10,950H|C9|777F|R1700G,TRUE,12/03/2026,Oracle_EBS,Triya Gopal
+CMP-0176,9U-0354,Cylinder Liner,engine,Cooling,"Rs. 9,043.26",30,15,"745C ,793F ,320D ,3406",TRUE,11-23-24,GMMCO_DMS,Abha Raghavan
+CMP-0177,3Z-0555,Main Hydraulic Filter,Hydraulics,Cylinder Seals,"9,779.64 INR",2.0 wks,15,  16M;390F;C9;773F;320D;745C,Yes,14-02-2024,Excel_Manual_Upload,Siddharth Sha
+CMP-0178,1Z-0334,COOLANT HOSE ASSEMBLY,Seals,Gasket Set,"2,725.37 INR",7,15,"14M ,374F ,365C ,349E ,D8T",Yes,"Mar 17, 2025",Excel_Manual_Upload,Geetika Raghavan
+CMP-0179,9R-4805,Track Bolt Kit,Undercarriage,Idler,"5,969.35",60d,20,C9|D9T|336D,true,2024-07-09,Legacy_AS400,Oviya Krishnan
+CMP-0180,9C-1799,Breather Filter Assembly,Filters,Air Primary,"Rs. 4,574.90",10 days,25,R1700G;740B;D9T;745C;349E,Y,08-08-2024,SAP_ECC,Upma Bahl
+CMP-0181,0.00E+00,Fuel Filter Assembly  ,Filters,Air Primary,"₹3,187.31",10 days,15,"345C,16M,390F,320D,374F,330D",Y,"Dec 05, 2024",GMMCO_DMS,Inaya Kapur
+CMP-0182,9W-0770,Battery Cable Kit,ELECTRICAL,Sensors,5037.63,28,15,"336D ,3406 ,14M ,365C",Yes,05-16-24,SAP_ECC,Banjeet Balasubramanian
+CMP-0183,3Z-3210,Travel Motor Seal Kit,Hydraulics,Hydraulic Hose,"2,054.75 INR",45d,25,"390F, 795F, 745C",true,26/02/2025,Legacy_AS400,Ryan Bahri
+CMP-0184,7Z-0237,Control Valve Assembly,Hydraulics,Travel Motor,"1,139.86 INR",30 days,-25,"374F ,320D ,352F",Y,21-07-2024,SAP_ECC,William Date
+CMP-0185,1X-0031,track adjuster seal,SEALS,Lip Seal,"₹5,784.56",8.6 wks,,14M,true,"May 28, 2025",Oracle_EBS,Ishwar Kamdar
+CMP-0186,3S-0252,Bypass Oil Filter,Filters,Air Secondary,"2,484.57",14d,50,352F,,"Jul 12, 2024",Legacy_AS400,Aahana Pillay
+CMP-0187, 0E-7195 ,Fuel Water Separator,Filters,,"Rs. 7,878.53",4.0 wks,,"365C ,966H ,352F ,785D",Y,29/12/2025,GMMCO_DMS,Ishwar Gade
+CMP-0188,0x-6189,Track Roller Assembly,Undercarriage,TRACK ROLLER,5489.07,6.4 wks,10,"C15, 740B, 16M",TRUE,23/10/2025,SAP_ECC,Hritik Bal
+CMP-0189,9C-1799,breather filter assembly,Filters,Air Primary,"₹6,220.40",unknown,60,R1700G|740B|D9T|745C|349E,Yes,09/30/2024,SAP_ECC,keya ranganathan
+CMP-0190,2D-3767,Cylinder Liner,Engine,Turbocharger,"6,327.68",3.0 wks,50,14M,1,04/05/2024,Excel_Manual_Upload,Faqid Kibe
+CMP-0191,0z-2546,AIR FILTER PRIMARY,Filters,Fuel Secondary,"Rs. 7,931.10",2.0 wks,50,16M,TRUE,"Mar 24, 2026",Excel_Manual_Upload,Charvi Dara
+CMP-0192,5U-2961,Track Chain Assembly,Undercarriage,Sprocket,"2,212.84",30d,unknown,349E,true,N/A,SAP_ECC,Idika Walia
+CMP-0193,5V-2608,Final Drive Assembly,Drivetrain,Travel Gearbox,"6,291.02",7d,60,"345C, 773F, 390F",true,11-10-2025,Legacy_AS400,Kamala Biswas
+CMP-0194,8P-8289,Travel Gearbox Seal Kit,Drivetrain,coupling,"Rs. 1,388.90",10 days,10," 795F,14M,352F,336D,16M ",1,01-30-26,SAP_ECC,Advik Salvi
+CMP-0195,8P-4234,Differential Assembly,Drivetrain,Final Drive,2497.23,4.3 wks,100,352F,Yes,2026-03-31,Legacy_AS400,Hitesh Sant
+CMP-0196,3L-6063  ,Hydraulic Fitting O-Ring,Seals,O-Ring Kit,835.93,,60,777F|320D|3406|D6T|D9T,1,06/15/2026,Legacy_AS400,TRIPTI DUA
+CMP-0197,6N-2483,Tooth Adapter,STRUCTURAL,WEAR PLATE,"7,023.87 INR",7,60,"374F,352F,3406,C18,3406",TRUE,07/03/2026,GMMCO_DMS,Patrick Vig
+CMP-0198,0L-3358,Track Shoe Assembly,UNDERCARRIAGE,Carrier Roller,5571.21,30d,25,16M;390F;980H,Yes,12/10/2024,SAP_ECC,VEDA SHROFF
+CMP-0199,2X-7419,Crankshaft Main Bearing,Engine,Turbocharger,"1,879.03",21 days,10,"330D,777F,352F,966H",TRUE,07-12-2024,GMMCO_DMS,Amrita Naidu
+CMP-0200,7C-4475,  Track Link Assembly,Undercarriage,Track Link,"3,177.94",21 days,-10,"777F, 349E, 330D, 3406, C15",TRUE,None,Oracle_EBS,Gabriel Mallick
+CMP-0201,0B-4265,Hydraulic Hose Assembly,Hydraulics,Travel Motor,"Rs. 7,359.51",10 days,-15,349E;345C;785D;773F;320D;773F,true,12/02/2026,Legacy_AS400,Yagnesh Shetty
+CMP-0202,9R-2749  ,Temperature Sensor,Electrical,Sensors,"6,466.06 INR",14 days,50,"390F ,C9 ,795F ,D6T",1,09/19/2025,Oracle_EBS,Gayathri Balakrishnan
+CMP-0203,1N-2813,Ring Gear  ,Drivetrain,Final Drive,7467.96,8.6 wks,10,966H,TRUE,15/06/2026,Oracle_EBS,Ekta Gopal
+CMP-0204,7D6-007,Wiring Harness,Electrical,Battery,714.11,2.0 wks,20,24M|795F|D6T|966H,TRUE,2024-10-04,SAP_ECC,Simon Pant
+CMP-0205,7D-1165,ring gear,Drivetrain,Coupling,"4,185.20 INR",28,60,374F;D9T;16M,true,02-01-25,SAP_ECC,Harini Mammen
+CMP-0206,3M-9135,Turbo Intake Seal,Seals,Seal Kit,3280.98,28 days,,"C15,745C,16M,345C",1,28-01-2026,SAP_ECC,Advaith Varughese
+CMP-0207,5R-3723,  Drive Shaft Seal,Seals,O-Ring Kit,"₹7,541.54",8.6 wks,60,345C|773F|352F|C9|24M,true,11/11/2025,Legacy_AS400,frederick khurana
+CMP-0208,9H-7970,GET Assembly Kit,Structural,Cutting Edge,2435.34,30,50,793F|C9|14M|D8T|745C,True,15/06/2025,Oracle_EBS,--
+CMP-0209,8R-9614,Rear Main Seal,Seals,wiper seal,"1,579.87 INR",45 days,60,"C15 ,980H ,374F ,345C",true,06/06/2026,Oracle_EBS,VRITTI SEM
+CMP-0210,9K-4147,Breather Filter Assembly  ,Filters,Hydraulic,"Rs. 2,384.76",21d,50,320D;785D;773F;330D;966H;950H,TRUE,2025-09-13,Excel_Manual_Upload,Girik Menon
+CMP-0211,2X-5801,Engine Gasket Set,Seals,O-Ring Kit,"₹9,396.74",4.0 wks,50,330D  ,True,09/12/2024,Oracle_EBS,Nidhi Kohli
+CMP-0212,8H-2373,Bucket Cylinder Seal,HYDRAULICS,hydraulic hose,"Rs. 2,442.80",21,20,793F;345C  ,Y,2024-05-29,GMMCO_DMS,Jyoti Solanki
+CMP-0213,0T-5750,Bucke tLip Shroud,structural,Boom Pin,3994.74,28d,60,773F|374F|795F|740B|793F|C15,Yes,12/26/2025,Oracle_EBS,Pavani Narayanan
+CMP-0214,4H-0764,Wiring Harness,Electrical,Starter Motor,Rs. 218.43,21d,15,793F;740B;336D;24M;795F,Y,"Feb 16, 2024",SAP_ECC,Sudiksha Madan
+CMP-0215,8t-6174,Carrier Roller,Undercarriage,Track Chain,5961.41,10,100,793F;D9T;336D;740B;795F;C18,TRUE,04/13/2026,  Excel_Manual_Upload,Zayan Kashyap
+CMP-0216,1K-8273,Coolnat Hose Assembly,Seals,DUST SEAL,3377.27,45 days,20,950H|14M,TRUE,"Mar 22, 2026",GMMCO_DMS,Reyansh Mutti
+CMP-0217,8M-5982,SIDEBAR PROTECTOR,Structural,Tooth Adapter,1781.26,60 days,25,"D6T, 352F, R1700G, 14M, 336D",true,2024-07-10,SAP_ECC,Qasim Handa
+CMP-0218,5V-2608,Final Drive Assembly,Drivetrain,Travel Gearbox,"Rs. 6,288.43",7d,60,"345C,773F,390F",TRUE,Unknown,Legacy_AS400,Veda Malhotra
+CMP-0219,5W-3319,Final Drive Assembly,Drivetrain,Final Drive,"8,704.94 INR",2.0 wks,50,"R1700G, 16M, 793F, 3406",TRUE,N/A,Excel_Manual_Upload,Harish Hari
+CMP-0220,2F-0447,THROTTLE POSITION SENSOR,Electrical,Alternator,150.47 INR,14d,100,"D6T,777F,773F,352F",0,13/08/2025, SAP_ECC ,Utkarsh Patel
+CMP-0221,1U-9958,Track Link Assembly,Undercarriage,Carrier Roller,"Rs. 10,103.44",6.4 wks,15,390F,true,04/30/2026,Oracle_EBS,Chasmum Atwal
+CMP-0222,6M-68,Main Hydraulic Filter,Hydraulics,HYDRAULIC HOSE,583.21 INR,45,10,C15|D8T|966H|3406|785D|R1700G,Y,20/01/2025,Excel_Manual_Upload,Anusha Bath
+CMP-0223,6Y-8680,Transfer Gear Set,Drivetrain,Swing Bearing,"Rs. 2,940.19",10 days,100,24M;950H;3406;785D,1,30-03-2024,SAP_ECC,Brinda Date
+CMP-0224,9W-6815,Track Shoe Assembly  ,Undercarriage,Track Roller,"Rs. 1,650.07",21d,25,793F|C15|374F|320D,Yes,2025-03-10,GMMCO_DMS,Harshil Arora
+CMP-0225,  1K-2955,Rear Main Seal,Seals,Seal Kit,3310.59,21 days,20,C18|793F|3406|330D|773F,TRUE,2025-10-23,GMMCO_DMS,Upasna Srinivas
+CMP-0226,6R-6263  ,Timing Chain Kit,Engine,N/A,"₹1,292.60",30,25,793F,TRUE,11-24-24,SAP_ECC,Harini Gour
+CMP-0227,6H-0035,BYPASS OIL FILTER,Filters,Hydraulic,"Rs. 3,145.00",14 days,15, 374F|777F ,true,20/12/2024,Oracle_EBS,Zayyan Sridhar
+CMP-0228,7D-6431,Sied Cutter Wear Plate,Structural,Wear Plate,₹160.50,14,15,"320D ,773F",False,31-08-2025,Oracle_EBS,Dhruv Rattan
+CMP-0229,  0U-7887,Piston Ring Set,Engine,Crankshaft,6263.08,7 days,-50,374F,Unknown,09-13-24,Excel_Manual_Upload,Ethan Bera
+CMP-0230,  9S-3368,Differential Seal Kit,Seals,Lip Seal,"₹5,935.33",4.0 wks,60,777F,True,25/05/2025,GMMCO_DMS,Manthan Modi
+CMP-0231,5A-0397,Battery Cable Kit,electrical,Alternator,"₹3,368.01",21 days,N/A,"320D ,950H",True,2025-12-18,Excel_Manual_Upload,Yuvraj Dani
+CMP-0232,8Y-6842,STARTER MOTOR ASSEMBLY,electrical,ecm,"Rs. 8,089.77",NULL,100,"330D ,C18 ,16M ,980H",TRUE,Unknown,Excel_Manual_Upload,Upkaar Virk
+CMP-0233,6U-6643,sprocket hub assembly,Drivetrain,Swing Bearing,5301.75,7 days,50,"950H,D9T,966H,D8T,795F",TRUE,08/15/2025,Excel_Manual_Upload,Shravya Savant
+CMP-0234,3K-4986,Drive Shaft Seal,Seals,Lip Seal,622.73,6.4 wks,-15,773F;D9T;785D,1,21/05/2026,GMMCO_DMS,Pushti Mody
+CMP-0235,9T-1406  ,HYDRAULIC RETURN FILTER,Filters,Fuel Secondary,895.08,10 days,10," C9, 14M ",false,11/04/2024,Oracle_EBS  ,Hardik Johal
+CMP-0236,4H-0764,WIRING HARNESS,Electrical,Starter Motor,231.86 INR,21 days,10,"793F,740B,336D,24M,795F",true,31-12-2025,Excel_Manual_Upload,Aishani Bumb
+CMP-0237,6H-2831,Fuel Filter Assembly,Filters,Fuel Primary,"5,770.59",28d,100,"16M ,C18 ,777F",1,2024-03-23,Excel_Manual_Upload,Wriddhish Ghose
+CMP-0238,0F-9752,side cutter wear plate,structural,Bucket Adapter,"4,831.10",28 days,20,"980H,745C,352F,773F,R1700G,D9T",N,22/04/2025,GMMCO_DMS,Naksh Agate
+CMP-0239,4J-9751,BREATHER FILTER ASSEMBLY  ,Filters,Hydraulic,"Rs. 2,698.00",21d,100,"3406, 336D, 745C, D8T, 980H, 980H",TRUE,--,Excel_Manual_Upload,Shravya Singhal
+CMP-0240,4D-6192,Bypass Oil Filter,Filters,Air Primary,3103.01,21 days,10,966H;793F;C18;320D;C15;320D,Y,12/18/2025,Excel_Manual_Upload,Bachittar Kata
+CMP-0241,8P-8289,Travel Gearbox eSal Kit,Drivetrain,Coupling,1281.16,1.4 wks,100,"795F, 14M, 352F, 336D, 16M  ",Y,06/08/2024,SAP_ECC,Barkha Setty
+CMP-0242,4P-1943,Relief Valve,Hydraulics,unknown,"Rs. 2,602.63",30d,50,365C,true,06-21-24,Excel_Manual_Upload,Vivaan Lalla
+CMP-0243,3M-9135,Turbo Intake Seal,Seals,SEAL KIT,"Rs. 2,926.90",4.0 wks,15,"C15, 745C, 16M, 345C",Y,05/30/2026,SAP_ECC,Pavani Contractor
+CMP-0244,3C-2938,Water Pump Assembly,Engine,Valve Train,"Rs. 5,287.34",3.0 wks,100,"D9T,777F",Yes,03-03-2026,Oracle_EBS,Manthan Lata
+CMP-0245,0Y-3984,  Bypass Oil Filter,Filters,Air Secondary,"Rs. 6,734.18",14d,,"950H, D9T, D6T, 980H, 3406, 345C",Y,26-04-2025,Excel_Manual_Upload,Ekbal Bhasin
+CMP-0246,7K-3008,TRACK ADJUSTER SEAL,Seals,dust seal,"1,371.17",4.3 wks,N/A,D6T|349E|777F|345C,Yes,2024-12-12,Legacy_AS400,damyanti mani
+CMP-0247,0Y-3984,Bypass Oil Filter,Filters,Air Secondary,"Rs. 8,343.68",14 days,Unknown,950H;D9T;D6T;980H;3406;345C,Y,2024-12-13, Oracle_EBS ,Jeet Sidhu
+CMP-0248,0W-2179,O-RING KIT,Seals,O-Ring Kit,"9,805.21 INR",14,15,785D|777F|14M,Yes,04-19-24,Oracle_EBS,Neha Magar
+CMP-0249,0E-7195,Fuel Water Separator,Filters,FUEL PRIMARY,"7,830.15",4.0 wks,60,"365C ,966H ,352F ,785D",1,26/07/2024,Excel_Manual_Upload,Raksha Buch
+CMP-0250,7U-2220,Boom Foot Pin,Structural,Bucket Adapter,991.8,1.0 wks,20,330D,TRUE,12-04-2024,GMMCO_DMS,Rachana Naidu
+CMP-0251,2K-7134,Connecting Rod Bearing,Engine,Crankshaft,"Rs. 6,837.12",1.4 wks,100,"980H ,14M",Yes,08/02/2025,GMMCO_DMS,Atharv Chand
+CMP-0252,6K-8143,Swing Bearing Assembly,Drivetrain,Coupling,"3,372.91 INR",60,10,"740B,14M,745C,777F",Y,06/12/2026,GMMCO_DMS,ANSH LUTHRA
+CMP-0253,2Z-9615,Relay Module,ELECTRICAL,Alternator,"3,876.40 INR",30d,10,14M;793F;349E,1,n/a,  Oracle_EBS,NULL
+CMP-0254,4P-1647,Tooth Adapter,Structural,Boom Pin,"Rs. 7,179.98",21,20,"24M ,3406",Unknown,"Oct 22, 2025",Oracle_EBS,None
+CMP-0255,0S-5862,Connecting Rod Bearing,Engine,Lubrication,"Rs. 7,309.61",28d,Unknown,"950H ,390F ,D6T ,D9T ,352F",Y,09/16/2025,GMMCO_DMS,Vyanjana Chand
+CMP-0256,9C-1799,breather filter assembly,Filters,Air Primary,"Rs. 5,873.43",10d,20,"R1700G,740B,D9T,745C,349E",Y,03/01/2025,Oracle_EBS,Ijaya Rege
+CMP-0257,4K-7034, Swing Motor Seal Kit ,Hydraulics,swing motor,"2,899.79",28,20,D8T,True,"Mar 31, 2026",Oracle_EBS,Ekani Cheema
+CMP-0258,9S-3368,DIFFERENTIAL SEAL KIT,seals,Lip Seal,"5,445.36 INR",28 days,15,777F,Yes,06-08-26,GMMCO_DMS,Forum Sabharwal
+CMP-0259,4H-8274,throttle position sensor,Electrical,Sensors,3237.64,NA,50,14M,True,25/07/2024,Oracle_EBS,N/A
+CMP-0260,1X-5737,Fuel Injection Pump,engine,valve train,764.11 INR,14 days,100,24M,TRUE,2025-06-10,SAP_ECC,NA
+CMP-0261,7D-6007,wiring harness,Electrical,Battery,Rs. 657.57,2.0 wks,25,"24M,795F,D6T,966H",TRUE,"Jun 19, 2026",GMMCO_DMS,Zayyan Naik
+CMP-0262,3N-6233,Battery Cable Kit,Electrical,battery,₹276.99,28d,50,966H,No,None,GMMCO_DMS,Netra Varkey
+CMP-0263,7C-4475,Track Link Assembly,Undercarriage,Track Link,"₹3,305.08",21d,15,"777F ,349E ,330D ,3406 ,C15",True,"Mar 11, 2025",Excel_Manual_Upload,Turvi Sachdev
+CMP-0264,7D-6007,  Wiring Harness,Electrical,battery,₹648.40,14,15,24M;795F;D6T;966H,TRUE,2026-01-02,SAP_ECC,Raghav Vasa
+CMP-0265,5A-5540,Sidebar Protector,Structural,Boom Pin,5339.69,28,15,24M,TRUE,"May 11, 2024",GMMCO_DMS,Wishi Sathe
+CMP-0266, 3B-4403 ,Transfer Gear Set,drivetrain,Sprocket Hub,Rs. 318.78,45d,25,"24M ,C9 ,785D ,3406 ,D6T",1,"Sep 16, 2024",Oracle_EBS,Samar Loke
+CMP-0267,7B-8478,Turbocharger Assembly,Engine,FUEL SYSTEM,"5,316.67",10,50,"24M, 345C, 950H, 390F",True,05-04-2025,SAP_ECC,Bhavna Sarma
+CMP-0268,8P-4234,DIFFERENTIAL ASSEMBLY,Drivetrain,Final Drive,"₹2,689.39",30 days,15,352F  ,1,"May 12, 2025",SAP_ECC,Jairaj Balakrishnan
+CMP-0269,8N-9684,Fuel Injection Pump,Engine,Crankshaft,8693.81,28d,25,"C15 ,374F ,24M ,330D ,785D ,D9T",True,n/a,Legacy_AS400,Nathan Mukhopadhyay
+CMP-0270,6Z-3964,  Side Cutter Wear Plate,structural,Boom Pin,298.32 INR,1.4 wks,15,352F,true,28-03-2026,GMMCO_DMS,Nikita Chander
+CMP-0271,,undercarriage bolt set,Undercarriage,SPROCKET,"₹6,815.25",4.0 wks,10,777F,False,18/08/2025,Excel_Manual_Upload,Ishaan Shenoy
+CMP-0272,3J-5304,CYLINDER LINER,Engine,lubrication,"Rs. 8,318.50",1.4 wks,,"R1700G, 793F, C18, 349E, 24M",Y,10-03-2024,Oracle_EBS,Mitesh Tara
+CMP-0273,1P-3749,Undercarriage Bolt Set,Undercarriage,Sprocket,8907.03,28 days,25,777F,1,27-03-2025,  GMMCO_DMS,Yashodhara Mahajan
+CMP-0274,3N-2115,SOELNOID VALVE,Electrical,Alternator,"8,452.53 INR",21 days,25,320D;980H;R1700G;336D;330D;16M,TRUE,12-31-24,SAP_ECC,vasudha sodhi
+CMP-0275, 5U-5875 , Boom Foot Pin ,Structural,Wear Plate,"Rs. 7,589.03",45d,Unknown,"14M, C18, D9T, 795F",Unknown,2026-06-17,SAP_ECC,Tanmayi Dhillon
+CMP-0276,3G-4480,Tank Breather,Filters,HYDRAULIC,"Rs. 5,267.29",7,10,"  345C, D6T, 14M, 966H, 349E, 777F",true,"Sep 04, 2024",SAP_ECC,Rayaan Trivedi
+CMP-0277,7Z-0237,Control Valve Assembly,HYDRAULICS,Travel Motor,"1,171.17",30d,100,"  374F ,320D ,352F",1,01-24-25,GMMCO_DMS,Ekaraj Majumdar
+CMP-0278,0P-8459,Hydraulic Hose Assembly,hydraulics,Travel Motor,4365.14,14 days,50,3406;785D;795F;345C;365C,Y,12/04/2024,Legacy_AS400,Harini Tripathi
+CMP-0279, 0L-3358 ,Track Shoe Assembly,undercarriage,Carrier Roller,6237.53,4.3 wks,-15, 16M;390F;980H ,True,--,Legacy_AS400,Aarnav Mandal
+CMP-0280,9F-9590,Solenoid Valve,Electrical,Battery,"Rs. 2,753.72",4.3 wks,50,"16M ,390F ,966H ,345C  ",true,"Oct 30, 2024",Oracle_EBS,Vrishti Dixit
+CMP-0281,  5J-9804,Engine Oil Filter Primary,Filters,Engine Oil,"Rs. 1,846.91",2.0 wks,20,"950H,336D,374F,352F",1,29-11-2024,Excel_Manual_Upload,Veda Pai
+CMP-0282,1E-1275,Cylinde rLiner,Engine,TURBOCHARGER,963.04,14 days,25,16M,Unknown,09-10-24,Excel_Manual_Upload,Unknown
+CMP-0283,0S-5862,Connecting Rod Bearing,Engine,Lubrication,9893.28,28,100,950H;390F;D6T;D9T;352F,True,N/A,Excel_Manual_Upload,Ranbir Khare
+CMP-0284,3M-6868, BYPASS OIL FILTER ,Filters,AIR SECONDARY,"7,373.53",21d,100,  795F;D9T;785D,true,"Jun 01, 2026",Excel_Manual_Upload,
+CMP-0285,  9N-6575,Main Hydraulic Fitler,Hydraulics,Travel Motor,"Rs. 5,236.05",7d,20,"966H ,785D ,345C ,745C ,330D",true,NA,  Oracle_EBS,Eesha Solanki
+CMP-0286,3V-0699,Relay Module,Electrical,Ecm,4384.89,60d,100,"330D ,773F ,C18",1,03-01-25,SAP_ECC,Libni Doshi
+CMP-0287,8F-8073,  Sprocket Hub Assembly,Drivetrain,Swing Bearing,"11,774.78",1.4 wks,25,"D6T,D9T,C9,R1700G",N/A,2025-06-04,Legacy_AS400,Balhaar Date
+CMP-0288,0E-7195,Fuel Water Separator,Filters,Fuel Primary,"Rs. 9,614.62",4.0 wks,100,365C;966H;352F;785D,true,"Jun 03, 2024",SAP_ECC,Harish Sarraf
+CMP-0289,5K-0575,Boom Foot Pin,Structural,Wear Plate,"7,079.20",21 days,10,"950H, 336D, 773F, 352F, 390F",Y,14-09-2025,SAP_ECC,Tanmayi Aurora
+CMP-0290,5R-0043,Fuel Filter Assembly,Filters,Engine Oil,"6,377.97",7 days,10,"24M ,365C ,330D ,740B ,16M ,773F",True,"Jun 09, 2026",Excel_Manual_Upload,Nimrat Dubey
+CMP-0291,9P-1459,Main ECM Controller,Electrical,Starter Motor,"₹8,069.79",8.6 wks,50,24M;345C;336D;R1700G;C15;320D,Yes,2026-06-22,GMMCO_DMS,Upasna Lanka
+CMP-0292,2Y-1389,PILOT LINE FILTER,FILTERS,Fuel Secondary,"6,383.36",6.4 wks,10,330D;740B;365C,Yes,08/26/2024,Excel_Manual_Upload,Mitali Buch
+CMP-0293,6R-6263, Timing Chain Kit ,Engine,Turbocharger,"1,176.34 INR",30 days,60, 793F ,TRUE,"May 24, 2025",GMMCO_DMS,Lajita Nadig
+CMP-0294,  7X-5811,Engine Speed Sensor,Electrical,Ecm,662.91,14 days,60,"  785D,D9T,14M,365C",Y,07/01/2026,SAP_ECC,Balendra Biswas
+CMP-0295,9S-3614  ,Differential Seal Kit,Seals,Seal Kit,2231.59,NULL,20,320D|390F|352F,Y,04/25/2025,Legacy_AS400,Bhavna Karan
+CMP-0296,4E-2687, Main ECM Controller ,Electrical,Alternator,"9,849.22 INR",14 days,15,773F|745C|345C|3406|352F,Yes,N/A,Legacy_AS400,Radha Chaudhari
+CMP-0297,  7P-8117,Travel Motor Seal Kit,Hydraulics,Travel Motor,3341.28,10d,100,"3406,374F,745C",false,03-28-24,GMMCO_DMS,Sachi Ganesan
+CMP-0298,2P-7235,Hydraulic Seal Kit,Hydraulics,Swing Motor,"6,183.48",1.0 wks,15,"980H, R1700G, 785D, C9",True,08-23-25,Legacy_AS400,N/A
+CMP-0299, 1B-9806 ,Track Roller Assembly,Undercarriage,track chain,"6,150.10",3.0 wks,60,"  777F ,14M ,D8T ,374F ,3406 ,740B",No,04-22-25,Legacy_AS400,Daksh Memon
+CMP-0300,2U-9294,Final Drive Assembly,Drivetrain,Final Drive,10505.68,7d,50,390F,True,"Mar 02, 2024",SAP_ECC,Kavya Sankar
+CMP-0301,0B-2465,Hydraulic Hose Assembly,Hydraulics,Travel Motor,9843.35,--,20,349E;345C;785D;773F;320D,True,"Apr 06, 2026",Oracle_EBS,unknown
+CMP-0302,3P-1009,Drive Sprocket,undercarriage,Track Chain,"Rs. 2,571.09",14,100,320D;C18;16M;773F;374F;980H,True,18-08-2024,Legacy_AS400,Pranit Garde
+CMP-0303,8G-1650,Bucket Adapter Assembly,Structural,Cutting Edge,1372.28,10 days,N/A,"773F, 345C, 374F, D9T, 745C, 352F",,2025-09-08,Excel_Manual_Upload,Farhan Raja
+CMP-0304,9Y-2862,Engine Valve Cover Gasket,Engine,Cooling,"3,060.82 INR",21 days,100,16M;R1700G;777F;D8T,True,04/21/2025,SAP_ECC,Widisha Dhar
+CMP-0305,5K-9488,Tooth Adapter,STRUCTURAL,tooth adapter,"5,065.67",60d,unknown,"14M, 785D, 740B, 374F",False,16/10/2025,Legacy_AS400,Triya Kumar
+CMP-0306,3K-4819,Track Adjuster Seal,Seals,lip seal,5410.16,14 days,50,D8T;773F;330D;349E,Y,2024-10-06,Excel_Manual_Upload,Aadhya Andra
+CMP-0307,8K-3502,Case Drain Filter,Filters,Hydraulic,"Rs. 5,841.53",60,20,793F;C18;793F,Y,16-04-2026,GMMCO_DMS,Bhavna Dugar
+CMP-0308,5T-3194,Hydraulic FittingO -Ring,Seals,Gasket Set,"₹8,067.19",30,10,"745C, 345C, 740B",Yes,20-10-2025,SAP_ECC,Riya Pai
+CMP-0309,0E-4903,SIDEBAR PROTECTOR,Structural,TOOTH ADAPTER,"₹6,898.79",7 days,10,D9T|330D|14M|777F,Yes,10-11-25,GMMCO_DMS,Panini Krishna
+CMP-0310,4J-0349,Drive Shaft Seal,Seals,o-ring kit,"4,137.40",30 days,25,"352F, 777F, 390F, 773F",Y,12/21/2025,Excel_Manual_Upload,Chasmum Issac
+CMP-0311,2W-7485,Track Roller Assembly,UNDERCARRIAGE,Idler,"5,946.52",60,60,D9T|330D|349E|950H|D9T,True,09/02/2026,Excel_Manual_Upload,Vasudha Chhabra
+CMP-0312,3V-0699,Rleay Module  ,electrical,NA,"₹3,747.17",60d,60,"330D,773F,C18",false,07/01/2025,SAP_ECC,
+CMP-0313,3M-9135,Turbo Intake Seal,Seals,Seal Kit,2766.09,28d,60,"C15,745C,16M,345C",No,2026-02-01,Excel_Manual_Upload,Chakrika Bains
+CMP-0314,2X-5599,COOLANT HOSE ASSEMBLY  ,Seals,Seal Kit,"4,234.14 INR",45d,60,336D,1,"Apr 07, 2026",GMMCO_DMS,Anvi Anand
+CMP-0315,  2X-5599,  Coolant Hose Assembly,seals,Seal Kit,"3,968.70",45d,100,336D,TRUE,07-19-24,SAP_ECC,N/A
+CMP-0316,7X-4523,swing bearing assembly,drivetrain,TRAVEL GEARBOX,"3,861.84 INR",21d,60,"785D, 390F, 24M, R1700G",Y,23-05-2024,SAP_ECC,Indira Kanda
+CMP-0317,7P-2293,Track Chain Assembly,Undercarriage,TRACK LINK,"3,125.07",7 days,10,C18,1,08-15-25,Excel_Manual_Upload,Zashil Devan
+CMP-0318, 3N-0138 ,Swing Motor Seal Kit,HYDRAULICS,unknown,"3,211.87",7,10,C18  ,true,2024-05-23,GMMCO_DMS,Balveer More
+CMP-0319,7N-4633  ,Bucket Adapter Assembly,Structural,wear plate,3285.05,60d,60,C15;345C;793F;320D;336D,Yes,"Jan 18, 2026",GMMCO_DMS,Bahadurjit Patla
+CMP-0320,6C-6116,Recoil Spring,Undercarriage,Sprocket,6858.51,21 days,,"777F, 330D",FALSE,02/06/2025,Oracle_EBS,Gautam Merchant
+CMP-0321,5P-8397,Pilot Pump Assembly,hydraulics,Swing Motor,511.60 INR,unknown,25,"365C ,330D ,785D ,24M",true,04-07-26,Excel_Manual_Upload,Ojasvi Gill
+CMP-0322,8B-8364,Trac kLink Assembly,undercarriage,Track Chain,4442.9,14d,60,D6T,0,09/12/2025,Legacy_AS400,Kevin Zacharia
+CMP-0323,8C-8744,Hydraulic Return Filter,Filters,Fuel Primary,"₹2,071.67",2.0 wks,-15,"980H ,740B ,14M ,950H ,966H",TRUE,24/09/2025,Excel_Manual_Upload,Yachana Mahajan
+CMP-0324,6A-5510  ,Sun Gear Assembly,Drivetrain,Sprocket Hub,"9,477.63",4.0 wks,60,C15|966H|320D|330D|C9|345C,True,08-04-25,Legacy_AS400  ,Aarini Subramaniam
+CMP-0325,5G-1308,Fuel Water Sepaartor,Filters,Air Secondary,6147.12,14 days,15,"795F ,336D ,966H ,390F ,785D",Yes,11/18/2024,Legacy_AS400  ,Hamsini Contractor
+CMP-0326,2K-7134,Connecting Rod Bearing,Engine,Crankshaft,"Rs. 5,199.82",10d,50,"980H ,14M",TRUE,04/03/2026,SAP_ECC,Faqid Dhaliwal
+CMP-0327,4H-0764  ,Wiring Harness,Electrical,starter motor,Rs. 168.46,21,100,"793F ,740B ,336D ,24M ,795F  ",true,01-13-24,Excel_Manual_Upload,
+CMP-0328,6A-5510,Sun Gear Assembly,Drivetrain,Sprocket Hub,"10,436.43",4.0 wks,100,"C15 ,966H ,320D ,330D ,C9 ,345C",Y,20/01/2026,Oracle_EBS,Megha Atwal
+CMP-0329,0U-7887,Piston Ring Set,engine,Crankshaft,"5,723.40 INR",7,10,374F,True,30-12-2024,Excel_Manual_Upload,Jatin Sha
+CMP-0330,4S-0363,Coolant Hose Assembly,Seals,dust seal,2172.82,2.0 wks,100," D9T ,C15 ",1,08-14-25,Oracle_EBS,ADWETA RAJ
+CMP-0331,1W-7346  ,Front Idler Assembly,Undercarriage,Track Roller,"3,713.35 INR",7,50,"24M,390F,777F,C18,D8T",TRUE,06-16-24,Legacy_AS400,None
+CMP-0332,1M-5817,Tooth Adapter,STRUCTURAL,Wear Plate,Rs. 408.80,10,100,D8T,true,2024-03-18,GMMCO_DMS,Aryan Narang
+CMP-0333,6Z-6559,Comprehensive Seal Kit,Seals,O-Ring Kit,"12,422.23 INR",30d,10,"352F, D9T, 980H, 320D, 374F",True,2024-04-24,Legacy_AS400,Dev Shetty
+CMP-0334,9F-0935,drive coupling assembly,drivetrain,Final Drive,5608.29,8.6 wks,25,"745C ,14M ,980H ,966H ,365C ,320D",FALSE,25-03-2025,GMMCO_DMS,Nilima Dada
+CMP-0335,5R-3723,Drive Shaft Seal,Seals,O-Ring Kit,6036.45,60,100,"345C, 773F, 352F, C9, 24M",Y,14/05/2026,Excel_Manual_Upload,Chakradev Barad
+CMP-0336,  3K-7436,FUEL INJECTION PUMP,Engine,Cooling,"₹7,726.18",7,-100,"C9, 14M, 336D, C9  ",1,09-28-25,Oracle_EBS,Waida D’Alia
+CMP-0337,5B-6792,Fuse Block Assembly,Electrical,sensors,"₹2,435.00",2.0 wks,20,352F;777F;345C;3406,TRUE,,Oracle_EBS,Wahab Yogi
+CMP-0338,6Z-6638,Undercarriage Bolt Set,Undercarriage,Sprocket,983.56,10 days,25,"320D ,C15",true,"Jan 23, 2024",Oracle_EBS,Lipika Setty
+CMP-0339,4-H3545,Differential Assembly,Drivetrain,sprocket hub,"Rs. 3,486.04",60d,20,"374F ,793F",true,"Jan 05, 2025",Excel_Manual_Upload,ONI DUBEY
+CMP-0340,0Z-2546,Air Filter Primary,Filters,Fuel Secondary,"₹7,486.05",2.0 wks,100,16M,Yes,02/10/2024,Oracle_EBS,Hardik Suri
+CMP-0341,4J-0349,Drive Shaft Seal  ,Seals,O-RING KIT,"5,550.96 INR",30,15,"352F, 777F, 390F, 390F",True,04/29/2024,Legacy_AS400,Ati Bali
+CMP-0342,3E-1297,engine valve cover gasket,Engine,Fuel System,"Rs. 1,148.40",28,50,345C;320D;795F;C15;966H,True,11-17-24,Excel_Manual_Upload,Teerth Sawhney
+CMP-0343,2P-7235,Hydraulic Seal Kit,Hydraulics,Swing Motor,"₹5,923.66",7d,25,980H|R1700G|785D|C9,1,08/04/2024,Legacy_AS400,Warinder Patil
+CMP-0344,1X-5773,Fuel Injection Pump,Engine,,607.40 INR,14,Unknown,24M;24M,Yes,"May 05, 2024",SAP_ECC,Jhalak Parmer
+CMP-0345,0F-9752,side cutter wear plate,Structural,Bucket Adapter,"₹5,602.22",28d,25,980H;745C;352F;773F;R1700G;D9T,true,2026-04-05,Excel_Manual_Upload,Mitali Majumdar
+CMP-0346,4P-1943,Relief Valve,Hydraulics,Hydraulic Hose,2314.22,30,,365C,Y,NA,Oracle_EBS,Jason Sha
+CMP-0347, 9S-0422 ,differential assembly,Drivetrain,Final Drive,12625.45,10 days,50,345C;785D;349E;966H,TRUE,29/03/2024,Oracle_EBS,Simon Bail
+CMP-0348,  6S-3397,  Fuel Filter Assembly,filters,Fuel Secondary,"6,070.83 INR",45d,60,785D;352F;D6T,Yes,28-10-2025,GMMCO_DMS,Gauri Kohli
+CMP-0349,4Z-0631,rear main seal  ,Seals,wiper seal,3267.29,--,10,"16M ,390F ,785D ,795F",N,2025-11-28,GMMCO_DMS,Samesh Biswas
+CMP-0350,5B-6792,Fuse Block Assembly,Electrical,--,"Rs. 1,964.05",14 days,50,"352F, 777F, 345C, 3406",1,NULL,Oracle_EBS,Tarak Kaul
+CMP-0351,9Z-2747,Engine Valve Cover Gasket,Engine,fuel system,1445.33,10,N/A,349E|793F|950H|966H|374F,TRUE,16/07/2024,GMMCO_DMS,Manbir Agate
+CMP-0352,3X-8211,Boom Cylinder Seal,HYDRAULICS,Travel Motor,"7,907.48",60,25,D8T|320D|24M|352F|980H|C15,1,2025-02-04,GMMCO_DMS,Maanav De
+CMP-0353,7V-5532,  Valve Cover Gasket,Seals,Lip Seal,"₹8,992.54",2.0 wks,10,16M|740B|D6T|745C|365C,N,16/08/2025,GMMCO_DMS,Owen Choudhary
+CMP-0354,9N-6575  ,Main Hydraulic Filter,HYDRAULICS,Travel Motor,6484.74,7 days,100,"966H,785D,345C,745C,330D",Yes,10/12/2024,Excel_Manual_Upload,
+CMP-0355,4G-7174,Undercarriage Bolt Set,UNDERCARRIAGE,TRACK ROLLER,3205.34,6.4 wks,100,777F,true,06-07-2025,SAP_ECC,WAZIR NAIK
+CMP-0356,4U-8906, Bucket Side Protector ,STRUCTURAL,BUCKET ADAPTER,"₹4,109.79",21d,15,14M,True,02-10-25,Legacy_AS400,Owen Lanka
+CMP-0357,0W-0968,Track Roller Assembly,Undercarriage,Carrier Roller,"Rs. 7,303.70",2.0 wks,15,"D9T, 24M, 777F",True,26-05-2026,Excel_Manual_Upload,JONATHAN SAMA
+CMP-0358,1R-4138,Hydraulic Hose Assembly  ,Hydraulics,TRAVEL MOTOR,"5,165.36 INR",21,10,"740B, 980H, 980H",true,"Jun 18, 2024",Excel_Manual_Upload,Devansh Soni
+CMP-0359,0Y-7466,Hydraulic Hose Assembly,Hydraulics,Swing Motor,"₹6,589.20",7 days,25,795F,True,"May 03, 2024",GMMCO_DMS,Janaki Varghese
+CMP-0360,6N-2483,Tooth Adapter,Structural,WEAR PLATE,7017.99,n/a,25,374F|352F|3406|C18,true,27/04/2026,Legacy_AS400,Siya Thakur
+CMP-0361,3R-6679,Recoil Sprign,Undercarriage,Idler,"₹1,770.31",n/a,50,"16M,D9T,740B,349E,950H",True,"Aug 02, 2025",Excel_Manual_Upload,Caleb Verma
+CMP-0362,0B-23,Swing Motor Seal Kit,Hydraulics,Pump Assembly,5122.09,45d,N/A,24M|365C|777F,1,NULL,Excel_Manual_Upload,Tara Balasubramanian
+CMP-0363,8N-9684,Fuel Injection Pump,Engine,Crankshaft,"9,183.57 INR",4.0 wks,15,C15;374F;24M;330D;785D;D9T,false,05/26/2024,Excel_Manual_Upload,Varenya Ratti
+CMP-0364,1G-7257,Air Filter Secondary,Filters,Engine Oil,"1,823.70 INR",21 days,25,"365C, 349E",Y,"Jan 31, 2026",Oracle_EBS,N/A
+CMP-0365,6R-6492,Differential Seal Kit,Seals,SEAL KIT,"2,475.07 INR",1.4 wks,20,"336D, D8T, 785D",N,"Oct 16, 2024",SAP_ECC,Ethan Buch
+CMP-0366,8Y-6842,Starter Motor Assembly,Electrical,ECM,"9,550.57 INR",28,10,"330D ,C18 ,16M ,980H",true,05/01/2024,Excel_Manual_Upload,Manbir Bhatti
+CMP-0367,8S-1593,Engine Oil Filter Primary,Filters,Air Primary,"₹1,640.66",10d,20,795F;D9T;773F;390F,Y,05/21/2024,Legacy_AS400,Anvi Nair
+CMP-0368,5G-8375,  Swing Motor Seal Kit,Hydraulics,Hydraulic Hose,211.42,2.0 wks,10,"793F ,336D",true,06-12-24,Legacy_AS400,Chaitaly Setty
+CMP-0369,5R-2416,Final Drive Assembly,Drivetrain,Coupling,"1,819.09 INR",21d,50,365C;795F;365C,Yes,2025-12-13,Excel_Manual_Upload,Hardik Contractor
+CMP-0370,0H-2814,  Coolant Hose Assembly,Seals,Dust Seal,"₹8,016.99",4.0 wks,15,3406;C9;D8T;785D,Yes,20/02/2025,Excel_Manual_Upload,Qushi Seth
+CMP-0371,7V-7569,O-Ring Kit,seals,wiper seal,₹42.63,1.0 wks,100,24M|D6T|345C|793F|D9T|365C,Y,n/a,Legacy_AS400,Odika Nori
+CMP-0372,9Z-7669  ,Front Crankshaft Seal,Seals,Wiper Seal,"1,586.63",14,50,"3406,980H,795F,950H,R1700G",true,,GMMCO_DMS,Mohini Sagar
+CMP-0373,2W-6676,BREATHER FILTER ASSEMBLY,Filters,,"2,132.04 INR",21,100,980H;14M,Unknown,21/03/2024,Oracle_EBS,Dhriti Sane
+CMP-0374,9B-0206,Final Drive Assembyl,Drivetrain,Travel Gearbox,"₹1,742.00",28d,Unknown,740B|777F|14M|352F|795F|745C,1,2024-12-04,GMMCO_DMS,Aadhya Prasad
+CMP-0375,1S-2183,Air Filter Secondary,FILTERS,Air Secondary,₹166.05,7d,60,"3406 ,D8T",1,01-12-25,Oracle_EBS,Urvi Bhavsar
+CMP-0376, 1T-2679 , Pilot Line Filter ,Filters,Air Primary,"9,297.11",7d,25,"785D,3406,24M,352F",True,05/17/2024,SAP_ECC,Frederick Chander
+CMP-0377,0Z-2564,Air Filter Primary,Filters,fuel secondary,"₹9,566.25",14d,20,16M,N,17/10/2025,Legacy_AS400,Gopal Pradhan
+CMP-0378,3C-0558,bucket side protector,Structural,Boom Pin,"2,924.14 INR",6.4 wks,10,795F;374F;R1700G;D9T;C15;C15,true,13/03/2024,Legacy_AS400,Darpan Narayan
+CMP-0379,8K-3502,Case Drain Filter,Filters,Hydraulic,"₹7,701.98",60d,60,  793F;C18,N,01-02-2026,SAP_ECC,None
+CMP-0380,6E-5471,Track Bolt Kit,Undercarriage,Idler,"1,482.94 INR",45d,50,"352F, D8T, 390F, C9",1,2024-07-20,GMMCO_DMS,Charan Mani
+CMP-0381,5N-9248,Turbo Intake Seal,Seals,Lip Seal,2751.3,7 days,50,"365C, 390F, 320D, 330D, C9, D6T",N/A,05-28-26,Excel_Manual_Upload,Indira Chawla
+CMP-0382,0Z-2546,Air Filter Primary,Filters,Fuel Secondary,"10,087.42 INR",,50,  16M,TRUE,08/14/2025,Legacy_AS400,Mohammed Subramaniam
+CMP-0383,1B-98,Track Roller Assembly,Undercarriage,NA,5112.03,21,100," 777F ,14M ,D8T ,374F ,3406 ,740B ",True,09-19-24,SAP_ECC,Hritik Palla
+CMP-0384,9Z-9306  ,TRACK SHOE ASSEMBLY  ,Undercarriage,Track Link,"5,679.63",14d,60,345C;24M;D9T;365C;C18;349E,1,2024-07-09,Oracle_EBS,Ishwar Mallick
+CMP-0385,6S-4345,rear main seal,Seals,Seal Kit,"8,585.11",10,50,950H,True,07-16-25,GMMCO_DMS,Unknown
+CMP-0386,  5A-1910,Solenoid Valve,Electrical,Starter Motor,5615.85,60d,60,"C15 ,3406 ,336D ,D8T",true,22-08-2025,Oracle_EBS,Ayush Gole
+CMP-0387,8L-2257,Front Idler Assembly,Undercarriage,Idler,156.32,28,100,950H;D8T;365C,No,11-01-2025,GMMCO_DMS,Dayamai Nori
+CMP-0388,6C-6116,Recoil Spring,UNDERCARRIAGE,Sprocket,"₹5,759.50",21,100,777F|330D,true,21/03/2026,Excel_Manual_Upload,Abeer Golla
+CMP-0389,0B-2315,SWING MOTOR SEAL KIT,Hydraulics,Pump Assembly,"Rs. 6,275.10",6.4 wks,20,24M;365C;777F,true,"Jul 18, 2025",GMMCO_DMS,Unknown
+CMP-0390,5G-1308,Fuel Water Separator,Filters,air secondary,"₹5,924.91",2.0 wks,25,"795F,336D,966H,390F,785D",1,03/31/2024,Oracle_EBS,Azaan Chand
+CMP-0391,2N-1526,Relief Valve,Hydraulics,Swing Motor,"₹4,934.68",6.4 wks,100,"C18 ,374F ,330D ,R1700G",True,2026-06-24,GMMCO_DMS,Krisha Saini
+CMP-0392,8R-9614, rear main seal ,Seals,wiper seal,1586.83,45d,20,"C15,980H,374F,345C",,20-10-2025,SAP_ECC,Harita Dugar
+CMP-0393,4Z-0631,Rear Main Seal,Seals,Wiper Seal,"₹2,631.18",N/A,25,"16M, 390F, 785D, 795F",true,06-23-24,SAP_ECC,Devika Nair
+CMP-0394,3N-0138,Swing Motor Seal Kit,Hydraulics,Pump Assembly,"Rs. 4,007.61",7d,100,C18;C18,TRUE,22/04/2024,Legacy_AS400,Charles Dugal
+CMP-0395,9V-8363  ,Cutting Edge Centre,Structural,Bucket Adapter,"Rs. 8,250.67",3.0 wks,10,966H;980H,Yes,01-08-26, Excel_Manual_Upload ,Chandran Bumb
+CMP-0396,2Z-9615,Relay Module,Electrical,NULL,"4,959.04 INR",4.3 wks,Unknown,14M;793F;349E;740B,TRUE,24/03/2026,SAP_ECC,Saanvi Samra
+CMP-0397,3N-6233,Battery Cable Kit,Electrical,Battery,₹234.20,4.0 wks,25,966H,FALSE,2025-01-02,Oracle_EBS,Riya Sachdeva
+CMP-0398,6C-1775,Sidebar Protector,Structural,Bucket Adapter,"₹12,949.65",7 days,60,745C|785D|390F|14M|345C,True,12-02-2024,Oracle_EBS,Tanveer Vala
+CMP-0399,9G-3766,wear button kit,Structural,TOOTH ADAPTER,3477.27,14d,15,"R1700G,950H,795F,330D,777F,D8T,D8T",1,NA,Legacy_AS400,Hemani Sani
+CMP-0400,6H-1948,Transmission Filter  ,Filters,NA,"3,141.16 INR",1.4 wks,10,C15|D6T|C9|349E|966H,1,2024-08-28,Oracle_EBS,N/A
+CMP-0401,1U-9958,Track Link Assembly,Undercarriage,Carrier Roller,9101.99,45 days,Unknown,390F,1,01/07/2024,Oracle_EBS,Chakradev Kannan
+CMP-0402,1S-0374,TOOTH ADAPTER,structural,Boom Pin,"Rs. 2,870.41",4.3 wks,15,966H|C9|365C|740B|777F|C18,1,06-09-2024,Excel_Manual_Upload,N/A
+CMP-0403,1G-7531,Swing Motor Seal Kit,Hydraulics,Hydraulic Hose,"1,597.30 INR",30 days,20,"745C, 14M, 795F, 330D, 336D, 980H",Yes,12/28/2024,SAP_ECC,Charvi Kakar
+CMP-0404,4D-6192,Bypass Oil Filter,Filters,air primary,3192.54,21 days,10,"966H ,793F ,C18 ,320D ,C15",true,--,SAP_ECC,Unknown
+CMP-0405,2E-3975  ,Planetary Gear Kit,Drivetrain,Sprocket Hub,11164.31,7d,50,"390F ,740B ,C9 ,966H ,D9T ,349E",N,2025-10-20,GMMCO_DMS,Jagdish Amble
+CMP-0406, 6K-5263 ,Sprocket Hub Assembly  ,Drivetrain,coupling,"6,193.28",60 days,100,777F|C9,True,11-24-24,Oracle_EBS,Qushi Gill
+CMP-0407,7B-8478,Turbocharger Assembly,Engine,Fuel System,"₹4,801.92",10d,20,"24M, 345C, 950H, 390F",1,06/05/2026,Oracle_EBS,Unknown
+CMP-0408,6M-0260,Engine Speed Sensor,Electrical,ECM,"9,187.81 INR",2.0 wks,-10,D6T|374F|950H|740B|3406|320D,,07-27-24,Legacy_AS400,
+CMP-0409,9S-3368, Differential Seal Kit ,Seals,Lip Seal,"₹4,628.86",28 days,25,777F,True,05/02/2024,Legacy_AS400,Mekhala Basak
+CMP-0410,7V-0068,air filter secondary,Filters,Air Primary,"Rs. 3,598.72",4.3 wks,25,"D8T, 3406, 390F, 24M, 745C, C18, 745C  ",false,"Apr 13, 2024",GMMCO_DMS,ANIRUDH SHARAF
+CMP-0411,2T-3470,Drive Shaft Seal  ,Seals,Gasket Set,"Rs. 10,568.36",21d,60,950H,1,10/06/2026,SAP_ECC,n/a
+CMP-0412,7W-9660,Crankshaft Main Bearing,Engine,Cooling,"3,116.91 INR",14 days,15,"14M,24M,795F,745C,740B,966H,740B",true,2024-01-22,Oracle_EBS,Omisha Mann
+CMP-0413,1G-7257,air filter secondary,Filters,Engine Oil,"Rs. 1,762.05",3.0 wks,100,365C;349E,True,18-05-2024,Excel_Manual_Upload,Nidhi Bail
+CMP-0414, 0H-2814 ,Coolant Hose Assembly  ,seals,Dust Seal,"₹11,050.23",28d,-100,3406;C9;D8T;785D,1,unknown,  Legacy_AS400,None
+CMP-0415,8C-4850,TURBOCHARGER ASSEMBLY,Engine,Lubrication,"4,980.75 INR",45 days,100,  14M,true,,Legacy_AS400  ,GAURANG SARKAR
+CMP-0416,5U-2961,  Track Chain Assembly,UNDERCARRIAGE,sprocket,"2,282.64 INR",4.3 wks,50,349E,Y,08-16-24,Excel_Manual_Upload,Yagnesh Sarin
+CMP-0417,7D-6007,WIRING HARNESS,Electrical,BATTERY,₹682.93,14d,25,"24M, 795F, D6T, 966H",Yes,"Feb 03, 2026",SAP_ECC,Farhan Randhawa
+CMP-0418, 0B-4265 ,HYDRAULIC HOSE ASSEMBLY,Hydraulics,Travel Motor,"9,116.23 INR",1.4 wks,15,"349E, 345C, 785D, 773F, 320D",True,2025-10-13,Excel_Manual_Upload,n/a
+CMP-0419,0T-5750,  Bucket Li pShroud,Structural,Boom Pin,"4,566.52",28d,25,773F|374F|795F|740B|793F|C15,Y,14-12-2025,Oracle_EBS,Om Bose
+CMP-0420,9Y-9570,Case Drai nFilter,Filters,AIR SECONDARY,"3,845.54 INR",28 days,100,"349E ,740B ,330D ,365C ,966H",1,01/09/2025,Excel_Manual_Upload,Yashvi Hari
+CMP-0421,5u-6720,Ring Gear,Drivetrain,travel gearbox,"4,972.12",10 days,15,"773F, 336D, 795F, D9T, 330D  ",Yes,"Jun 04, 2024",Oracle_EBS,Indali Divan
+CMP-0422,4T-1901,Drive Sprocket,undercarriage,CARRIER ROLLER,"3,960.71",10,100,"740B,966H,D8T,3406,365C",0,"Apr 21, 2025",Excel_Manual_Upload,Harshil Dhingra
+CMP-0423,2A-7142,Starter Motor Assembly,Electrical,Sensors,"₹4,469.84",45d,60,"  24M, 950H, 374F, 14M, 352F, C18",Y,10-02-2025,Legacy_AS400,Rudra Ghose
+CMP-0424,2Y-1389,Pilot Line Filter,Filters,Fuel Secondary,"7,230.31 INR",45,100,330D|740B|365C,true,07/09/2024,GMMCO_DMS,faqid goel
+CMP-0425,0Y-3984,Bypass Oil Filter,Filters,air secondary,"₹8,108.51",14d,20,"950H,D9T,D6T,980H,3406,345C",True,"Nov 29, 2025",GMMCO_DMS,Ucchal Sen
+CMP-0426,2P-7235,hydraulic seal kit,Hydraulics,swing motor,"Rs. 7,055.29",7d,60,"980H ,R1700G ,785D ,C9",True,Unknown,GMMCO_DMS,Diya Dora
+CMP-0427,5U-2961, Track Chain Assembly ,Undercarriage,Sprocket,"₹2,146.31",30d,25,349E,False,04/04/2025,Oracle_EBS,Ekansh Singh
+CMP-0428,5G-1308,Fuel Water Separator,FILTERS,Air Secondary,"5,830.08 INR",14 days,100,"795F ,336D ,966H ,390F ,785D",true,2025-04-16,Oracle_EBS,Chavvi Maharaj
+CMP-0429,6Y-8733, Transfer Gear Set ,Drivetrain,Travel Gearbox,681.71,28d,60,"14M, 950H, C9",1,NULL,SAP_ECC,n/a
+CMP-0430,2P-7235  ,Hydraulic Seal Kit,Hydraulics,Swing Motor,"7,011.37",1.0 wks,25,980H;R1700G;785D;C9,False,"May 08, 2024",GMMCO_DMS,n/a
+CMP-0431,  5W-3319,Final Drive Assembly,Drivetrain,Final Drive,10387.77,2.0 wks,,"R1700G ,16M ,793F ,3406",true,12/26/2025,Oracle_EBS,Baljiwan Bhandari
+CMP-0432,1X-0031,Track Adjuster Seal,Seals,,6103.06,60d,10," 14M, 14M ",True,12-20-25,Oracle_EBS,NULL
+CMP-0433,8L-5566,Master Link,undercarriage,TRACK LINK,2618.97,10d,10,"365C,966H,740B",true,03-23-25,Excel_Manual_Upload,Yashica Rajagopalan
+CMP-0434,6M-0260,Engine Speed Sensor,ELECTRICAL,ECM,"11,527.69 INR",14,10,D6T|374F|950H|740B|3406|320D,Yes,2025-12-08,Excel_Manual_Upload,Benjamin Sengupta
+CMP-0435,2R-8769,Crankshaft Main Bearing,Engine,Turbocharger,2877.15,10,10,390F|785D|D8T|777F|773F,Unknown,2026-05-14,Legacy_AS400,Ekanta Soni
+CMP-0436,1M-5817,Tooth Adapter,STRUCTURAL,Wear Plate,373.44,1.4 wks,60,D8T,true,01/01/2026,Legacy_AS400,David Seshadri
+CMP-0437,2Y-6106,Engine Valve Cover Gasket,Engine,Cooling,"₹1,135.98",4.3 wks,25,390F;320D,Yes,--,Oracle_EBS,Hemal Chad
+CMP-0438,0P-8459,hydraulic hose assembly,Hydraulics,Travel Motor,"₹4,206.39",14d,20,3406;785D;795F;345C;365C,True,01/17/2025,SAP_ECC,balveer kota
+CMP-0439,5R-3240,Wear Button Kit,Structural,Bucket Adapter,356.49,,15,740B,0,2026-01-26,Oracle_EBS,Reva Viswanathan
+CMP-0440,  1G-0586,Fuel Water Separator,Filters,Engine Oil,"9,168.34 INR",10,15,  24M;24M,Y,01-03-2026,SAP_ECC,Januja Pradhan
+CMP-0441,9F-9590,Solenoid Valve,electrical,Battery,"Rs. 3,425.18",4.3 wks,15,"16M, 390F, 966H, 345C",true,2026-01-18,Excel_Manual_Upload,Lila Rege
+CMP-0442,0M-8555,Comprehensive Seal Kit,Seals,Dust Seal,"Rs. 6,204.24",4.3 wks,20,D9T;D6T;374F;740B;966H,Yes,"Aug 25, 2024",Excel_Manual_Upload,Charles Natt
+CMP-0443,1W-7346,Front Idler Assembly,Undercarriage,Track Roller,"₹3,841.97",7 days,50,"24M ,390F ,777F ,C18 ,D8T ,390F",Yes,02-12-2024,GMMCO_DMS,Forum Chandra
+CMP-0444,9S-6174  ,Engine Oil Filter,Engine,Lubrication,7196.15,,20,345C;D9T;374F,FALSE,"Jun 25, 2025",GMMCO_DMS,Bhanumati Krishnan
+CMP-0445,9Z-7669, FRONT CRANKSHAFT SEAL ,Seals,Wiper Seal,"₹1,955.90",14 days,60,"3406,980H,795F,950H,R1700G",True,05/07/2024,Legacy_AS400,Gauri Bumb
+CMP-0446,1B-7940,Tooth Adapter,Structural,CUTTING EDGE,"9,239.29",30,100,"795F, C15",N,NA,Oracle_EBS,Inaya Mukherjee
+CMP-0447,1M-5013  ,RearM ain Seal,seals,Gasket Set,"Rs. 1,114.09",7,10,352F|C15|349E  ,1,05-26-26,Excel_Manual_Upload,Kai Chad
+CMP-0448,4Z-6100,Fuel Injection Pump,Engine,fuel system,"₹7,114.23",NULL,100,980H,TRUE,n/a,GMMCO_DMS,Krisha Narasimhan
+CMP-0449,1P-3749,  Undercarriage Bolt Set,Undercarriage,Sprocket,9071.66,28,60,777F|777F,1,10-20-24,Legacy_AS400,Girik Sampath
+CMP-0450,  9Z-2747,Engine Valve Cover Gasket,ENGINE,fuel system,"Rs. 1,336.10",10d,50,"349E, 793F, 950H, 966H, 374F, 365C",Yes,2025-10-17,SAP_ECC,Andrew Patil
+CMP-0451,5J-9804,Engine Oil Filter Primary,Filters,Engine Oil,"₹2,114.75",14,60,"950H ,336D ,374F ,352F",Y,30-05-2024,Oracle_EBS  ,Pranit Kala
+CMP-0452,6P-2216,Pressure Sensor,Electrical,Harness,275.52,14d,100,16M;773F;C18;349E;773F,1,05-03-2025,Oracle_EBS  ,Vedika Handa
+CMP-0453,3N-6853,Master Link,Undercarriage,Idler,4620.99,7,60,"390F ,966H ,D9T",N/A,23-09-2024,Legacy_AS400,Laksh Dubey
+CMP-0454,3J-5304,Cylinder Liner,Engine,lubrication,"₹6,565.42",10 days,20,"R1700G, 793F, C18, 349E, 24M",True,2026-02-21,GMMCO_DMS,Chakrika Chaudhuri
+CMP-0455,5Z-9671,Piston Rign Set,Engine,crankshaft,"2,231.61 INR",60d,25,374F;C9;352F;14M,True,09/21/2024,GMMCO_DMS,Gayathri Deep
+CMP-0456,6H-9677,Pressure Sensor,Electrical,Battery,"4,738.02",60d,25,966H;16M;330D;C9;330D,1,2026-04-12,Oracle_EBS,Mitesh Gaba
+CMP-0457,1M-5013,Rear Main Seal,Seals,GASKET SET,"1,068.62 INR",1.0 wks,20,"352F, C15, 349E, C15",TRUE,2024-09-10, GMMCO_DMS ,Noah Sarma
+CMP-0458,  9G-3766,Wear Button Kit,Structural,Tooth Adapter,3361.27,2.0 wks,10,R1700G;950H;795F;330D;777F;D8T,True,2026-03-05,SAP_ECC,Unknown
+CMP-0459,0F-9752,Side Cutter Wear Plate,Structural,Bucket Adapter,"₹4,891.68",NA,-50,980H|745C|352F|773F|R1700G|D9T|745C,true,26-01-2025,Oracle_EBS,Sachi Mane
+CMP-0460,2N-1526,RELIEF VALVE,hydraulics,Swing Motor,"Rs. 4,937.32",6.4 wks,unknown,C18;374F;330D;R1700G,Yes,10-08-2024,Legacy_AS400,Vivaan Walla
+CMP-0461,9N-6575,MAIN HYDRAULIC FILTER,Hydraulics,Travel Motor,"Rs. 6,050.45",1.0 wks,15,  966H;785D;345C;745C;330D,N,05/11/2026,SAP_ECC,Dayamai Singh
+CMP-0462,7D-6007,Wiring Harness,Electrical,BATTERY,₹580.56,2.0 wks,100,"24M,795F,D6T,966H",FALSE,04-04-26,GMMCO_DMS,--
+CMP-0463,9S-0422,Differential Assembly  ,Drivetrain,Final Drive,11908.73,10,20,"345C, 785D, 349E, 966H  ",No,03/30/2025,SAP_ECC,Baghyawati Raja
+CMP-0464,1U-9958,Track Link Assembly  ,Undercarriage,Carrier Roller,"₹10,555.48",45 days,60,390F,Yes,23/05/2024,Excel_Manual_Upload,Neel Iyengar
+CMP-0465,7L-9445,Fuel Injection Pump,ENGINE,Valve Train,"8,865.69",10d,100,D6T;966H;950H;336D,TRUE,N/A, GMMCO_DMS ,Zashil Ben
+CMP-0466,3E-6474,Hydraulic Pump Seal,Hydraulics,Swing Motor,₹6.69,4.0 wks,10,793F,FALSE,09-02-2025,Legacy_AS400,Kamya Chauhan
+CMP-0467,7W-9660,CRANKSHAFT MAIN BEARING,Engine,--,"Rs. 3,866.55",14d,10,14M;24M;795F;745C;740B;966H,Yes,--,SAP_ECC,Bhavani Chacko
+CMP-0468,6G-8266,Drive Coupling Assembly,Drivetrain,Sprocket Hub,"Rs. 2,089.58",28,100,"793F,785D",TRUE,23/03/2025,Oracle_EBS,Anjali Sengupta
+CMP-0469,1T-2679,Pilot Line Filter,Filters,None,"9,798.24 INR",7 days,60,"785D,3406,24M,352F",True,2025-03-26,SAP_ECC,Rajeshri Chand
+CMP-0470,9K-4147,Breather Filter Assemlby,Filters,HYDRAULIC,"2,830.71 INR",3.0 wks,25,320D;785D;773F;330D;966H;950H,Y,07/06/2026, Excel_Manual_Upload ,Shravya Palla
+CMP-0471,2U-7973  ,Bucket Side Protector  ,Structural,Tooth Adapter,"1,783.39",30 days,,C18,Yes,"Dec 24, 2025",  GMMCO_DMS,Oeshi Bera
+CMP-0472,6W-9660,Recoil Spring,UNDERCARRIAGE,Sprocket,"3,092.70",10 days,25,336D|D9T|16M|777F|374F,Y,02/03/2026,SAP_ECC,Yadavi Prakash
+CMP-0473,0B-2315,SWING MOTOR SEAL KIT  ,Hydraulics,Pump Assembly,"Rs. 5,600.31",45 days,15,"24M ,365C ,777F",Y,2025-01-14,SAP_ECC,LIBNI BUMB
+CMP-0474,5R-3723,drive shaft seal,Seals,O-Ring Kit,"₹7,420.44",60d,25,345C|773F|352F|C9|24M,No,"Apr 18, 2024",Legacy_AS400,Udarsh Bala
+CMP-0475,7U-9909,connecting rod bearing,engine,Cooling,"₹4,173.61",14 days,50,14M;352F;777F;C15,No,02-09-2025,Legacy_AS400,Hardik Nayak
+CMP-0476, 4B-6664 ,Boom Foot Pin,Structural,Boom Pin,Rs. 121.38,45d,25,"320D, 345C, 390F, 745C, 966H",1,"Mar 21, 2024",SAP_ECC,Laksh Barad
+CMP-0477,7U-2220,Boom Foot Pin,structural,Bucket Adapter,Rs. 887.92,1.0 wks,15,"  330D,773F",true,02/21/2026,Excel_Manual_Upload,Urmi Dewan
+CMP-0478,4Z-61,Fuel Injection Pump,ENGINE,Fuel System,"7,699.97 INR",28d,N/A,980H,TRUE,11-24-24,Legacy_AS400,Saumya Ahluwalia
+CMP-0479,0U-7887,Piston Ring Set,Engine,Crankshaft,"Rs. 5,685.04",1.0 wks,10,374F,1,"Jun 08, 2026",Oracle_EBS,Anirudh Kunda
+CMP-0480,0W-2179,O-Ring Kit,Seals,O-Ring Kit,"Rs. 10,758.37",14 days,15,"785D, 777F, 14M",TRUE,"Jul 29, 2024",SAP_ECC,Mason Wable
+CMP-0481,3Z-3573,Hydraulic Pump Seal  ,Hydraulics,swing motor,"2,814.43 INR",28 days,25, 336D;966H ,Y,13/10/2025,Oracle_EBS,Indrajit Mani
+CMP-0482,7U-5887,TRAVEL MOTOR SEAL KIT,Hydraulics,Control Valve,"₹10,217.75",1.4 wks,15,  D9T,Y,24/02/2026,Legacy_AS400,Charvi Dara
+CMP-0483,4Z-0631,Rear MainS eal,Seals,wiper seal,"2,742.53 INR",28d,20,16M;390F;785D;795F,,02/12/2026,GMMCO_DMS,William Saini
+CMP-0484,7Z-0237,Control Valve Assembly,Hydraulics,Travel Motor,"1,194.14 INR",4.3 wks,100,374F|320D|352F,1,05/06/2025,SAP_ECC,NA
+CMP-0485,4T-1901,Drive Sprocket  ,Undercarriage,CARRIER ROLLER,"Rs. 3,443.56",1.4 wks,20,"740B,966H,D8T,3406,365C",TRUE,--,Excel_Manual_Upload,unknown
+CMP-0486,8Y-6842,Starter Motor Assembly,Electrical,Ecm,"10,108.32",28d,50,"330D, C18, 16M, 980H, 980H",true,06/20/2025,GMMCO_DMS,Maanas Manne
+CMP-0487,6W-9660,Recoil Spring,Undercarriage,Sprocket,"₹3,044.59",10 days,,"  336D,D9T,16M,777F,374F,C9",N,15/12/2025,Oracle_EBS,Aarav Pandit
+CMP-0488,6V-9167,O-Ring Kit  ,Seals,Wiper Seal,"Rs. 9,412.23",10d,20,16M|745C|773F|336D|980H,No,2024-08-20,GMMCO_DMS,Omaja Grover
+CMP-0489,9N-6575  ,Main Hydraulic Filter,Hydraulics,Travel Motor,6354.91,7 days,100,966H;785D;345C;745C;330D,1,01/06/2024,Legacy_AS400,Jalsa Bir
+CMP-0490,7V-5532,Valve Cover Gsaket,seals,Lip Seal,"₹7,319.83",14 days,25,"16M ,740B ,D6T ,745C ,365C",True,22-07-2025,GMMCO_DMS,
+CMP-0491,3N-7601,Drive Shaft Seal,SEALS,unknown,"₹5,020.05",60d,Unknown,"C18,C15,950H,D8T,C18",True,27/05/2025,GMMCO_DMS,unknown
+CMP-0492,9C-7718,Track Shoe Assembly,undercarriage,track link,"Rs. 1,005.22",7d,20,16M;3406;C15;374F,True,28/10/2025,  Oracle_EBS,Amol Parikh
+CMP-0493,2K-7134,connecting rod bearing,Engine,Crankshaft,"6,258.62 INR",10d,15,"980H ,14M",N/A,29-05-2025,Excel_Manual_Upload,Hemani Khosla
+CMP-0494,7Z-0237,Control Valve Assembly,Hydraulics,Travel Motor,885.21,30d,25,374F;320D;352F;374F,True,23-06-2024,SAP_ECC,Gaurangi Deol
+CMP-0495,4u-2150,Hydraulic Fitting O-Ring,Seals,Wiper Seal,"Rs. 2,989.71",60 days,60,777F|C15,false,07/26/2025,SAP_ECC,Indira Nigam
+CMP-0496,6T-1155,Relief Valve,Hydraulics,Unknown,"1,532.50 INR",30d,10,"345C ,349E",Unknown,2024-04-01,GMMCO_DMS,Ucchal Srinivas
+CMP-0497,5E-7603,Drive Coupling Assembly,DRIVETRAIN,Sprocket Hub,"₹5,144.65",7 days,Unknown,  980H,False,2024-08-27,Excel_Manual_Upload,Krishna Bhatnagar
+CMP-0498,7J-8581,Arm Cylinder Seal,HYDRAULICS,Hydraulic Hose,14.56,30,100,745C,Y,"Mar 12, 2025",GMMCO_DMS,BALHAAR MEMON
+CMP-0499,6S-0371,Rear Main Seal,Seals,Gasket Set,"₹6,606.59",45 days,60,"336D, 745C, 773F, 330D, 24M  ",Y,28/04/2024,Oracle_EBS,Caleb Iyengar
+CMP-0500,9Y-2862,Engine Valve Cover Gasket,Engine,Cooling,2673.23,21,10,"16M, R1700G, 777F",true,31/01/2024,SAP_ECC,Diya Mukherjee

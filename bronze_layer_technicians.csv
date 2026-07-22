@@ -1,0 +1,201 @@
+tech_id,employee_id,name,skill_level,specialization,certifications,branch_id,years_experience,daily_capacity_hrs,status,join_dt
+T-0001,EMP52445,  vikram joshi,L3 ,Engine Overhaul,  ,B2001,,10.6,Active,10/13/2024
+T-0002,EMP84868,SUNITA CHAUHAN,L1 ,Transmission Rebuild  ,Diesel Mechanic License,B2004,9.4,10.4,active,11-08-2023
+T-0003,EMP20173,Arjun Kumar  ,Specialist,  DIAGNOSTICS,Diesel Mechanic License,B1002,--,6.3,Active,6-6-2022
+T-0004,EMP46416,Ajay Naidu, L3,Transmission Rebuild,Electrical Safety Cert,b1001,6.9,5.2,INACTIVE,12-28-2016
+T-0005,EMP62175,Naeven Joshi, L2,TRANSMISSION REBUILD,CAT Certified;None,B1001,,4.6,  active,12-10-2020
+T-0006,EMP72733,PRIYA DESHMUKH,L3,undercarriage repair,ITI Diploma;Electrical Safety Cert,B1002,NULL,6.8,INACTIVE,  20/4/2025
+T-0007,EMP71897,Neha Rao,l3,Engine Overhaul,ITI Diploma,B1004,,7.8,Inactive,13/2/2025
+T-0008,EMP21130,priya gupta,SPECIALIST,General Maintenance,ITI Diploma;ASE Certified;Hydraulics Specialist,B2003,N/A,8.2, Terminated ,9/1/2018
+T-0009,EMP86460,  Usha Naidu,L2 ,GENERAL MAINTENANCE,None;ASE Certified,b1001,N/A,8.5,,2/9/2014
+T-0010,EMP76263,Radha Rao,Specialist ,Transmission Rebuild,Hydraulics Specialist,B1004,3.9,7.1,  On leave,2014-04-22
+T-0011,EMP22337,  Naveen Krishnan,Specialist ,Electrical Systems,CAT Certified  ,,11.3,7.1,Inactive,4/4/2014
+T-0012,EMP80333,Radha Kulkarni, L2,engine overhaul,N/A,B1002,N/A,7.6,active,3-2-2024
+T-0013,EMP36983,Divya Pillai,l1,ENGINE OVERHAUL,Hydraulics Specialist;None;ASE Certified,B2003,23.4,9.3,On leave,23/5/2023
+T-0014,EMP27015,Ravi Iyer  ,L1,Undercarriage Repair  ,ITI Diploma;Hydraulics Specialist;ASE Certified,B1005,--,4.0,INACTIVE,10/1/2018  
+T-0015,EMP28856,NAVEE NKULKARNI,L2, General Maintenance ,Electrical Safety Cert,B2004,NULL,6.3,On leave,3-17-2023
+T-0016,EMP14084,Anil Nair,Specialist ,Engine Overhaul,ASE Certified;Diesel Mechanic License;ITI Diploma,B1001,N/A,9.3,active,8/5/2014
+T-0017,EMP14084,Anil Nair,Specialist ,Engine Overhaul,ASE Certified;Diesel Mechanic License;ITI Diploma,B1001,N/A,9.3,ACTIVE,8/5/2014
+T-0018,EMP92941, Sunita Iyer ,L3 ,General Maintenance,ITI Diploma;Electrical Safety Cert,B1002,unknown,7.7,Terminated,2/16/2019
+T-0019,EMP86214,  Vijay Nair,L3,Undercarriage Repair,Diesel Mechanic License;CAT Certified,,unknown,9.8,Inactive,2020-01-11
+T-0020,EMP87224,Manoj Chauhan,L3,Engine Overhaul,ASE Certified,B1005,NA,11.1,Terminated,24-01-2014  
+T-0021,EMP46929,Shweta Menon,l2,  Electrical Systems,Electrical Safety Cert,B1003,Unknown,7.6,On leave,7/9/2016  
+T-0022,EMP78703,Anita Joshi,L3, Undercarriage Repair ,CAT Certified,B1005,--,7.5,Active,  14-01-2016
+T-0023,EMP99400,RAMESH PILLAI,L1,transmission rebuild,ITI Diploma;ASE Certified;None,B2003,17.6,4.8,Terminated,
+T-0024,EMP13837,GANESH PATIL,Specialist,Hydraulic Repair,ASE Certified,B2002,n/a,9.5, Inactive ,2018-08-07
+T-0025,EMP39271, geeta naidu ,Specialist,TRANSMISSION REBUILD,ASE Certified;Diesel Mechanic License,B1001,n/a,9.9,INACTIVE,  3-21-2018
+T-0026,EMP56067,Ganesh Reddy, L3,ENGINE OVERHAUL,ASE Certified;ITI Diploma,B2003,--,4.2,On leave,02-07-2012
+T-0027,EMP90868,Anil Menon,L3,Undercarriage Repair,CAT Certified;None;ASE Certified,B1002,unknown,11.3,,2016-01-26
+T-0028,EMP35862,naveen gutpa,L3,Electrical Systems,Hydraulics Specialist,B1002,--,5.4,Terminated,11/25/2023
+T-0029,EMP40867,Vikram Patil,specialist,Transmission Rebuild,  ,B1001,12.1,10.7,active,2/2/2018
+T-0030,EMP10830,RameshS hetty,L2,transmission rebuild,Electrical Safety Cert;ASE Certified;CAT Certified,B1006,unknown,4.6 hrs,,03-08-2023
+T-0031,EMP47132,  Shweta Naidu, L3,ELECTRICAL SYSTEMS,Electrical Safety Cert,B1004,10.4,7.5, Inactive ,12-10-2021
+T-0032,EMP32503,Vikram Chauhan, L1,Electrical Systems,ITI Diploma,B1003,n/a,4.4,On Leave,20-04-2025
+T-0033,EMP29590,POOJA RAO,l1,Engine Overhaul,None;ITI Diploma;Diesel Mechanic License,B1005,n/a,456.0 mins,  ,4-15-2022
+T-0034,EMP76105,RADHA VERMA,L3 ,ENGINE OVERHAUL,Diesel Mechanic License;Electrical Safety Cert,B9999,N/A,5.5,On Leave,12/8/2025
+T-0035,EMP72928,Anita Kulkarni,L1,Transmission Rebuild,Electrical Safety Cert,B1006,N/A,10.1 hrs,INACTIVE,9-17-2022
+T-0036,EMP58358,vikram chauhan,l1,Diagnostics,Electrical Safety Cert;ITI Diploma,B1001,NA,7.3,,N/A
+T-0037,EMP58003,Lakshmi Gupta, L2, ENGINE OVERHAUL ,  None,B1005,7.0,4.4,  , 24-09-2024 
+T-0038,EMP35855,Vikram Naidu,Specialist ,transmission rebuild,CAT Certified;Electrical Safety Cert;Diesel Mechanic License,,N/A,9.9, Inactive ,4/21/2019
+T-0039,EMP78582,Neha Patil,L1,Hydraulic Repair,ASE Certified,B1006,Unknown,7.0,,9/23/2022
+T-0040,EMP32484, VIKRAM VERMA ,l2, transmission rebuild ,Electrical Safety Cert,B1001,18.6,10.9, Inactive ,8/2/2021
+T-0041,EMP65543,Neha Sahrma,L3 ,General Maintenance,CAT Certified;Diesel Mechanic License;None  ,B2001,,8.3,Inactive,Unknown
+T-0042,EMP74825,Rahul Deshmukh,L2,Electrical Systems,,B2003,N/A,7.2,Inactive,2021-11-01
+T-0043,EMP79670,Anil Chauhan,Specialist ,Undercarriage Repair,None;ITI Diploma;Hydraulics Specialist,B1004,Unknown,8.1,On Leave,2016-04-24
+T-0044,EMP96232,Ramesh Rao, L3,Hydraulic Repair,N/A,B1004,11.9,7.2,active,2022-01-05
+T-0045,EMP39958,Meena Gupta, L1,Transmission Rebuild,ASE Certified;ITI Diploma;Diesel Mechanic License,B2002,NULL,672.0 mins,,1-9-2014
+T-0046,EMP72355,Radha Sharma  , Specialist,Transmission Rebuild,None;CAT Certified,B2004,NA,7.2 hrs,On leave,2021-11-23
+T-0047,EMP37788,priya nair, L2,Undercarriage Repair,ITI Diploma,B2001,NULL,10.2,Terminated,2019-12-13
+T-0048,EMP73559,Mahesh Shetty, L3,ENGINE OVERHAUL,ITI Diploma;ASE Certified,B2003,16.0,9.3,active,10-4-2019
+T-0049,EMP89739,Vijay Yadav,L2 ,Engine Overhaul,None,B1005,--,8.5,,8-6-2018
+T-0050,EMP65812,Ganesh Iyer,L1 ,Engine Overhaul,None,B1002,12.4,4.3,INACTIVE,2014-11-12
+T-0051,EMP48388,  Rahul Krishnan,L3,Undercarriage Repair,ITI Diploma,B1005,24.3,10.3 hrs, On leave ,02-10-2023
+T-0052,EMP90831, vikram shetyt ,SPECIALIST,Engine Overhaul,None;CAT Certified,B1001,unknown,10.9,Active,10-21-2021
+T-0053,EMP18810,Ravi Joshi, L2,Diagnostics,Diesel Mechanic License;ASE Certified;Electrical Safety Cert,B1001,N/A,11.9,Inactive,2016-08-01
+T-0054,EMP21048,Divya Yadav,L3,UNDERCARRIAGE REPAIR, None ,B2004,NULL,11.7,INACTIVE,24-10-2020
+T-0055,EMP69343,Rekha Kulkarni,L3 ,Undercarriage Repair,None;ITI Diploma,B2004,NA,9.5,  ,2019-12-01
+T-0056,EMP84961,Vikram Menon,specialist,GENERAL MAINTENANCE  ,Diesel Mechanic License;None,B1004,18.2,6.5,Terminated,10/25/2019
+T-0057,EMP78401,Arjun Krishnan,L1,  Diagnostics,ITI Diploma;Diesel Mechanic License,B2003,n/a,10.9,Inactive,6/20/2016
+T-0058,EMP46677,Mahesh Reddy  ,l2,DIAGNOSTICS,ASE Certified,B2001,n/a,11.0,Inactive,11/13/2024
+T-0059,EMP30935,Karthki Singh,L3,General Maintenance  ,N/A,B2003,,288.0 mins,Terminated,12-10-2025
+T-0060,EMP28762,RaviP illai,L1 ,Diagnostics,CAT Certified;Diesel Mechanic License,B1001,n/a,10.6,On Leave,4/24/2020
+T-0061,EMP28762,RaviP illai,L1 ,Diagnostics,CAT Certified;Diesel Mechanic License,B1001,n/a,10.6,ON LEAVE,4/24/2020
+T-0062,EMP84840,Divya Kumar, Specialist,Engine Overhaul,None;Electrical Safety Cert;ASE Certified,B2003,Unknown,11.8,Terminated,2018-02-13
+T-0063,EMP76949, AJAY PILLAI ,L3,Hydraulic Repair,ITI Diploma,B2004,Unknown,9.7,Inactive, 2024-12-16 
+T-0064,EMP17257,Usha Chauhan,Specialist,Engine Overhaul,None,B1005,,5.3,Active,9-15-2020
+T-0065,EMP18022,Divya Reddy,L2,Transmission Rebuild,ASE Certified,B1002,14.1,4.2,active,10-21-2012
+T-0066,EMP86795,Radha Menon,L2,Transmission Rebuild,ASE Certified;CAT Certified,B2001,,7.2,INACTIVE,2021-04-27
+T-0067,EMP29218,Rauhl Singh,L2,Hydraulic Repair,none,B1003,,10.5,Active,10-9-2025
+T-0068,EMP47686,Sanjay Paitl,L3,Electrical Systems,CAT Certified;Hydraulics Specialist,B1003,unknown,6.2,active,10-23-2022
+T-0069,EMP14058,Pooja Kumar,Specialist,Hydraulic Repair,Hydraulics Specialist,B1006,7.5,6.4,Inactive,6/15/2024
+T-0070,EMP64624,Kiran Chauhan,L3 ,Engine Overhaul,ITI Diploma;Electrical Safety Cert,B1003,N/A,8.0,On leave,10/20/2019
+T-0071,EMP52204,Ravi Krishnan, L2,General Maintenance,ITI Diploma,B2004,24.0,11.8,Active,19-05-2012
+T-0072,EMP70849,Rahul Verma  ,L1 ,TRANSMISSION REBUILD,Hydraulics Specialist,B2001,23.2,11.0,,10-11-2024  
+T-0073,EMP76699,Ganesh Gupta, L2,  TRANSMISSION REBUILD,Hydraulics Specialist;CAT Certified,B1006,,9.5 hrs,Active,
+T-0074,EMP94778, Seema Deshmukh ,L1, Transmission Rebuild ,  None,B1002,NA,630.0 mins,INACTIVE,2016-12-08  
+T-0075,EMP15757,  Yogesh Veram,l2,Engine Overhaul,Diesel Mechanic License,B2004,22.2,5.9,Terminated,Unknown
+T-0076,EMP79959,prakash kumar,L3 ,Transmission Rebuild,ASE Certified,B2001,NULL,5.9,On Leave,15/8/2023
+T-0077,EMP39789,Yogesh Nair,Specialist ,Hydraulic Repair,ASE Certified;None,B1002,NA,4.2,Active,3/12/2021
+T-0078,EMP35273,MANOJ PATIL,specialist,Hydraulic Repair,Electrical Safety Cert;ASE Certified;ITI Diploma,B1oo1,22.5,9.3,On leave,4/11/2020
+T-0079,EMP49724,Vikram Joshi,L2 ,Diagnostics,ITI Diploma;Diesel Mechanic License,B2004,unknown,11.2,Active,11/4/2018
+T-0080,EMP38940,REKHA DESHMUKH, Specialist,Hydraulic Repair  ,Electrical Safety Cert;Diesel Mechanic License;Hydraulics Specialist,B1001,NULL,7.9,active, 6/9/2016 
+T-0081,EMP97862,lakshmi singh  ,l2,Undercarriage Repair  ,Hydraulics Specialist,B2004,15.9,8.4,On Leave,27-08-2024
+T-0082,EMP68722,Sanjay Gupta,L2 ,ENGINE OVERHAUL,None;Diesel Mechanic License,B1002,unknown,4.9,Terminated,2023-06-01
+T-0083,EMP13626,Suresh Joshi,L2,Diagnostics,ITI Diploma;Diesel Mechanic License,B1003,9.2,6.9,active,1/2/2018
+T-0084,EMP30641,shweta shetty,L2,Electrical Systems,,B2002,18.2,4.3,On leave,5/3/2016
+T-0085,EMP48763,Ravi Pillai,Specialist,General Maintenance,  Electrical Safety Cert;ASE Certified,B2001,15.7,9.8,On leave,22/8/2020
+T-0086,EMP85900, Karthik Yadav , Specialist,HYDRAULIC REPAIR,ASE Certified,B2003,N/A,5.5,Terminated,8-8-2023
+T-0087,EMP75946,Radha Reddy, Specialist,General Maintenance,Diesel Mechanic License;CAT Certified,B1003,Unknown,4.4 hrs,Terminated,4/5/2022
+T-0088,EMP54747,Ravi Menon, L3,Engine Overhaul,Hydraulics Specialist,B1006,Unknown,6.0,,1/16/2014
+T-0089,EMP42802,seema menon, L2,general maintenance,None,B1003,NA,10.7,,4-28-2021
+T-0090,EMP71310,Kiran Kulkarni,L3 ,electrical systems,Hydraulics Specialist;CAT Certified,B1003,unknown,4.5,On Leave,9/25/2012
+T-0091,EMP28499,Manoj Patil,l2,Diagnostics,N/A,B1006,n/a,11.2, On Leave ,01-04-2016
+T-0092,EMP82256,Kiran Iyer,l2,General Maintenance,Diesel Mechanic License;Electrical Safety Cert;CAT Certified,B2002,,10.1,Active,13-01-2018
+T-0093,EMP20395,Manoj Kulkarni,l1,Engine Overhaul  ,CAT Certified;Electrical Safety Cert;Diesel Mechanic License,B2001,20.1,4.5, INACTIVE ,2022-10-13
+T-0094,EMP30536,Vijay Sharma,l1,Diagnostics,Hydraulics Specialist;None;ASE Certified,B2004,unknown,10.5,active,23-09-2025  
+T-0095,EMP92431,meean joshi,L1,General Maintenance,ITI Diploma,B2004,4.2,11.0,Active,08-12-2020
+T-0096,EMP24130,Ravi Iyer,L3,Transmission Rebuild,Electrical Safety Cert;None,B1004,NA,5.9,On leave,10-05-2025
+T-0097,EMP47036,VIJAY KUMAR,L2,Hydraulic Repair,ASE Certified;Hydraulics Specialist  ,B1001,n/a,4.4,On leave,  5/22/2016
+T-0098,EMP62058,Vijay Naidu,L3,  General Maintenance,CAT Certified;None;ASE Certified,B2003,N/A,9.8 hrs,INACTIVE,04-02-2014
+T-0099,EMP56343,Geeta Iyer,L2,hydraulic repair,CAT Certified,B1001,n/a,6.1,,2023-05-18
+T-0100,EMP60735,Prakash Naidu,L2 ,General Maintenance,Electrical Safety Cert;Diesel Mechanic License,B1004,16.8,10.7,Active,2021-12-18
+T-0101,EMP54873,Seema Joshi,specialist, UNDERCARRIAGE REPAIR ,ITI Diploma;Hydraulics Specialist,B1006,Unknown,11.4,,19-09-2020
+T-0102,EMP29982,Dinesh Gupta,l1,Electrical Systems,CAT Certified;Diesel Mechanic License,B1003,n/a,9.3, Inactive ,10-07-2019  
+T-0103,EMP41146,Kartihk Deshmukh,L1 ,HYDRAULIC REPAIR,ITI Diploma,B2003,8.4,6.1,,05-04-2014  
+T-0104,EMP66487,Neha Chauhan,L2 ,HYDRAULIC REPAIR,ITI Diploma,B1002,NA,8.0,Active  ,19-10-2014
+T-0105,EMP11246,meena rao  , L3,diagnostics,None,B1002,21.3,8.5,INACTIVE,18-01-2022
+T-0106,EMP11246,meena rao  , L3,diagnostics,None,B1002,21.3,8.5,INACTIVE,18-01-2022
+T-0107,EMP80632,Rekha Deshmukh,L3 ,Electrical Systems,N/A,B1005,unknown,6.4,INACTIVE,11-16-2022
+T-0108,EMP80632,Rekha Deshmukh,L3 ,Electrical Systems,N/A,B1005,unknown,6.4,INACTIVE,11-16-2022
+T-0109,EMP18865, ganesh kulkarni ,specialist,Transmission Rebuild,Hydraulics Specialist;Diesel Mechanic License,B2001,11.4,4.5,Active,2-27-2016
+T-0110,EMP37659,Seema Gupta, L1,engine overhaul,,B1004,NA,5.2,Active,10/8/2016
+T-0111,EMP97213,Meena Joshi,L3,undercarriage repair,ASE Certified;Electrical Safety Cert,B1003,17.1,4.3,Terminated  ,9/17/2025
+T-0112,EMP86534,Seema Iyer,L2 ,HYDRAULIC REPAIR,CAT Certified;None,B1006,,5.4,INACTIVE,2020-03-04
+T-0113,EMP86534,Seema Iyer,L2 ,HYDRAULIC REPAIR,CAT Certified;None,B1006,,5.4,INACTIVE,2020-03-04
+T-0114,EMP15191,RADHA KULKARNI, L2,general maintenance,Electrical Safety Cert;None;ASE Certified  ,B1006,,10.7,On Leave,4/2/2019  
+T-0115,EMP35914,Divya Joshi,L2, ENGINE OVERHAUL ,,B2004,18.7,10.0,Active,7-20-2021
+T-0116,EMP18144,Pooaj Iyer,l3,Engine Overhaul,CAT Certified,B1006,,4.7,On Leave  , 25/6/2016 
+T-0117,EMP19048,manoj rao,Specialist,Undercarriage Repair,None,B2002,18.8,6.1,Active,19/11/2022
+T-0118,EMP25183,Manoj Menon  ,Specialist ,Transmission Rebuild,Electrical Safety Cert;CAT Certified;Diesel Mechanic License,B2001,NA,7.2,INACTIVE,27-10-2025
+T-0119,EMP29114,Kiran Yadav,l1,HYDRAULIC REPAIR,ASE Certified,B2002,13.7,5.0,On Leave,11/5/2021
+T-0120,EMP76421,sunita gupta,L1,Electrical Systems,ITI Diploma;Electrical Safety Cert;CAT Certified,B2003,NA,5.1,On leave,2014-09-20
+T-0121,EMP95799,Geeta Krishann,L1 ,Electrical Systems,Electrical Safety Cert,B2004,--,5.1,On Leave,NULL
+T-0122,EMP95799,Geeta Krishann,L1 ,Electrical Systems,Electrical Safety Cert,B2004,--,5.1,ON LEAVE,NULL
+T-0123,EMP81854,Ganesh Iyer,l3,Hydraulic Repair,N/A,B1003,20.3,5.3,active,10-10-2012
+T-0124,EMP62832,Ramesh Menon,specialist,Engine Overhaul,Hydraulics Specialist;Diesel Mechanic License,B1003,8.2,6.2,On leave, 2014-05-13 
+T-0125,EMP84248,Shweta Chauhan,L1 ,Engine Overhaul,None;Electrical Safety Cert,B1002,4.6,11.7, On leave ,2021-12-27
+T-0126,EMP47846, ajay rao ,L1 ,Undercarriage Repair,Hydraulics Specialist,B1005,17.1,5.2,Inactive,24-01-2019
+T-0127,EMP76724,Rekha Shetty,l1,engine overhaul,ASE Certified,B1001,unknown,8.0,Active,27-09-2012
+T-0128,EMP37391,divya kulkarni,L1 ,hydraulic repair  ,ITI Diploma;Electrical Safety Cert;CAT Certified,B2004,NA,5.8,INACTIVE,2023-06-22
+T-0129,EMP24664,Naveen Gupta, L1,Diagnostics,None,B1005,,11.4,Inactive,4/14/2020
+T-0130,EMP56473,SHWETA REDDY, L3,Engine Overhaul,N/A,B1002,--,11.9,,2-17-2016
+T-0131,EMP78024,Mahesh Joshi,L2,Engine Overhaul, CAT Certified;None ,B1002,N/A,10.9,,11/7/2022
+T-0132,EMP93411,Yogesh Iyer, L2,Undercarriage Repair,Electrical Safety Cert,B2002,12.1,4.9,  Terminated,1-13-2018
+T-0133,EMP93411,Yogesh Iyer, L2,Undercarriage Repair,Electrical Safety Cert,B2002,12.1,4.9,  TERMINATED,1-13-2018
+T-0134,EMP16380,  Naveen Singh,L1 ,Undercarriage Repair,none,B9999,N/A,5.5,INACTIVE,26-09-2014
+T-0135,EMP20174,Deepak Yadav,L2, Transmission Rebuild ,ASE Certified;CAT Certified,B1004,N/A,8.4,Terminated,  2014-02-12
+T-0136,EMP88481,Anita Deshmukh,L2,Engine Overhaul,none,B2001,unknown,7.5,active,11-01-2020
+T-0137,EMP52724,REKHA SINGH,L3,General Maintenance,CAT Certified,B1004,NULL,4.8,INACTIVE,2/18/2020
+T-0138,EMP92770,Vijay Rao, L3,UNDERCARRIAGE REPAIR,Hydraulics Specialist,B2002,unknown,10.0,  Active,28/12/2014
+T-0139,EMP18380,  MANOJ YADAV,L2 ,Engine Overhaul,Electrical Safety Cert;ITI Diploma,B2002,NA,7.3,  Inactive,  Unknown
+T-0140,EMP96408,Shweta Menon, L1,Hydraulic Repair,CAT Certified,B1002,7.1,11.5,On Leave,2016-06-26
+T-0141,EMP13943,  Meena Rao, L2,hydraulic repair  ,Diesel Mechanic License;ITI Diploma;ASE Certified,,12.4,7.7,Inactive, 6/8/2022 
+T-0142,EMP38294,PRAKASH REDDY,L1,General Maintenance,CAT Certified,B1002,NULL,4.6,Terminated,2019-11-26
+T-0143,EMP94353,Lakshmi Verma,l2,Transmission Rebuild,Electrical Safety Cert,B1001,NULL,9.6 hrs,,  8/7/2014
+T-0144,EMP11652,Karthik Krishnan,SPECIALIST,General Maintenance,ASE Certified;ITI Diploma,B2002,,7.3,Active,25/6/2024
+T-0145,EMP44219,Pooja Yadav,L2 ,  Transmission Rebuild,none,B1004,NA,6.0,On Leave,12/14/2019
+T-0146,EMP19613, Usha Joshi , L1, Transmission Rebuild ,None;ITI Diploma;Hydraulics Specialist,B2003,NA,5.5,Terminated,2021-06-17  
+T-0147,EMP94871,Kavita Pillai,Specialist,Transmission Rebuild, Electrical Safety Cert ,B1004,--,10.1,Terminated,2-2-2019
+T-0148,EMP67307,Arjun Gupta, L2,HYDRAULIC REPAIR,None;ITI Diploma;Hydraulics Specialist,B1004,,7.0,On Leave,  N/A
+T-0149,EMP67307,Arjun Gupta, L2,HYDRAULIC REPAIR,None;ITI Diploma;Hydraulics Specialist,B1004,,7.0,ON LEAVE,  N/A
+T-0150,EMP40142,Kavita Menon  ,L1, Engine Overhaul ,Diesel Mechanic License,B1006,NA,10.0, Inactive ,3/9/2019
+T-0151,EMP16717,Vikram Naidu, L1,ENGINE OVERHAUL,ASE Certified,B2002,19.9,9.0,On leave,1-7-2016
+T-0152,EMP39987,Suresh Singh,Specialist ,  Transmission Rebuild,Electrical Safety Cert,B1005,n/a,10.6,active,2021-06-17
+T-0153,EMP13961,Sunita Kumar  , L3,general maintenance  , CAT Certified;Hydraulics Specialist;Diesel Mechanic License ,B2001,Unknown,7.6,On leave,2020-09-15
+T-0154,EMP18983,Kiran Naidu,L1, Hydraulic Repair ,CAT Certified;Electrical Safety Cert,B1002,NA,5.4,On leave,4/6/2020
+T-0155,EMP47841,  Dinesh Joshi, L2,Engine Overhaul,CAT Certified  ,B1005,NULL,11.8,INACTIVE,22-04-2025
+T-0156,EMP51653,Rekha Chauhan,L3, TRANSMISSION REBUILD ,Diesel Mechanic License;Electrical Safety Cert;Hydraulics Specialist,B1004,16.3,11.9,  active,2019-09-21
+T-0157,EMP28230,Seema Verma, L3,Diagnostics,Electrical Safety Cert,B1006,2.1,6.6 hrs,Active,6-3-2018
+T-0158,EMP92876,Lakshmi Kumar,L3 ,Engine Overhaul,CAT Certified;Diesel Mechanic License,B2002,Unknown,5.7,Inactive,02-10-2025
+T-0159,EMP56742,RameshS ingh,SPECIALIST, electrical systems ,ASE Certified;ITI Diploma,B1005,13.1,474.0 mins,On Leave,7-27-2024
+T-0160,EMP37183,Radha Sharma,L2 ,Electrical Systems,ASE Certified,B2002,unknown,8.8,,2/25/2012
+T-0161,EMP32922,Sunita Kulkarni,l2,Diagnostics,,B1001,2.6,11.2,INACTIVE,21/3/2022
+T-0162,EMP49739,Shweta Gupta,L3,General Maintenance,None;Hydraulics Specialist,B2002,Unknown,7.8,Terminated,23-06-2014
+T-0163,EMP85048,  Ravi Verma, Specialist,General Maintenance,Electrical Safety Cert;None;CAT Certified,B1003,n/a,8.7,On Leave,13/9/2023
+T-0164,EMP85048,  Ravi Verma, Specialist,General Maintenance,Electrical Safety Cert;None;CAT Certified,B1003,n/a,8.7,ON LEAVE,13/9/2023
+T-0165,EMP81957,Seema Kumar,Specialist ,General Maintenance  ,N/A,B2001,,6.2,On Leave,3/1/2021
+T-0166,EMP24039,Vikram Yadav, L2,Diagnostics,Diesel Mechanic License;None;CAT Certified,B1003,24.4,4.7,INACTIVE,04-03-2025
+T-0167,EMP61235,Ganseh Menon,L2,Transmission Rebuild,  CAT Certified;Diesel Mechanic License;Hydraulics Specialist,B2004,,7.6,INACTIVE,17/7/2025
+T-0168,EMP77480,Ravi Chauhan,specialist,Electrical Systems,ASE Certified;ITI Diploma,B2001,24.8,10.3,INACTIVE,11-25-2020
+T-0169,EMP16085,Vikram Naidu,Specialist,Engine Overhaul,ITI Diploma;CAT Certified,B2004,unknown,4.7,Active,10/12/2022
+T-0170,EMP94865,Rekha Pillai,Specialist,Engine Overhaul  ,ITI Diploma;CAT Certified;Hydraulics Specialist,B2003,NA,10.9,  ,1/3/2022
+T-0171,EMP34288,Ajay Reddy,L2,Transmission Rebuild,ITI Diploma,B1001,unknown,11.8,,14-02-2018
+T-0172,EMP31036,Usha Reddy, L2,Electrical Systems,CAT Certified,B2003,Unknown,6.7,Inactive,2016-08-19
+T-0173,EMP58427,Karthik Krishnan,l2,Transmission Rebuild,ASE Certified;Electrical Safety Cert;Hydraulics Specialist,B1002,,5.6,Terminated,2025-02-22  
+T-0174,EMP84511,Ravi Deshmukh,L2,General Maintenance,CAT Certified  ,B1004,n/a,9.4,  Active,27-10-2014
+T-0175,EMP91695,Seema Joshi,l3,  Hydraulic Repair,ASE Certified,B1002,20.1,6.5,,8/18/2021  
+T-0176,EMP66276,Kiran Krishnan, L1,general maintenance, ASE Certified ,B1002,19.5,6.7,Inactive,  8/8/2023
+T-0177,EMP94938,priya veram,L2 ,Electrical Systems,ITI Diploma;Electrical Safety Cert,B2002,22.6,9.6,On leave,2014-09-22
+T-0178,EMP30412,  VIJAY IYER,L3,Electrical Systems,CAT Certified,B2002,11.5,11.5,On Leave,14/8/2014
+T-0179,EMP52210,Pooja Verma,l2,Electrical Systems  ,Diesel Mechanic License;ASE Certified,B1001,Unknown,9.1,Inactive,N/A
+T-0180,EMP87100,Yogesh Kulkarni,L3,Hydraulic Repair,Hydraulics Specialist,B1005,3.7,7.4,active,25-02-2019
+T-0181,EMP14173,Neha Krishnan,l3,Electrical Systems,Electrical Safety Cert;ASE Certified;None,B2001,n/a,9.5,INACTIVE, 1-14-2021 
+T-0182,EMP73918,Ramseh Chauhan, L3,Diagnostics,ITI Diploma,B1003,5.0,6.8,Terminated  ,28/1/2020
+T-0183,EMP88023,Neha Sharma,L3,Diagnostics,none  ,b1001,7.7,9.7,,
+T-0184,EMP57606,Ravi Singh,SPECIALIST,Hydraulic Repair,N/A,B1005,,4.4,On Leave,18-08-2024
+T-0185,EMP37853,RAVI IYER,L3,Electrical Systems,ITI Diploma;Hydraulics Specialist;None,B1003,13.4,7.0,On leave,6-20-2020
+T-0186,EMP94109,Arjun Nair,Specialist,hydraulic repair, ASE Certified;Electrical Safety Cert;Hydraulics Specialist ,B2002,6.8,10.3,INACTIVE,13/1/2012
+T-0187,EMP34409,Neha Deshmukh,l3,General Maintenance, Hydraulics Specialist;CAT Certified;ASE Certified ,B1005,Unknown,9.4,On Leave,8-15-2020
+T-0188,EMP29346,Rekha Iyer,L1 ,Transmission Rebuild,Diesel Mechanic License;Hydraulics Specialist;ASE Certified,B1003,,5.1,Active,12/4/2024
+T-0189,EMP46822,Ravi Verma,Specialist ,General Maintenance,Hydraulics Specialist;Diesel Mechanic License;Electrical Safety Cert,B2002,23.5,6.2,Terminated, N/A 
+T-0190,EMP56784,Naveen Rao,SPECIALIST,General Maintenance,Diesel Mechanic License,B2003,Unknown,6.8,active,04-11-2020
+T-0191,EMP28067,Ajay Gupta, Specialist,Electrical Systems,ASE Certified;CAT Certified,B1003,13.0,6.5,active,  2-6-2016
+T-0192,EMP94677,Ramesh Yadav  ,L2 ,Transmission Rebuild,None;CAT Certified  ,B1003,N/A,4.5,Terminated,2018-04-03
+T-0193,EMP39289,Ravi Reddy,L1,Transmission Rebuild,Diesel Mechanic License;Electrical Safety Cert,B2003,8.2,8.9,  On leave,27-09-2024
+T-0194,EMP42127,RADHA REDDY,Specialist,Engine Overhaul,None,B1004,NA,9.7,  On leave,NULL
+T-0195,EMP50071,SeemaG upta,l1,Undercarriage Repair,  Electrical Safety Cert;Diesel Mechanic License,B1002,--,7.1,Terminated,21-08-2020
+T-0196,EMP61086, Rekha Chauhan ,L3,Engine Overhaul,  ,B1005,11.3,4.8,Active,05-06-2021  
+T-0197,EMP64639,Yogesh Menon,L1 ,Undercarriage Repair, None ,B2001,unknown,9.4,Active, 2019-08-19 
+T-0198,EMP48176,Shweta Chauhan, L2,Electrical Systems,None;ASE Certified,B1003,,4.6,active,13-04-2024
+T-0199,EMP35048,Naveen Joshi, L3,Undercarriage Repair,Diesel Mechanic License,B1003,--,4.3,Inactive,2023-03-27
+T-0200,EMP81551,KAVITA GUPTA, L2,  Hydraulic Repair,Electrical Safety Cert,B2003,unknown,6.4,Active,NULL

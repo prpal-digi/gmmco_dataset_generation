@@ -1,0 +1,7 @@
+[part_master] 48 parts missing avg_life_smu_hours (likely non-wear parts, e.g. seals) - consumption sim will use a category-level default for these
+[machine_master] dropped 13 duplicate machine_id rows (source file had repeated IDs, e.g. M-00010, M-00031, M-00043...)
+[component_master] 104 components have unparseable unit_cost
+[part_component_link] 18 components reference a part_no not found in part_master (sample: ['7-M0280', '9R-48', '0.00E+00', '0.00E+00', '6R-64']) - these rows are still included with part_number = NaN so you can review/fix source data, but they won't be usable for consumption simulation until resolved
+[machine_component_link] 96 machine-type codes referenced by components never matched any machine_type_id in machine_master: ['14M', '16M', '16M|740B|D6T|745C|365C', '16M|745C|773F|336D|980H', '24M', '24M|345C|336D|R1700G|C15|320D', '24M|365C|777F', '24M|795F|D6T|966H', '24M|950H|3406|785D|336D', '24M|D6T|345C|793F|D9T|365C', '320D', '320D|390F|352F', '320D|773F', '320D|980H|R1700G|336D|330D|16M', '320D|D8T']... - check that machine_master.machine_type_id follows the same 'CAT <code>' convention, or extend normalize_machine_type() if not
+[machine_component_link] 7 machine types have no compatible component at all: ['140K', '320', '336', '745', '924K', '950GC', '966M']
+[component_consumption] generated 2306 events across 60 machines and 47 components
